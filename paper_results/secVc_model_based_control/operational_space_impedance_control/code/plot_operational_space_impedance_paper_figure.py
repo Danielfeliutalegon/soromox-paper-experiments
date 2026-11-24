@@ -6,7 +6,6 @@ import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 from operational_space_impedance_common import (
     DATA_DIR,
     OUTPUTS_DIR,
@@ -32,21 +31,33 @@ def build_operational_space_paper_figure(
     if run.trajectory_config.tracking != "pose":
         raise ValueError("The canonical operational figure requires pose tracking.")
     configure_matplotlib()
+    plt.rcParams.update(
+        {
+            "font.size": 8,
+            "axes.labelsize": 8.5,
+            "xtick.labelsize": 8,
+            "ytick.labelsize": 8,
+            "legend.fontsize": 8,
+            "grid.alpha": 0.18,
+            "grid.linewidth": 0.5,
+        }
+    )
     fig, axes = plt.subplots(
+        1,
         2,
-        2,
-        figsize=cm_to_inches((16.5, 8.5)),
+        figsize=cm_to_inches((18.0, 5.2)),
         constrained_layout=True,
     )
     plot_operational_tracking_axes(
         run,
         problem,
-        np.asarray((axes[0, 0], axes[0, 1], axes[1, 0], axes[1, 1])),
+        axes,
+        show_errors=False,
     )
-    for ax in axes[1, :]:
+    for ax in axes:
         ax.set_xlabel(r"Time $\mathrm{[s]}$")
     handles, labels = tracking_legend_handles()
-    fig.legend(handles, labels, loc="outside upper center", ncol=5)
+    fig.legend(handles, labels, loc="outside upper center", ncol=5, frameon=False)
     return fig
 
 

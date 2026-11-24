@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
+from matplotlib.transforms import Bbox
 import numpy as np
 
 from control_tuning_data import CASE, PAPER, GAIN, sha256
@@ -273,8 +274,14 @@ def main(argv=None):
     data = load_appendix_data()
     fig = build_figure(*data)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    # Trim only the bottom canvas margin, preserving the plots and typography.
+    bottom_trim_mm = 2.0
+    width_in, height_in = fig.get_size_inches()
+    export_bbox = Bbox.from_bounds(
+        0, bottom_trim_mm / 25.4, width_in, height_in - bottom_trim_mm / 25.4
+    )
     for path in outputs[:3]:
-        fig.savefig(path, dpi=300)
+        fig.savefig(path, dpi=300, bbox_inches=export_bbox, pad_inches=0)
         if path.suffix == ".svg":
             path.write_text(
                 "\n".join(line.rstrip() for line in path.read_text().splitlines())
@@ -286,7 +293,8 @@ def main(argv=None):
             dict(
                 audit=data[3],
                 plotter_sha256=sha256(Path(__file__)),
-                dimensions_mm=[180, 132],
+                dimensions_mm=[180, 132 - bottom_trim_mm],
+                bottom_trim_mm=bottom_trim_mm,
                 axis_label_pt=8.5,
                 tick_pt=8,
             ),

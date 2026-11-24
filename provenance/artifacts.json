@@ -466,8 +466,8 @@
       "bytes": 1684184
     },
     "paper_results/secVc_model_based_control/operational_space_impedance_control/outputs/operational_space_impedance_control.pdf": {
-      "sha256": "8b2f9d34a7b89aa4ab618ae968568c0293a5289e6b72de64d49ecaa1f71a5fd8",
-      "bytes": 189041
+      "sha256": "f02f1f0dd19913fda1e31f70c586d099fbe21085118a4d45dc8b445d20fea343",
+      "bytes": 112578
     },
     "paper_results/secVd_control_gain_optimization/data/collocated/optimization_results.npz": {
       "sha256": "c93feaed81b8a5288cf46afd4454adb9da28163479d0212733a23cc413ee6340",

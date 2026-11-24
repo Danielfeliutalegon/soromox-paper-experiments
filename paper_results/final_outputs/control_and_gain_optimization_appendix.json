@@ -36,11 +36,12 @@
     ],
     "displayed_loss_multiplier": 1000
   },
-  "plotter_sha256": "534f9fe6663a374189e2b2191c14e44c0aa9354734fb94d75eb4319f56459ea0",
+  "plotter_sha256": "9fe142a372e23ed9ac51d122a6785c1385cbe3682a65127a878926b6dd690424",
   "dimensions_mm": [
     180,
-    132
+    130.0
   ],
+  "bottom_trim_mm": 2.0,
   "axis_label_pt": 8.5,
   "tick_pt": 8
 }

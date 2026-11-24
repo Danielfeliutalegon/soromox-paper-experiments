@@ -38,7 +38,7 @@ rendering or video arguments.
 
 ## Canonical Paper Figure
 
-Generate the four-panel partial-feedback-linearization trajectory figure from
+Generate the two-panel position and orientation tracking figure from
 the committed trajectory NPZ:
 
 ```bash
@@ -51,7 +51,7 @@ uv run --extra paper_results python paper_results/secVc_model_based_control/oper
   study, controller metadata, states, references, inputs, and the geometric
   position/orientation RMSE, reference-span, and NRMSE values used in the paper.
 - `outputs/operational_space_impedance_control.pdf` is the canonical paper
-  figure showing position and orientation tracking and component errors for the
+  figure showing actual and desired position and orientation coordinates for the
   partial-feedback-linearization controller.
 - `outputs/control_pcs_with_impedance_trajectory-render.mp4` is the canonical
   RL-inspired Viser rendering of the saved operational-space rollout.

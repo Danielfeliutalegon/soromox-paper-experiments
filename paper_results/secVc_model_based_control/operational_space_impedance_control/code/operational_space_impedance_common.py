@@ -482,11 +482,14 @@ def plot_operational_tracking_axes(
     run: PCSImpedanceRun,
     problem: PCSImpedanceProblem,
     axes: np.ndarray,
+    *,
+    show_errors: bool = True,
 ) -> tuple[Array, Array | None]:
-    """Plot position/orientation tracking and errors into caller-owned axes."""
+    """Plot tracking into caller-owned axes, optionally including error panels."""
     x_pos, x_des_pos, position_error, pose_error = operational_tracking_data(
         run, problem
     )
+    orientation_axis = 2 if show_errors else 1
     t = np.asarray(run.t_traj)
     coordinate_labels = ("x", "y", "z")[: x_pos.shape[1]]
 
@@ -508,16 +511,18 @@ def plot_operational_tracking_axes(
             label=rf"$p_{{{label},\mathrm{{des}}}}$",
             zorder=5,
         )
-        axes[1].plot(
-            t,
-            np.asarray(position_error[:, component]) * 1000.0,
-            color=color,
-            linewidth=1.3,
-            label=rf"$e_{{p_{label}}}$",
-        )
+        if show_errors:
+            axes[1].plot(
+                t,
+                np.asarray(position_error[:, component]) * 1000.0,
+                color=color,
+                linewidth=1.3,
+                label=rf"$e_{{p_{label}}}$",
+            )
     axes[0].set_ylabel(r"Position $\mathrm{[m]}$")
-    axes[1].set_ylabel(r"Position error $\mathrm{[mm]}$")
-    axes[1].axhline(0.0, color="0.25", linewidth=0.7, alpha=0.7, zorder=0)
+    if show_errors:
+        axes[1].set_ylabel(r"Position error $\mathrm{[mm]}$")
+        axes[1].axhline(0.0, color="0.25", linewidth=0.7, alpha=0.7, zorder=0)
 
     if run.trajectory_config.tracking == "pose":
         assert pose_error is not None
@@ -525,14 +530,14 @@ def plot_operational_tracking_axes(
         orientation_error = pose_error[:, : problem.osd.n_angular_velocity_dim]
         for component, label in enumerate(("x", "y", "z")[:orientation_dim]):
             color = COORDINATE_COLORS[component]
-            axes[2].plot(
+            axes[orientation_axis].plot(
                 t,
                 run.x_traj_full[:, component],
                 color=color,
                 linewidth=1.3,
                 label=rf"$r_{label}$",
             )
-            axes[2].plot(
+            axes[orientation_axis].plot(
                 t,
                 run.x_des_traj_full[:, component],
                 color=color,
@@ -541,16 +546,18 @@ def plot_operational_tracking_axes(
                 label=rf"$r_{{{label},\mathrm{{des}}}}$",
                 zorder=5,
             )
-            axes[3].plot(
-                t,
-                np.rad2deg(np.asarray(orientation_error[:, component])),
-                color=color,
-                linewidth=1.3,
-                label=rf"$e_{{r_{label}}}$",
-            )
-        axes[2].set_ylabel(r"Orientation $\mathrm{[rad]}$")
-        axes[3].set_ylabel(r"Orientation error $\mathrm{[deg]}$")
-        axes[3].axhline(0.0, color="0.25", linewidth=0.7, alpha=0.7, zorder=0)
+            if show_errors:
+                axes[3].plot(
+                    t,
+                    np.rad2deg(np.asarray(orientation_error[:, component])),
+                    color=color,
+                    linewidth=1.3,
+                    label=rf"$e_{{r_{label}}}$",
+                )
+        axes[orientation_axis].set_ylabel(r"Orientation $\mathrm{[rad]}$")
+        if show_errors:
+            axes[3].set_ylabel(r"Orientation error $\mathrm{[deg]}$")
+            axes[3].axhline(0.0, color="0.25", linewidth=0.7, alpha=0.7, zorder=0)
 
     for ax in axes:
         ax.set_xlim(float(t[0]), float(t[-1]))

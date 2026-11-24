@@ -61,10 +61,19 @@ def test_operational_canonical_figure_layout(monkeypatch):
 
     fig = paper_plot.build_operational_space_paper_figure(run, problem)
 
-    np.testing.assert_allclose(fig.get_size_inches(), common.cm_to_inches((16.5, 8.5)))
-    assert len(fig.axes) == 4
+    np.testing.assert_allclose(fig.get_size_inches(), common.cm_to_inches((18.0, 5.2)))
+    assert len(fig.axes) == 2
     assert fig.axes[0].get_ylabel() == r"Position $\mathrm{[m]}$"
-    assert fig.axes[2].get_ylabel() == r"Orientation $\mathrm{[rad]}$"
+    assert fig.axes[1].get_ylabel() == r"Orientation $\mathrm{[rad]}$"
+    for ax, indices in zip(fig.axes, ((3, 4, 5), (0, 1, 2)), strict=True):
+        for component, index in enumerate(indices):
+            np.testing.assert_allclose(
+                ax.lines[2 * component].get_ydata(), run.x_traj_full[:, index]
+            )
+            np.testing.assert_allclose(
+                ax.lines[2 * component + 1].get_ydata(), run.x_des_traj_full[:, index]
+            )
+        assert ax.get_xlabel() == r"Time $\mathrm{[s]}$"
     assert all(ax.get_yscale() == "linear" for ax in fig.axes)
     assert all(
         text.get_text() not in tuple("ABCDEF") for ax in fig.axes for text in ax.texts
