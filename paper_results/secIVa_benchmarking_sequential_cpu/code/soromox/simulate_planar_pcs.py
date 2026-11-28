@@ -7,6 +7,7 @@ import jax.numpy as jnp
 import matplotlib.pyplot as plt
 import numpy as np
 from diffrax import Tsit5
+import pandas as pd 
 
 from soromox.rendering import MatplotlibRenderer, OpenCVPlanarRenderer
 from soromox.rendering.config import (
@@ -16,14 +17,7 @@ from soromox.rendering.config import (
     RenderOutputConfig,
     SceneConfig,
 )
-from soromox.systems import (
-    LinkSpec,
-    PlanarPCS,
-    RodConstitutiveLaw,
-    SystemState,
-    TorsionRodModel,
-    TransverseShearRodModel,
-)
+from soromox.systems import LinkSpec, PlanarPCS, SystemState
 
 jax.config.update("jax_enable_x64", True)  # double precision
 
@@ -57,10 +51,6 @@ if __name__ == "__main__":
     )
     links = [
         LinkSpec.circular(
-            constitutive_law=RodConstitutiveLaw(
-                transverse_shear=TransverseShearRodModel.UNIFORM,
-                torsion=TorsionRodModel.POLAR_MOMENT,
-            ),
             length=float(segment_lengths[index]),
             radius=3e-2,
             density=float(rho[index]),
@@ -143,8 +133,81 @@ if __name__ == "__main__":
             s=jnp.sum(robot.L),  # end-effector position
         )
     )
-    chi_ee_ts = jax.vmap(forward_kinematics_end_effector)(q_ts)
-    p_ee_ts = _planar_position_from_pose(chi_ee_ts)
+
+    p_ee_ts = jax.vmap(forward_kinematics_end_effector)(q_ts)
+
+    # =====================================================
+    # Positions at multiple arc-length points
+    # =====================================================
+    L_total = float(jnp.sum(robot.L))
+    s_points = jnp.linspace(0.0, L_total, 21)  # 21 equally spaced points from 0 to L
+
+    all_positions = []
+
+    for s in s_points:
+        fk = jax.jit(partial(robot.forward_kinematics, s=s))
+        chi_ts = jax.vmap(fk)(q_ts)
+        p_ts = _planar_position_from_pose(chi_ts)   # shape (T, 2)
+        all_positions.append(p_ts)
+
+    # Stack → shape (T, num_points, 2)
+    all_positions = jnp.stack(all_positions, axis=1)
+
+    x_all = all_positions[:, :, 0]   # shape (T, num_points)
+    z_all = all_positions[:, :, 1]   # shape (T, num_points)
+
+    # =====================================================
+    # Save to Excel matching your format
+    # =====================================================
+
+    s_np = np.array(s_points)
+
+    s_labels_x = [f"x_{s:.2f}m" for s in s_np]   # x_0.00m, x_0.03m, ...
+    s_labels_y = [f"y_{s:.2f}m" for s in s_np]   # z_0.00m, z_0.03m, ...
+    s_labels_z = [f"z_{s:.2f}m" for s in s_np]   # z_0.00m, z_0.03m, ...
+
+    df = pd.DataFrame(
+        np.hstack([
+            np.array(ts)[:, None],          # time column
+            np.array(x_all),                # x positions
+            np.array(x_all)*0,              # y positions
+            np.array(z_all),                # z positions
+        ]),
+        columns=["time"] + s_labels_x + s_labels_y + s_labels_z,
+    )
+
+    df.to_excel(
+        DATA_DIR / "Positions_21_planar_pcs_soromox.xlsx",
+        index=False
+    )
+
+    # =====================================================
+    # Save generalized coordinates q_ts to Excel
+    # =====================================================
+
+    q_np = np.array(q_ts)  # shape (T, num_q)
+
+    # Generate column labels
+    q_labels = [f"q_{{{i+1}}}" for i in range(q_np.shape[1])]
+
+    # Create DataFrame
+    df_q = pd.DataFrame(
+        np.hstack([
+            np.array(ts)[:, None],   # time column
+            q_np,                    # generalized coordinates
+        ]),
+        columns=["time"] + q_labels,
+    )
+
+    # Save to Excel
+    df_q.to_excel(
+        DATA_DIR / "Vector_q_planar_pcs_soromox.xlsx",
+        index=False
+    )
+
+    # =====================================================
+    # =====================================================
+    # =====================================================
 
     # build [t, x, z]
     data_jnp = jnp.column_stack((ts, p_ee_ts))
@@ -160,30 +223,6 @@ if __name__ == "__main__":
         header="t,x,z",
         comments="",
     )
-
-    # plt.figure()
-    # for segment_idx in range(num_segments):
-    #     plt.plot(
-    #         ts,
-    #         q_ts[:, 3 * segment_idx + 0],
-    #         label=r"$\kappa_\mathrm{be," + str(segment_idx + 1) + "}$ [rad/m]",
-    #     )
-    #     plt.plot(
-    #         ts,
-    #         q_ts[:, 3 * segment_idx + 2],
-    #         label=r"$\sigma_\mathrm{sh," + str(segment_idx + 1) + "}$ [-]",
-    #     )
-    #     plt.plot(
-    #         ts,
-    #         q_ts[:, 3 * segment_idx + 1],
-    #         label=r"$\sigma_\mathrm{ax," + str(segment_idx + 1) + "}$ [-]",
-    #     )
-    # plt.xlabel("Time [s]")
-    # plt.ylabel("Configuration")
-    # plt.legend()
-    # plt.grid(True)
-    # plt.tight_layout()
-    # plt.show()
 
     # plot end-effector position vs time
     plt.figure()

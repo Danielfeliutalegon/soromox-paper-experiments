@@ -6,6 +6,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from diffrax import Tsit5
+import pandas as pd 
 
 from soromox.rendering import MatplotlibRenderer
 from soromox.rendering.config import (
@@ -14,14 +15,7 @@ from soromox.rendering.config import (
     RendererConfig,
     SceneConfig,
 )
-from soromox.systems import (
-    PCS,
-    LinkSpec,
-    RodConstitutiveLaw,
-    SystemState,
-    TorsionRodModel,
-    TransverseShearRodModel,
-)
+from soromox.systems import PCS, LinkSpec, SystemState
 
 jax.config.update("jax_enable_x64", True)  # double precision
 
@@ -32,6 +26,16 @@ jnp.set_printoptions(
 )
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+
+def _spatial_position_from_pose(chi_ts: jax.Array) -> jax.Array:
+    """Extract the three translational coordinates from SE(3) poses."""
+
+    if chi_ts.ndim != 3 or chi_ts.shape[1:] != (4, 4):
+        raise ValueError(
+            f"Expected spatial poses with shape (T, 4, 4), got {chi_ts.shape}"
+        )
+
+    return chi_ts[:, :3, 3]
 
 if __name__ == "__main__":
     num_segments = 2
@@ -49,10 +53,6 @@ if __name__ == "__main__":
     )
     links = [
         LinkSpec.circular(
-            constitutive_law=RodConstitutiveLaw(
-                transverse_shear=TransverseShearRodModel.UNIFORM,
-                torsion=TorsionRodModel.POLAR_MOMENT,
-            ),
             length=float(segment_lengths[index]),
             radius=3e-2,
             density=float(rho[index]),
@@ -132,6 +132,82 @@ if __name__ == "__main__":
         )
     )
     g_ee_ts = jax.vmap(forward_kinematics_end_effector)(q_ts)
+
+    # =====================================================
+    # Positions at multiple arc-length points
+    # =====================================================
+    L_total = float(jnp.sum(robot.L))
+    s_points = jnp.linspace(0.0, L_total, 21)  # 21 equally spaced points from 0 to L
+
+    all_positions = []
+
+    for s in s_points:
+        fk = jax.jit(partial(robot.forward_kinematics, s=s))
+        chi_ts = jax.vmap(fk)(q_ts)
+        p_ts = _spatial_position_from_pose(chi_ts)   # shape (T, 2)
+        all_positions.append(p_ts)
+
+    # Stack → shape (T, num_points, 2)
+    all_positions = jnp.stack(all_positions, axis=1)
+
+    x_all = all_positions[:, :, 0]   # shape (T, num_points)
+    y_all = all_positions[:, :, 1]   # shape (T, num_points)
+    z_all = all_positions[:, :, 2]   # shape (T, num_points)
+
+    # =====================================================
+    # Save to Excel matching your format
+    # =====================================================
+
+    s_np = np.array(s_points)
+
+    s_labels_x = [f"x_{s:.2f}m" for s in s_np]   # x_0.00m, x_0.03m, ...
+    s_labels_y = [f"y_{s:.2f}m" for s in s_np]   # z_0.00m, z_0.03m, ...
+    s_labels_z = [f"z_{s:.2f}m" for s in s_np]   # z_0.00m, z_0.03m, ...
+
+    df = pd.DataFrame(
+        np.hstack([
+            np.array(ts)[:, None],          # time column
+            np.array(x_all),                # x positions
+            np.array(y_all),                # y positions
+            np.array(z_all),                # z positions
+        ]),
+        columns=["time"] + s_labels_x + s_labels_y + s_labels_z,
+    )
+
+    df.to_excel(
+        DATA_DIR / "Positions_21_spatial_pcs_soromox.xlsx",
+        index=False
+    )
+
+    # =====================================================
+    # Save generalized coordinates q_ts to Excel
+    # =====================================================
+
+    q_np = np.array(q_ts)  # shape (T, num_q)
+
+    # Generate column labels
+    q_labels = [f"q_{{{i+1}}}" for i in range(q_np.shape[1])]
+
+    # Create DataFrame
+    df_q = pd.DataFrame(
+        np.hstack([
+            np.array(ts)[:, None],   # time column
+            q_np,                    # generalized coordinates
+        ]),
+        columns=["time"] + q_labels,
+    )
+
+    # Save to Excel
+    df_q.to_excel(
+        DATA_DIR / "Vector_q_spatial_pcs_soromox.xlsx",
+        index=False
+    )
+
+    # =====================================================
+    # =====================================================
+    # =====================================================    
+
+
 
     # build [t, x, y, z]
     data_jnp = jnp.column_stack(

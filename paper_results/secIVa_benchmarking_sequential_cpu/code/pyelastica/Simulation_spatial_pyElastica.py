@@ -21,41 +21,36 @@ Notes:
 
 from __future__ import annotations  # MUST be first (after docstring)
 
-import time
 from collections import defaultdict
 from dataclasses import dataclass
-from pathlib import Path
-
-import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib.pyplot as plt
 import pandas as pd
+import time
 from elastica import (
-    AnalyticalLinearDamper,
     BaseSystemCollection,
-    CallBackBaseClass,
-    CallBacks,
-    Connections,
     Constraints,
-    Contact,
-    CosseratRod,
-    Damping,
     Forcing,
+    CallBacks,
+    Damping,
+    Contact,
+    Connections,
+    CosseratRod,
+    OneEndFixedBC,
+    AnalyticalLinearDamper,
+    PositionVerlet,
+    CallBackBaseClass,
+    RodSelfContact,
     GravityForces,
     NoForces,
-    OneEndFixedBC,
-    PositionVerlet,
-    RodSelfContact,
 )
-
-DATA_DIR = Path(__file__).resolve().parents[2] / "data"
-
+from elastica.timestepper import extend_stepper_interface
+from scipy.interpolate import interp1d  
 
 # -----------------------------
 # System definition
 # -----------------------------
-class RodSimulator(
-    BaseSystemCollection, Constraints, Connections, Forcing, CallBacks, Damping, Contact
-):
+class RodSimulator(BaseSystemCollection, Constraints, Connections, Forcing, CallBacks, Damping, Contact):
     pass
 
 
@@ -99,9 +94,7 @@ class SimpleTendonLikeActuation(NoForces):
             return system.external_torques
         if hasattr(system, "external_torques_collection"):
             return system.external_torques_collection
-        raise AttributeError(
-            "Could not find external torques array on system (external_torques / external_torques_collection)."
-        )
+        raise AttributeError("Could not find external torques array on system (external_torques / external_torques_collection).")
 
     def apply_torques(self, system, time: float = 0.0):
         # director_collection is shape (3,3,n_elems)
@@ -126,9 +119,7 @@ class SimpleTendonLikeActuation(NoForces):
         v_world = d[:, 1, :]  # (3, n_elems)
 
         # world torque vector per element
-        torque_world = (tau_u * tau_elem)[None, :] * u_world + (tau_v * tau_elem)[
-            None, :
-        ] * v_world  # (3,n_elems)
+        torque_world = (tau_u * tau_elem)[None, :] * u_world + (tau_v * tau_elem)[None, :] * v_world  # (3,n_elems)
 
         # Apply to external torques
         ext_tau = self._get_external_torques(system)
@@ -141,9 +132,7 @@ class SimpleTendonLikeActuation(NoForces):
         elif ext_tau.shape[1] == n_elems:
             ext_tau += torque_world
         else:
-            raise RuntimeError(
-                f"Unexpected external torques shape: {ext_tau.shape} (expected (3,{n_elems}) or (3,{n_elems + 1}))"
-            )
+            raise RuntimeError(f"Unexpected external torques shape: {ext_tau.shape} (expected (3,{n_elems}) or (3,{n_elems+1}))")
 
 
 # -----------------------------
@@ -175,7 +164,7 @@ class RodCallBack(CallBackBaseClass):
 def simulate(
     final_time: float = 3.0,
     dt: float = 1e-4,
-    n_elems: int = 12,
+    n_elems: int =  12,
     length: float = 0.6,
     radius: float = 0.03,
     density: float = 1000.0,
@@ -183,7 +172,7 @@ def simulate(
     poisson_ratio: float = 0.5,
     damping_nu: float = 0.048,
     add_gravity: bool = True,
-    gravity: np.ndarray = np.array([-9.81 * 1, -9.81 * 1, -9.81 * 0]),
+    gravity: np.ndarray = np.array([-9.81*1, -9.81*1, -9.81*0]),
     add_self_contact: bool = False,
     step_skip: int = 20,
 ):
@@ -227,9 +216,7 @@ def simulate(
 
     # Gravity (optional)
     if add_gravity:
-        sim.add_forcing_to(rod).using(
-            GravityForces, acc_gravity=np.asarray(gravity, dtype=float)
-        )
+        sim.add_forcing_to(rod).using(GravityForces, acc_gravity=np.asarray(gravity, dtype=float))
 
     # Self-contact (optional)
     if add_self_contact:
@@ -242,7 +229,7 @@ def simulate(
     # Tendon-like actuation params (4-channel)
     act_params = TendonActuationParams(
         activation=np.array([0.0, 0.0, 0.0, 0.0]),
-        torque_gain=0.08 * 0,
+        torque_gain=0.08*0,
         s_profile="tip",
     )
 
@@ -251,12 +238,11 @@ def simulate(
 
     # Diagnostics
     log = defaultdict(list)
-    sim.collect_diagnostics(rod).using(
-        RodCallBack, step_skip=step_skip, callback_params=log
-    )
+    sim.collect_diagnostics(rod).using(RodCallBack, step_skip=step_skip, callback_params=log)
 
     # Finalize
     sim.finalize()
+    do_step, stages_and_updates = extend_stepper_interface(stepper, sim)
 
     # Time loop
     n_steps = int(np.round(final_time / dt))
@@ -269,15 +255,16 @@ def simulate(
         else:
             act_params.activation[:] = np.array([0.0, 0.0, 1.0, 0.0])  # +v bend
 
-        time = stepper.step(sim, time, dt)
+        time = do_step(stepper, stages_and_updates, sim, time, dt)
 
     return log
-
 
 start = time.perf_counter()
 
 if __name__ == "__main__":
-    data = simulate()
+    data = simulate(
+
+    )
     elapsed = time.perf_counter() - start
     print(f"Elapsed time: {elapsed:.6f} seconds")
 
@@ -287,8 +274,23 @@ if __name__ == "__main__":
     print("Final tip position [m]:", tip)
 
     time = np.array(data["time"])  # (N,)
-    positions = data["position"]  # list of (3, n_nodes)
+    positions = data["position"]   # list of (3, n_nodes)
     tip_pos = np.array([p[:, -1] for p in positions])  # (N, 3)
+
+    # ========== INTERPOLATION AT QUERY POINTS ==========
+    n_elems = 12                                              # must match simulate()
+    length = 0.6                                              # must match simulate()
+    s_nodes = np.linspace(0, length, n_elems + 1)             # arc-length at each node
+    Npoints = 21
+    query_points = np.linspace(0, length, Npoints)            # 21 points from 0.03m to tip (0.6m)
+
+    query_positions = []
+    for pos in positions:                                     # pos shape: (3, n_nodes)
+        interp = interp1d(s_nodes, pos, axis=1, kind='cubic')
+        query_positions.append(interp(query_points))          
+
+    query_positions = np.array(query_positions)               # shape (N, 3, 21)    
+
     x = tip_pos[:, 0]
     y = tip_pos[:, 1]
     z = tip_pos[:, 2]
@@ -313,10 +315,23 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.show()
 
-    df = pd.DataFrame({"time": time, "x": x, "y": y, "z": z})
+    df = pd.DataFrame({
+    'time': time,
+    'x': x,
+    'y': y,
+    'z': z
+    })
+
+    df2 = pd.DataFrame({
+    'time': time,
+    **{f'x_{s:.2f}m': query_positions[:, 0, i] for i, s in enumerate(query_points)},
+    **{f'y_{s:.2f}m': query_positions[:, 1, i] for i, s in enumerate(query_points)},
+    **{f'z_{s:.2f}m': query_positions[:, 2, i] for i, s in enumerate(query_points)},
+    })
 
     # Save to Excel
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    file_path = DATA_DIR / "end_effector_position_spatial_pyelastica.xlsx"
+    file_path = r"Results\end_effector_position_spatial_pyElastica.xlsx"
+    file_path2 = r"Results\Positions_21_spatial_pyElastica.xlsx"
 
     df.to_excel(file_path, index=False)
+    df2.to_excel(file_path2, index=False)
