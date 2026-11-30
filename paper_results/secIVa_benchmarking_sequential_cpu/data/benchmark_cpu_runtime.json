@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "timestamp_utc": "2026-11-30T20:53:16.076268+00:00",
-  "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+  "timestamp_utc": "2026-11-30T22:18:16.127376+00:00",
+  "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
   "simulation_duration_s": 3.0,
   "solver_dt_s": 0.0001,
   "save_dt_s": 0.001,
@@ -213,7 +213,7 @@
   "governor": "powersave",
   "scaling_driver": "intel_pstate",
   "max_frequency_khz": 5500000,
-  "uv_lock_sha256": "e22b37ee114bb38062dc270921229f93beb8e11841dc22650d55b687a2cef60b",
+  "uv_lock_sha256": "9e886b4682afc357547b323eede996c0edefe776b057dcc4a2a924139f1307f0",
   "python_version": "3.12.13",
   "sorosim_revision": "24d573a3e864ffda87c42ee462a6ed620133cc7b",
   "sorosim_kernels": {
@@ -263,169 +263,177 @@
             "pyelastica": "0.3.3.post2",
             "coomm": "0.1.1"
           },
-          "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+          "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
           "duration": 3.0,
           "solver_dt": 0.0001,
           "save_dt": 0.001,
           "num_internal_dofs": 6,
           "solver": "Tsit5",
+          "execution_backend": "jax",
+          "jax_platform": "cpu",
+          "soromox_installation": {
+            "version": "0.6.0",
+            "repository": "https://github.com/phi-lab-research/soromox",
+            "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+          },
           "cpu_affinity": [
             4
           ],
-          "first_call_seconds": 2.6266463061328977,
+          "first_call_seconds": 2.642487447941676,
           "samples_seconds": [
-            1.0938574119936675,
-            1.0779225369915366,
-            1.0772365860175341,
-            1.0787576329894364,
-            1.0772349839098752
+            1.078305418137461,
+            1.1059837231878191,
+            1.0863786158151925,
+            1.080111337825656,
+            1.0904148248955607
           ],
           "cpu_samples_seconds": [
-            1.0937103509999995,
-            1.0776072479999996,
-            1.0770361249999993,
-            1.0784218060000015,
-            1.0768701109999999
+            1.07810863,
+            1.105760955,
+            1.0861557029999993,
+            1.0799486819999995,
+            1.0901978030000006
           ],
           "repeat_max_state_difference": 0.0,
-          "rollout_sha256": "fd2c4d890ad1f759bf689eb890a56649167cee05aa2ff1eff5f95bb8c828bfe7",
-          "idle_fraction_before": 0.995,
+          "rollout_sha256": "0fffde7b81103943b3c733336227c8c4363b2ae1986751febb5d11d0b3603e02",
+          "idle_fraction_before": 1.0,
           "load_monitor": {
-            "peak_background_busy_fraction": 0.05780095610604086,
-            "mean_background_busy_fraction": 0.05432378904094464,
+            "peak_background_busy_fraction": 0.11605584642233857,
+            "mean_background_busy_fraction": 0.02995374217295037,
             "observed_frequency_khz": {
               "min": 800000,
-              "max": 5476756,
-              "median": 5428698.0
+              "max": 5500000,
+              "median": 5463560.5
             },
-            "observed_task_runtime_s": 11.061720328,
-            "observed_task_runqueue_wait_s": 1.174638122,
+            "observed_task_runtime_s": 11.072754333,
+            "observed_task_runqueue_wait_s": 1.148232745,
             "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
             "samples": [
               {
-                "elapsed_s": 1.0024788181763142,
+                "elapsed_s": 1.001641581999138,
                 "selected_cpu_busy_fraction": 0.99,
-                "background_busy_fraction": 0.057441253263707526,
-                "frequency_khz": 5415528,
-                "observed_task_runtime_s": 0.997647768,
-                "observed_task_runqueue_wait_s": 0.131670967
+                "background_busy_fraction": 0.004355400696864131,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 0.997808268,
+                "observed_task_runqueue_wait_s": 0.136269798
               },
               {
-                "elapsed_s": 2.0032785900402814,
+                "elapsed_s": 2.002378405071795,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.056570931244560474,
-                "frequency_khz": 5384582,
-                "observed_task_runtime_s": 1.9996233,
-                "observed_task_runqueue_wait_s": 0.584321244
+                "background_busy_fraction": 0.012614180078294956,
+                "frequency_khz": 5466307,
+                "observed_task_runtime_s": 1.997655043,
+                "observed_task_runqueue_wait_s": 0.577698844
               },
               {
-                "elapsed_s": 3.0047405941877514,
+                "elapsed_s": 3.0031223399564624,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.0534550195567145,
-                "frequency_khz": 5451140,
-                "observed_task_runtime_s": 3.000635159,
-                "observed_task_runqueue_wait_s": 0.878309108
+                "background_busy_fraction": 0.018284719198955135,
+                "frequency_khz": 5392830,
+                "observed_task_runtime_s": 2.998470563,
+                "observed_task_runqueue_wait_s": 0.832716275
               },
               {
-                "elapsed_s": 4.006431067129597,
+                "elapsed_s": 4.004011438926682,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.05780095610604086,
-                "frequency_khz": 5452119,
-                "observed_task_runtime_s": 4.002460478,
-                "observed_task_runqueue_wait_s": 1.087367736
+                "background_busy_fraction": 0.04869565217391303,
+                "frequency_khz": 5496939,
+                "observed_task_runtime_s": 3.999293017,
+                "observed_task_runqueue_wait_s": 1.059256921
               },
               {
-                "elapsed_s": 5.007725055096671,
+                "elapsed_s": 5.004807668970898,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.05311275576839358,
-                "frequency_khz": 5437445,
-                "observed_task_runtime_s": 5.003287359,
-                "observed_task_runqueue_wait_s": 1.090941124
+                "background_busy_fraction": 0.11605584642233857,
+                "frequency_khz": 5496408,
+                "observed_task_runtime_s": 5.000162636,
+                "observed_task_runqueue_wait_s": 1.062922205
               },
               {
-                "elapsed_s": 6.009142543189228,
+                "elapsed_s": 6.005796757992357,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.05032537960954442,
-                "frequency_khz": 5476756,
-                "observed_task_runtime_s": 6.004129074,
-                "observed_task_runqueue_wait_s": 1.103386229
+                "background_busy_fraction": 0.06759703445268206,
+                "frequency_khz": 5474625,
+                "observed_task_runtime_s": 6.001016779,
+                "observed_task_runqueue_wait_s": 1.072608308
               },
               {
-                "elapsed_s": 7.010179989039898,
+                "elapsed_s": 7.006612922996283,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.05478260869565221,
-                "frequency_khz": 5319590,
-                "observed_task_runtime_s": 7.004832185,
-                "observed_task_runqueue_wait_s": 1.103718694
+                "background_busy_fraction": 0.014814814814814836,
+                "frequency_khz": 5460814,
+                "observed_task_runtime_s": 7.001742948,
+                "observed_task_runqueue_wait_s": 1.074956786
               },
               {
-                "elapsed_s": 8.011596995173022,
+                "elapsed_s": 8.007453441852704,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.054395126196692734,
-                "frequency_khz": 5425872,
-                "observed_task_runtime_s": 8.006623624,
-                "observed_task_runqueue_wait_s": 1.103958688
+                "background_busy_fraction": 0.013513513513513487,
+                "frequency_khz": 5397189,
+                "observed_task_runtime_s": 8.00256845,
+                "observed_task_runqueue_wait_s": 1.075179472
               },
               {
-                "elapsed_s": 9.012408287031576,
+                "elapsed_s": 9.008378652855754,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.053182214472537015,
-                "frequency_khz": 5323444,
-                "observed_task_runtime_s": 9.007319371,
-                "observed_task_runqueue_wait_s": 1.104294739
+                "background_busy_fraction": 0.01432291666666663,
+                "frequency_khz": 5422934,
+                "observed_task_runtime_s": 9.002355982,
+                "observed_task_runqueue_wait_s": 1.075437483
               },
               {
-                "elapsed_s": 10.01372130215168,
+                "elapsed_s": 10.00931060896255,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.05206073752711493,
-                "frequency_khz": 5431524,
-                "observed_task_runtime_s": 10.008091253,
-                "observed_task_runqueue_wait_s": 1.104556644
+                "background_busy_fraction": 0.01350762527233118,
+                "frequency_khz": 5434676,
+                "observed_task_runtime_s": 10.003169041,
+                "observed_task_runqueue_wait_s": 1.075658124
               },
               {
-                "elapsed_s": 11.015082069206983,
+                "elapsed_s": 11.010117809055373,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.05644811115935733,
-                "frequency_khz": 5476087,
-                "observed_task_runtime_s": 11.004234238,
-                "observed_task_runqueue_wait_s": 1.170121298
+                "background_busy_fraction": 0.020017406440382968,
+                "frequency_khz": 5483332,
+                "observed_task_runtime_s": 11.002910526,
+                "observed_task_runqueue_wait_s": 1.14407337
               },
               {
-                "elapsed_s": 12.015706786187366,
-                "selected_cpu_busy_fraction": 0.07999999999999996,
-                "background_busy_fraction": 0.052310374891020084,
+                "elapsed_s": 12.010679922066629,
+                "selected_cpu_busy_fraction": 0.09999999999999998,
+                "background_busy_fraction": 0.015665796344647487,
                 "frequency_khz": 800000,
-                "observed_task_runtime_s": 11.061720328,
-                "observed_task_runqueue_wait_s": 1.174638122
+                "observed_task_runtime_s": 11.072754333,
+                "observed_task_runqueue_wait_s": 1.148232745
               }
             ]
           },
           "summary": {
-            "median_s": 1.0779225369915366,
-            "min_s": 1.0772349839098752,
-            "max_s": 1.0938574119936675,
-            "mean_s": 1.0810018303804099,
-            "std_s": 0.007213713429369877
+            "median_s": 1.0863786158151925,
+            "min_s": 1.078305418137461,
+            "max_s": 1.1059837231878191,
+            "mean_s": 1.0882387839723378,
+            "std_s": 0.011043158347029144
           },
           "stability": {
-            "coefficient_of_variation": 0.006673174111861898,
-            "range_over_median": 0.015420800209062556,
+            "coefficient_of_variation": 0.010147734586998374,
+            "range_over_median": 0.025477586402590444,
             "cpu_to_wall_ratios": [
-              0.9998655574373263,
-              0.9997075031083245,
-              0.9998139117997507,
-              0.9996886909726846,
-              0.9996612875414137
+              0.9998175024124418,
+              0.9997985791443865,
+              0.9997948111165407,
+              0.9998494082786096,
+              0.9998009730878513
             ],
             "stable": true,
             "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded."
           },
           "validation": {
-            "position_rmse_m": 1.5401177775112975e-08,
-            "max_position_difference_m": 6.109551785665776e-08,
+            "position_rmse_m": 1.5401177988893245e-08,
+            "max_position_difference_m": 6.109551881074643e-08,
             "reference_sha256": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410",
             "num_compared_times": 3001
-          }
+          },
+          "measurement_completed_at_utc": "2026-11-30T21:48:21.008703+00:00"
         },
         "sorosim": {
           "absolute_tolerance": 1e-06,
@@ -1966,7 +1974,9 @@
             "max_position_difference_m": 2.2174211860755644e-06,
             "reference_sha256": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
             "num_compared_times": 30001
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         },
         "pyelastica": {
           "schema_version": 1,
@@ -2164,10 +2174,12 @@
             "max_position_difference_m": 1.441936212847856e-13,
             "reference_sha256": "ab932c5503414e7ab4922292ece1305fcb2e2e6a47adfe521c968b768d4ee7e3",
             "num_compared_times": 1501
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         }
       },
-      "soromox_s": 1.0779225369915366,
+      "soromox_s": 1.0863786158151925,
       "sorosim_s": 28.689432,
       "pyelastica_s": 0.3349922120105475
     },
@@ -2200,257 +2212,265 @@
             "pyelastica": "0.3.3.post2",
             "coomm": "0.1.1"
           },
-          "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+          "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
           "duration": 3.0,
           "solver_dt": 0.0001,
           "save_dt": 0.001,
           "num_internal_dofs": 12,
           "solver": "Tsit5",
+          "execution_backend": "jax",
+          "jax_platform": "cpu",
+          "soromox_installation": {
+            "version": "0.6.0",
+            "repository": "https://github.com/phi-lab-research/soromox",
+            "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+          },
           "cpu_affinity": [
             4
           ],
-          "first_call_seconds": 4.73950325907208,
+          "first_call_seconds": 4.757785607827827,
           "samples_seconds": [
-            2.81052583293058,
-            2.8093227760400623,
-            2.8089518120978028,
-            2.809529097052291,
-            2.8287058260757476
+            2.810196331003681,
+            2.813428560970351,
+            2.8078298640903085,
+            2.8298480678349733,
+            2.8046525528188795
           ],
           "cpu_samples_seconds": [
-            2.8099232159999996,
-            2.808516375,
-            2.8082799830000003,
-            2.8089328920000014,
-            2.8085482520000014
+            2.809562614999999,
+            2.8130054919999985,
+            2.8070518300000007,
+            2.808410318,
+            2.80374617
           ],
           "repeat_max_state_difference": 0.0,
-          "rollout_sha256": "ce9179a2965eaf704deee5804e95f5a5a0746de543c99ab7316038e383d8322a",
+          "rollout_sha256": "56b8e808bebf9ee42c4a738b9b2d969b360a4b547f1c8a66f3c162c3973ec5a2",
           "idle_fraction_before": 1.0,
           "load_monitor": {
-            "peak_background_busy_fraction": 0.013472403302911773,
-            "mean_background_busy_fraction": 0.009189706824522349,
+            "peak_background_busy_fraction": 0.0710549258936356,
+            "mean_background_busy_fraction": 0.013913207444124,
             "observed_frequency_khz": {
               "min": 800000,
-              "max": 5500055,
-              "median": 5483576.0
+              "max": 5500000,
+              "median": 5463659.0
             },
-            "observed_task_runtime_s": 22.18931753,
-            "observed_task_runqueue_wait_s": 1.305117497,
+            "observed_task_runtime_s": 22.21149609,
+            "observed_task_runqueue_wait_s": 1.343961732,
             "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
             "samples": [
               {
-                "elapsed_s": 1.0013643451966345,
+                "elapsed_s": 1.0015191398561,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.005219660722053043,
-                "frequency_khz": 5483255,
-                "observed_task_runtime_s": 0.997279498,
-                "observed_task_runqueue_wait_s": 0.135189009
+                "background_busy_fraction": 0.014335360556038235,
+                "frequency_khz": 5463659,
+                "observed_task_runtime_s": 0.997764224,
+                "observed_task_runqueue_wait_s": 0.136057398
               },
               {
-                "elapsed_s": 2.002126133069396,
+                "elapsed_s": 2.002302706008777,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013472403302911773,
-                "frequency_khz": 5500055,
-                "observed_task_runtime_s": 1.998119082,
-                "observed_task_runqueue_wait_s": 0.556425502
-              },
-              {
-                "elapsed_s": 3.002886774018407,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013066202090592283,
-                "frequency_khz": 5463906,
-                "observed_task_runtime_s": 2.997915874,
-                "observed_task_runqueue_wait_s": 0.884361005
-              },
-              {
-                "elapsed_s": 4.0038600789848715,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006084311169056944,
-                "frequency_khz": 5424474,
-                "observed_task_runtime_s": 3.99874887,
-                "observed_task_runqueue_wait_s": 1.156612004
-              },
-              {
-                "elapsed_s": 5.004824550123885,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010457516339869244,
-                "frequency_khz": 5475968,
-                "observed_task_runtime_s": 4.999557471,
-                "observed_task_runqueue_wait_s": 1.160154937
-              },
-              {
-                "elapsed_s": 6.00573466415517,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013026487190620939,
-                "frequency_khz": 5406995,
-                "observed_task_runtime_s": 6.000408098,
-                "observed_task_runqueue_wait_s": 1.160303291
-              },
-              {
-                "elapsed_s": 7.006474803201854,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008684324793747256,
-                "frequency_khz": 5499944,
-                "observed_task_runtime_s": 7.00120021,
-                "observed_task_runqueue_wait_s": 1.160509722
-              },
-              {
-                "elapsed_s": 8.007381089031696,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006110868616324705,
-                "frequency_khz": 5495904,
-                "observed_task_runtime_s": 8.002092325,
-                "observed_task_runqueue_wait_s": 1.171799715
-              },
-              {
-                "elapsed_s": 9.008327800082043,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011294526498696777,
-                "frequency_khz": 5492155,
-                "observed_task_runtime_s": 9.002866895,
-                "observed_task_runqueue_wait_s": 1.17202398
-              },
-              {
-                "elapsed_s": 10.009257114026695,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008718395815169977,
-                "frequency_khz": 5461244,
-                "observed_task_runtime_s": 10.003551091,
-                "observed_task_runqueue_wait_s": 1.172338504
-              },
-              {
-                "elapsed_s": 11.010174063034356,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.00694444444444442,
-                "frequency_khz": 5499944,
-                "observed_task_runtime_s": 11.004320406,
-                "observed_task_runqueue_wait_s": 1.172608974
-              },
-              {
-                "elapsed_s": 12.010999937076122,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008293321693583544,
-                "frequency_khz": 5484856,
-                "observed_task_runtime_s": 12.004979177,
-                "observed_task_runqueue_wait_s": 1.172949038
-              },
-              {
-                "elapsed_s": 13.01180267916061,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01041666666666663,
-                "frequency_khz": 5483603,
-                "observed_task_runtime_s": 13.004736216,
-                "observed_task_runqueue_wait_s": 1.173190546
-              },
-              {
-                "elapsed_s": 14.012608899036422,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010457516339869244,
-                "frequency_khz": 5481745,
-                "observed_task_runtime_s": 14.005513644,
-                "observed_task_runqueue_wait_s": 1.173446814
-              },
-              {
-                "elapsed_s": 15.013526597060263,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.0052242054854158,
+                "background_busy_fraction": 0.01002615518744554,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 15.006306515,
-                "observed_task_runqueue_wait_s": 1.173652547
+                "observed_task_runtime_s": 1.998717771,
+                "observed_task_runqueue_wait_s": 0.582961579
               },
               {
-                "elapsed_s": 16.014443482039496,
+                "elapsed_s": 3.0030948279891163,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01255411255411254,
-                "frequency_khz": 5492867,
-                "observed_task_runtime_s": 16.007049475,
-                "observed_task_runqueue_wait_s": 1.173950573
+                "background_busy_fraction": 0.007822685788787531,
+                "frequency_khz": 5454164,
+                "observed_task_runtime_s": 2.999557898,
+                "observed_task_runqueue_wait_s": 0.923866043
               },
               {
-                "elapsed_s": 17.015406595077366,
+                "elapsed_s": 4.004199109971523,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009162303664921434,
-                "frequency_khz": 5475472,
-                "observed_task_runtime_s": 17.007825713,
-                "observed_task_runqueue_wait_s": 1.174173186
+                "background_busy_fraction": 0.010883761427949445,
+                "frequency_khz": 5488991,
+                "observed_task_runtime_s": 4.000308876,
+                "observed_task_runqueue_wait_s": 1.197543957
               },
               {
-                "elapsed_s": 18.016183893196285,
+                "elapsed_s": 5.005141688045114,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006959547629404095,
-                "frequency_khz": 5483576,
-                "observed_task_runtime_s": 18.008506707,
-                "observed_task_runqueue_wait_s": 1.17449079
+                "background_busy_fraction": 0.011314186248912117,
+                "frequency_khz": 5438129,
+                "observed_task_runtime_s": 5.000115115,
+                "observed_task_runqueue_wait_s": 1.201798979
               },
               {
-                "elapsed_s": 19.017065689200535,
+                "elapsed_s": 6.005795060889795,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.005671902268760909,
+                "background_busy_fraction": 0.007388092133854829,
+                "frequency_khz": 5405924,
+                "observed_task_runtime_s": 6.000909852,
+                "observed_task_runqueue_wait_s": 1.202004125
+              },
+              {
+                "elapsed_s": 7.006724204868078,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.006971677559912903,
+                "frequency_khz": 5454093,
+                "observed_task_runtime_s": 7.001772696,
+                "observed_task_runqueue_wait_s": 1.202141952
+              },
+              {
+                "elapsed_s": 8.00764700002037,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.012592270950933515,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 19.009264593,
-                "observed_task_runqueue_wait_s": 1.17843511
+                "observed_task_runtime_s": 8.002547304,
+                "observed_task_runqueue_wait_s": 1.207125362
               },
               {
-                "elapsed_s": 20.01801388314925,
+                "elapsed_s": 9.008580898866057,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011270047680970952,
-                "frequency_khz": 5486206,
-                "observed_task_runtime_s": 19.990558337,
-                "observed_task_runqueue_wait_s": 1.198140125
+                "background_busy_fraction": 0.00870322019147085,
+                "frequency_khz": 5488343,
+                "observed_task_runtime_s": 9.003383012,
+                "observed_task_runqueue_wait_s": 1.207290095
               },
               {
-                "elapsed_s": 21.018854004098102,
+                "elapsed_s": 10.009573563933372,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010879025239338591,
-                "frequency_khz": 5405360,
-                "observed_task_runtime_s": 20.990338487,
-                "observed_task_runqueue_wait_s": 1.198358644
+                "background_busy_fraction": 0.0710549258936356,
+                "frequency_khz": 5449475,
+                "observed_task_runtime_s": 10.00412177,
+                "observed_task_runqueue_wait_s": 1.207552032
               },
               {
-                "elapsed_s": 22.019529900047928,
+                "elapsed_s": 11.010378025937825,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.004786771105309007,
-                "frequency_khz": 5478324,
-                "observed_task_runtime_s": 21.989996796,
-                "observed_task_runqueue_wait_s": 1.300435152
+                "background_busy_fraction": 0.04323144104803489,
+                "frequency_khz": 5449023,
+                "observed_task_runtime_s": 11.004979493,
+                "observed_task_runqueue_wait_s": 1.210392657
               },
               {
-                "elapsed_s": 23.020162758184597,
-                "selected_cpu_busy_fraction": 0.21999999999999997,
-                "background_busy_fraction": 0.012608695652173929,
+                "elapsed_s": 12.011275711003691,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.018687527162103423,
+                "frequency_khz": 5475358,
+                "observed_task_runtime_s": 12.005735493,
+                "observed_task_runqueue_wait_s": 1.210637035
+              },
+              {
+                "elapsed_s": 13.012075787875801,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009154315605928498,
+                "frequency_khz": 5445648,
+                "observed_task_runtime_s": 13.005567254,
+                "observed_task_runqueue_wait_s": 1.210805931
+              },
+              {
+                "elapsed_s": 14.01306710485369,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.006947459834997782,
+                "frequency_khz": 5441556,
+                "observed_task_runtime_s": 14.006335476,
+                "observed_task_runqueue_wait_s": 1.211088867
+              },
+              {
+                "elapsed_s": 15.014026992022991,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.008707009142359556,
+                "frequency_khz": 5493751,
+                "observed_task_runtime_s": 15.007033172,
+                "observed_task_runqueue_wait_s": 1.211391909
+              },
+              {
+                "elapsed_s": 16.014800878008828,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.01085069444444442,
+                "frequency_khz": 5476692,
+                "observed_task_runtime_s": 16.00776226,
+                "observed_task_runqueue_wait_s": 1.211714838
+              },
+              {
+                "elapsed_s": 17.015622013946995,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.007410636442894525,
+                "frequency_khz": 5398658,
+                "observed_task_runtime_s": 17.008455481,
+                "observed_task_runqueue_wait_s": 1.212022709
+              },
+              {
+                "elapsed_s": 18.016519649885595,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.005652173913043512,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 17.988485262,
+                "observed_task_runqueue_wait_s": 1.232993413
+              },
+              {
+                "elapsed_s": 19.017411565873772,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.010874293170943905,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 18.989147128,
+                "observed_task_runqueue_wait_s": 1.23338065
+              },
+              {
+                "elapsed_s": 20.018327198922634,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009126466753585416,
+                "frequency_khz": 5464597,
+                "observed_task_runtime_s": 19.989919769,
+                "observed_task_runqueue_wait_s": 1.233608624
+              },
+              {
+                "elapsed_s": 21.018991257064044,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.008688097306689846,
+                "frequency_khz": 5445532,
+                "observed_task_runtime_s": 20.989597708,
+                "observed_task_runqueue_wait_s": 1.233931298
+              },
+              {
+                "elapsed_s": 22.019839057000354,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.007407407407407418,
+                "frequency_khz": 5492429,
+                "observed_task_runtime_s": 21.990354339,
+                "observed_task_runqueue_wait_s": 1.33385168
+              },
+              {
+                "elapsed_s": 23.020359453978017,
+                "selected_cpu_busy_fraction": 0.26,
+                "background_busy_fraction": 0.012173913043478257,
                 "frequency_khz": 800000,
-                "observed_task_runtime_s": 22.18931753,
-                "observed_task_runqueue_wait_s": 1.305117497
+                "observed_task_runtime_s": 22.21149609,
+                "observed_task_runqueue_wait_s": 1.343961732
               }
             ]
           },
           "summary": {
-            "median_s": 2.809529097052291,
-            "min_s": 2.8089518120978028,
-            "max_s": 2.8287058260757476,
-            "mean_s": 2.8134070688392967,
-            "std_s": 0.008572090159710988
+            "median_s": 2.810196331003681,
+            "min_s": 2.8046525528188795,
+            "max_s": 2.8298480678349733,
+            "mean_s": 2.8131910753436387,
+            "std_s": 0.00985049801976577
           },
           "stability": {
-            "coefficient_of_variation": 0.0030468716221885026,
-            "range_over_median": 0.007031076488465778,
+            "coefficient_of_variation": 0.0035015389129096058,
+            "range_over_median": 0.008965749025476488,
             "cpu_to_wall_ratios": [
-              0.9997855856994733,
-              0.9997129553617192,
-              0.9997608256948699,
-              0.9997877918214425,
-              0.9928739235130325
+              0.999774494046309,
+              0.9998496251242268,
+              0.9997229055434382,
+              0.9924244166750003,
+              0.9996768288400043
             ],
             "stable": true,
             "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded."
           },
           "validation": {
-            "position_rmse_m": 1.6487287762549533e-08,
-            "max_position_difference_m": 6.659133495364667e-08,
+            "position_rmse_m": 1.6487287766101705e-08,
+            "max_position_difference_m": 6.659133502667098e-08,
             "reference_sha256": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12",
             "num_compared_times": 3001
-          }
+          },
+          "measurement_completed_at_utc": "2026-11-30T21:52:22.902992+00:00"
         },
         "sorosim": {
           "absolute_tolerance": 1e-06,
@@ -4063,7 +4083,9 @@
             "max_position_difference_m": 3.409236329310507e-06,
             "reference_sha256": "38299111e548e66547caf10a35ac043f158cc213e1da7df0b371b95af96b5012",
             "num_compared_times": 30001
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         },
         "pyelastica": {
           "schema_version": 1,
@@ -4253,10 +4275,12 @@
             "max_position_difference_m": 0.0,
             "reference_sha256": "48c5e34fd6440b72624b6641baed188af6094be71fe6751a876dfab8a8c9d854",
             "num_compared_times": 1501
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         }
       },
-      "soromox_s": 2.809529097052291,
+      "soromox_s": 2.810196331003681,
       "sorosim_s": 30.268374,
       "pyelastica_s": 0.33375737094320357
     },
@@ -4289,465 +4313,345 @@
             "pyelastica": "0.3.3.post2",
             "coomm": "0.1.1"
           },
-          "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+          "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
           "duration": 3.0,
           "solver_dt": 0.0001,
           "save_dt": 0.001,
           "num_internal_dofs": 12,
           "solver": "Tsit5",
+          "execution_backend": "jax",
+          "jax_platform": "cpu",
+          "soromox_installation": {
+            "version": "0.6.0",
+            "repository": "https://github.com/phi-lab-research/soromox",
+            "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+          },
           "cpu_affinity": [
             4
           ],
-          "first_call_seconds": 9.07486225408502,
+          "first_call_seconds": 5.609609335893765,
           "samples_seconds": [
-            6.420957228168845,
-            6.423227718099952,
-            6.408733983989805,
-            6.406684156041592,
-            6.421566349919885
+            3.829745583003387,
+            3.836008104030043,
+            3.824577716877684,
+            3.828106451081112,
+            3.848047212930396
           ],
           "cpu_samples_seconds": [
-            6.400156399,
-            6.422227253000003,
-            6.4073794799999995,
-            6.405664532000003,
-            6.4005305230000005
+            3.828481837,
+            3.834989586999999,
+            3.823638810000002,
+            3.8270603449999996,
+            3.8465570189999987
           ],
           "repeat_max_state_difference": 0.0,
-          "rollout_sha256": "96a376543b2cce9da7e4f991b088d7beb87b064a09f7b96965c7c517af5ba294",
-          "idle_fraction_before": 0.9900497512437811,
+          "rollout_sha256": "4496aff4f2ddbd1fc208d01f8bbcff04d50dd3a387a25feedc8693330e97e4c4",
+          "idle_fraction_before": 1.0,
           "load_monitor": {
-            "peak_background_busy_fraction": 0.03356582388840457,
-            "mean_background_busy_fraction": 0.010485074519737125,
+            "peak_background_busy_fraction": 0.1268462206776716,
+            "mean_background_busy_fraction": 0.018869617356772117,
             "observed_frequency_khz": {
               "min": 800000,
               "max": 5500055,
-              "median": 5483464.0
+              "median": 5489617.0
             },
-            "observed_task_runtime_s": 48.302570718,
-            "observed_task_runqueue_wait_s": 2.367268127,
+            "observed_task_runtime_s": 32.312645009,
+            "observed_task_runqueue_wait_s": 2.172118483,
             "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
             "samples": [
               {
-                "elapsed_s": 1.0013132269959897,
-                "selected_cpu_busy_fraction": 0.99,
-                "background_busy_fraction": 0.01263616557734204,
-                "frequency_khz": 5444305,
-                "observed_task_runtime_s": 0.997773775,
-                "observed_task_runqueue_wait_s": 0.123459779
-              },
-              {
-                "elapsed_s": 2.0021252310834825,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.007394519356241802,
-                "frequency_khz": 5482119,
-                "observed_task_runtime_s": 1.997656554,
-                "observed_task_runqueue_wait_s": 0.543710221
-              },
-              {
-                "elapsed_s": 3.0029118661768734,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010897994768962471,
-                "frequency_khz": 5478615,
-                "observed_task_runtime_s": 2.998475916,
-                "observed_task_runqueue_wait_s": 0.83606525
-              },
-              {
-                "elapsed_s": 4.003688800148666,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.014782608695652177,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 3.999348355,
-                "observed_task_runqueue_wait_s": 1.036713062
-              },
-              {
-                "elapsed_s": 5.004650752991438,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006094906399651712,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 5.00019938,
-                "observed_task_runqueue_wait_s": 1.393498835
-              },
-              {
-                "elapsed_s": 6.005503403022885,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011314186248912117,
-                "frequency_khz": 5477944,
-                "observed_task_runtime_s": 6.001017972,
-                "observed_task_runqueue_wait_s": 1.677022439
-              },
-              {
-                "elapsed_s": 7.006433418020606,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.012619669277632695,
-                "frequency_khz": 5438799,
-                "observed_task_runtime_s": 7.001802713,
-                "observed_task_runqueue_wait_s": 2.051953798
-              },
-              {
-                "elapsed_s": 8.007327265106142,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006524575902566387,
-                "frequency_khz": 5438353,
-                "observed_task_runtime_s": 8.002625252,
-                "observed_task_runqueue_wait_s": 2.059088832
-              },
-              {
-                "elapsed_s": 9.008361964020878,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.016500217108119886,
-                "frequency_khz": 5445264,
-                "observed_task_runtime_s": 9.00347191,
-                "observed_task_runqueue_wait_s": 2.062537647
-              },
-              {
-                "elapsed_s": 10.009296755073592,
-                "selected_cpu_busy_fraction": 1.0,
+                "elapsed_s": 1.0023391779977828,
+                "selected_cpu_busy_fraction": 0.9900990099009901,
                 "background_busy_fraction": 0.011299435028248594,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 10.003328174,
-                "observed_task_runqueue_wait_s": 2.062679424
+                "frequency_khz": 5491823,
+                "observed_task_runtime_s": 0.997501273,
+                "observed_task_runqueue_wait_s": 0.11591075
               },
               {
-                "elapsed_s": 11.009960829047486,
+                "elapsed_s": 2.0031764439772815,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009134406263592854,
-                "frequency_khz": 5403712,
-                "observed_task_runtime_s": 11.004151013,
-                "observed_task_runqueue_wait_s": 2.06285498
+                "background_busy_fraction": 0.01475694444444442,
+                "frequency_khz": 5458626,
+                "observed_task_runtime_s": 1.99943081,
+                "observed_task_runqueue_wait_s": 0.504609762
               },
               {
-                "elapsed_s": 12.01094998116605,
+                "elapsed_s": 3.0040235370397568,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.004805591961555278,
-                "frequency_khz": 5488129,
-                "observed_task_runtime_s": 12.005027305,
-                "observed_task_runqueue_wait_s": 2.062977075
+                "background_busy_fraction": 0.008726003490401424,
+                "frequency_khz": 5498438,
+                "observed_task_runtime_s": 3.00005513,
+                "observed_task_runqueue_wait_s": 0.797957595
               },
               {
-                "elapsed_s": 13.011921822093427,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010860121633362252,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 13.005867865,
-                "observed_task_runqueue_wait_s": 2.063134545
-              },
-              {
-                "elapsed_s": 14.012839204166085,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01043478260869568,
-                "frequency_khz": 5483464,
-                "observed_task_runtime_s": 14.006711241,
-                "observed_task_runqueue_wait_s": 2.063289629
-              },
-              {
-                "elapsed_s": 15.013610759051517,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.005659555942533756,
-                "frequency_khz": 5487141,
-                "observed_task_runtime_s": 15.007516345,
-                "observed_task_runqueue_wait_s": 2.078272418
-              },
-              {
-                "elapsed_s": 16.01452250708826,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010421189752496729,
-                "frequency_khz": 5488068,
-                "observed_task_runtime_s": 16.008373459,
-                "observed_task_runqueue_wait_s": 2.078444902
-              },
-              {
-                "elapsed_s": 17.015447807032615,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008282476024411456,
-                "frequency_khz": 5500055,
-                "observed_task_runtime_s": 17.009236425,
-                "observed_task_runqueue_wait_s": 2.078604901
-              },
-              {
-                "elapsed_s": 18.016385067021474,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010860121633362252,
-                "frequency_khz": 5493955,
-                "observed_task_runtime_s": 17.990184285,
-                "observed_task_runqueue_wait_s": 2.09868182
-              },
-              {
-                "elapsed_s": 19.017291713040322,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.004788855028297734,
-                "frequency_khz": 5500055,
-                "observed_task_runtime_s": 18.99002074,
-                "observed_task_runqueue_wait_s": 2.098868027
-              },
-              {
-                "elapsed_s": 20.018223432125524,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011713665943600904,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 19.990911378,
-                "observed_task_runqueue_wait_s": 2.099001945
-              },
-              {
-                "elapsed_s": 21.019180806120858,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009146341463414642,
-                "frequency_khz": 5492481,
-                "observed_task_runtime_s": 20.991743705,
-                "observed_task_runqueue_wait_s": 2.099195597
-              },
-              {
-                "elapsed_s": 22.019856562139466,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010008703220191428,
-                "frequency_khz": 5481221,
-                "observed_task_runtime_s": 21.992627419,
-                "observed_task_runqueue_wait_s": 2.104011108
-              },
-              {
-                "elapsed_s": 23.02075743395835,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.005662020905923382,
-                "frequency_khz": 5500055,
-                "observed_task_runtime_s": 22.993394051,
-                "observed_task_runqueue_wait_s": 2.104248461
-              },
-              {
-                "elapsed_s": 24.021675730124116,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011728931364031303,
-                "frequency_khz": 5497782,
-                "observed_task_runtime_s": 23.994240214,
-                "observed_task_runqueue_wait_s": 2.104426095
-              },
-              {
-                "elapsed_s": 25.022671723971143,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010000000000000009,
-                "frequency_khz": 5466758,
-                "observed_task_runtime_s": 24.995101852,
-                "observed_task_runqueue_wait_s": 2.104591471
-              },
-              {
-                "elapsed_s": 26.023496580077335,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008699434536755146,
-                "frequency_khz": 5444708,
-                "observed_task_runtime_s": 25.995943244,
-                "observed_task_runqueue_wait_s": 2.104769702
-              },
-              {
-                "elapsed_s": 27.024414313025773,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.00911458333333337,
-                "frequency_khz": 5446716,
-                "observed_task_runtime_s": 26.996742176,
-                "observed_task_runqueue_wait_s": 2.104992692
-              },
-              {
-                "elapsed_s": 28.025319864042103,
+                "elapsed_s": 4.005433113081381,
                 "selected_cpu_busy_fraction": 1.0,
                 "background_busy_fraction": 0.010017421602787402,
-                "frequency_khz": 5499004,
-                "observed_task_runtime_s": 27.997622446,
-                "observed_task_runqueue_wait_s": 2.108803174
+                "frequency_khz": 5479352,
+                "observed_task_runtime_s": 4.000907556,
+                "observed_task_runqueue_wait_s": 0.984050868
               },
               {
-                "elapsed_s": 29.026257612975314,
+                "elapsed_s": 5.006769089959562,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010013060513713534,
-                "frequency_khz": 5475393,
-                "observed_task_runtime_s": 28.997471826,
-                "observed_task_runqueue_wait_s": 2.108980904
+                "background_busy_fraction": 0.013037809647979182,
+                "frequency_khz": 5440320,
+                "observed_task_runtime_s": 5.001435385,
+                "observed_task_runqueue_wait_s": 1.343581975
               },
               {
-                "elapsed_s": 30.027084158966318,
+                "elapsed_s": 6.007627672050148,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.004784688995215336,
-                "frequency_khz": 5479645,
-                "observed_task_runtime_s": 29.998312069,
-                "observed_task_runqueue_wait_s": 2.109165843
+                "background_busy_fraction": 0.006102877070618962,
+                "frequency_khz": 5408916,
+                "observed_task_runtime_s": 6.002172947,
+                "observed_task_runqueue_wait_s": 1.639155559
               },
               {
-                "elapsed_s": 31.028033168055117,
+                "elapsed_s": 7.009133087005466,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.01041666666666663,
+                "frequency_khz": 5416249,
+                "observed_task_runtime_s": 7.002800876,
+                "observed_task_runqueue_wait_s": 1.875152993
+              },
+              {
+                "elapsed_s": 8.010519437957555,
                 "selected_cpu_busy_fraction": 1.0,
                 "background_busy_fraction": 0.010874293170943905,
-                "frequency_khz": 5496230,
-                "observed_task_runtime_s": 30.999116405,
-                "observed_task_runqueue_wait_s": 2.109386927
+                "frequency_khz": 5490442,
+                "observed_task_runtime_s": 8.00463009,
+                "observed_task_runqueue_wait_s": 1.875377421
               },
               {
-                "elapsed_s": 32.02905802614987,
+                "elapsed_s": 9.011597304139286,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011309264897781612,
-                "frequency_khz": 5475979,
-                "observed_task_runtime_s": 31.999845418,
-                "observed_task_runqueue_wait_s": 2.109682346
+                "background_busy_fraction": 0.00872219799389451,
+                "frequency_khz": 5489644,
+                "observed_task_runtime_s": 9.0053141,
+                "observed_task_runqueue_wait_s": 1.875694584
               },
               {
-                "elapsed_s": 33.030006806133315,
+                "elapsed_s": 10.013052053982392,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010425716768027837,
-                "frequency_khz": 5404165,
-                "observed_task_runtime_s": 33.000592884,
-                "observed_task_runqueue_wait_s": 2.109958679
+                "background_busy_fraction": 0.00521059487624842,
+                "frequency_khz": 5499516,
+                "observed_task_runtime_s": 10.006125922,
+                "observed_task_runqueue_wait_s": 1.875883759
               },
               {
-                "elapsed_s": 34.03093671496026,
+                "elapsed_s": 11.014561739051715,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.004357298474945481,
+                "background_busy_fraction": 0.011734028683181186,
+                "frequency_khz": 5483333,
+                "observed_task_runtime_s": 11.007757956,
+                "observed_task_runqueue_wait_s": 1.876253026
+              },
+              {
+                "elapsed_s": 12.016017160145566,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009565217391304337,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 34.001345591,
-                "observed_task_runqueue_wait_s": 2.112497086
+                "observed_task_runtime_s": 12.008589625,
+                "observed_task_runqueue_wait_s": 1.881660814
               },
               {
-                "elapsed_s": 35.03191550006159,
+                "elapsed_s": 13.016829786123708,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009561060408518007,
-                "frequency_khz": 5489500,
-                "observed_task_runtime_s": 35.002154961,
-                "observed_task_runqueue_wait_s": 2.112685738
+                "background_busy_fraction": 0.006974716652136004,
+                "frequency_khz": 5418518,
+                "observed_task_runtime_s": 13.009233398,
+                "observed_task_runqueue_wait_s": 1.882018172
               },
               {
-                "elapsed_s": 36.03293747617863,
+                "elapsed_s": 14.018300485098734,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009540329575021711,
+                "frequency_khz": 5482177,
+                "observed_task_runtime_s": 14.010033285,
+                "observed_task_runqueue_wait_s": 1.882219157
+              },
+              {
+                "elapsed_s": 15.019740812946111,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009138381201044377,
+                "frequency_khz": 5485283,
+                "observed_task_runtime_s": 15.011679025,
+                "observed_task_runqueue_wait_s": 1.882574801
+              },
+              {
+                "elapsed_s": 16.02115120412782,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.010000000000000009,
+                "frequency_khz": 5495231,
+                "observed_task_runtime_s": 16.012319067,
+                "observed_task_runqueue_wait_s": 1.882979843
+              },
+              {
+                "elapsed_s": 17.022194740129635,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009134406263592854,
+                "frequency_khz": 5476988,
+                "observed_task_runtime_s": 17.012984663,
+                "observed_task_runqueue_wait_s": 1.883315431
+              },
+              {
+                "elapsed_s": 18.023557031992823,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009142359599477623,
+                "frequency_khz": 5495166,
+                "observed_task_runtime_s": 18.014758223,
+                "observed_task_runqueue_wait_s": 1.883543109
+              },
+              {
+                "elapsed_s": 19.024964320939034,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.014341590612777066,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 19.015425232,
+                "observed_task_runqueue_wait_s": 1.883929619
+              },
+              {
+                "elapsed_s": 20.02605894394219,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.009122502172024372,
+                "frequency_khz": 5482649,
+                "observed_task_runtime_s": 20.016266076,
+                "observed_task_runqueue_wait_s": 1.884089846
+              },
+              {
+                "elapsed_s": 21.027496658964083,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.0034873583260680574,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 21.01791062,
+                "observed_task_runqueue_wait_s": 1.88444654
+              },
+              {
+                "elapsed_s": 22.028991172090173,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.012136974425661085,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 22.018700408,
+                "observed_task_runqueue_wait_s": 1.88465796
+              },
+              {
+                "elapsed_s": 23.030411646934226,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.010869565217391353,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 23.019338417,
+                "observed_task_runqueue_wait_s": 1.885062814
+              },
+              {
+                "elapsed_s": 24.031223383033648,
                 "selected_cpu_busy_fraction": 1.0,
                 "background_busy_fraction": 0.009146341463414642,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 36.003046082,
-                "observed_task_runqueue_wait_s": 2.112792894
+                "frequency_khz": 5487133,
+                "observed_task_runtime_s": 24.021156833,
+                "observed_task_runqueue_wait_s": 1.885245825
               },
               {
-                "elapsed_s": 37.03360749897547,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009150326797385588,
-                "frequency_khz": 5424178,
-                "observed_task_runtime_s": 37.00389099,
-                "observed_task_runqueue_wait_s": 2.112946929
-              },
-              {
-                "elapsed_s": 38.03454758506268,
+                "elapsed_s": 25.03267618897371,
                 "selected_cpu_busy_fraction": 1.0,
                 "background_busy_fraction": 0.004786771105309007,
+                "frequency_khz": 5500055,
+                "observed_task_runtime_s": 25.021805391,
+                "observed_task_runqueue_wait_s": 1.885598408
+              },
+              {
+                "elapsed_s": 26.034162061987445,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.012200435729847525,
+                "frequency_khz": 5491738,
+                "observed_task_runtime_s": 26.022631175,
+                "observed_task_runqueue_wait_s": 1.885773686
+              },
+              {
+                "elapsed_s": 27.035574682988226,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.01302083333333337,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 38.00472736,
-                "observed_task_runqueue_wait_s": 2.11310833
+                "observed_task_runtime_s": 27.024273606,
+                "observed_task_runqueue_wait_s": 1.886177687
               },
               {
-                "elapsed_s": 39.035451899049804,
+                "elapsed_s": 28.036411358974874,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010425716768027837,
+                "background_busy_fraction": 0.005231037489102031,
+                "frequency_khz": 5443588,
+                "observed_task_runtime_s": 28.02495966,
+                "observed_task_runqueue_wait_s": 1.886492641
+              },
+              {
+                "elapsed_s": 29.037737081060186,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.006530256856769667,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 39.005549052,
-                "observed_task_runqueue_wait_s": 2.113284892
+                "observed_task_runtime_s": 29.025539921,
+                "observed_task_runqueue_wait_s": 1.886913445
               },
               {
-                "elapsed_s": 40.03637437405996,
+                "elapsed_s": 30.039031750988215,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009577710056595579,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 40.006412388,
-                "observed_task_runqueue_wait_s": 2.113419857
+                "background_busy_fraction": 0.10725141120277903,
+                "frequency_khz": 5399626,
+                "observed_task_runtime_s": 30.026235705,
+                "observed_task_runqueue_wait_s": 1.887219068
               },
               {
-                "elapsed_s": 41.037180331069976,
+                "elapsed_s": 31.0399251349736,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.00737847222222221,
-                "frequency_khz": 5410372,
-                "observed_task_runtime_s": 40.986234418,
-                "observed_task_runqueue_wait_s": 2.133635133
+                "background_busy_fraction": 0.1268462206776716,
+                "frequency_khz": 5486605,
+                "observed_task_runtime_s": 31.026773195,
+                "observed_task_runqueue_wait_s": 1.994266588
               },
               {
-                "elapsed_s": 42.03810993814841,
+                "elapsed_s": 32.04086650814861,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008289703315881303,
-                "frequency_khz": 5446493,
-                "observed_task_runtime_s": 41.987096949,
-                "observed_task_runqueue_wait_s": 2.133770707
+                "background_busy_fraction": 0.05279232111692844,
+                "frequency_khz": 5489617,
+                "observed_task_runtime_s": 32.026550835,
+                "observed_task_runqueue_wait_s": 2.166946131
               },
               {
-                "elapsed_s": 43.03903973917477,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.03175293605915619,
-                "frequency_khz": 5397755,
-                "observed_task_runtime_s": 42.98792937,
-                "observed_task_runqueue_wait_s": 2.133936796
-              },
-              {
-                "elapsed_s": 44.03989688400179,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.03356582388840457,
-                "frequency_khz": 5460211,
-                "observed_task_runtime_s": 43.988783017,
-                "observed_task_runqueue_wait_s": 2.1340814
-              },
-              {
-                "elapsed_s": 45.04087184299715,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010439321444106087,
-                "frequency_khz": 5499354,
-                "observed_task_runtime_s": 44.98963418,
-                "observed_task_runqueue_wait_s": 2.134228419
-              },
-              {
-                "elapsed_s": 46.041824754094705,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013906996957844364,
-                "frequency_khz": 5469875,
-                "observed_task_runtime_s": 45.990487002,
-                "observed_task_runqueue_wait_s": 2.134373946
-              },
-              {
-                "elapsed_s": 47.042672066017985,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013466550825369294,
-                "frequency_khz": 5493244,
-                "observed_task_runtime_s": 46.991307331,
-                "observed_task_runqueue_wait_s": 2.147730954
-              },
-              {
-                "elapsed_s": 48.043444155016914,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01089324618736387,
-                "frequency_khz": 5478612,
-                "observed_task_runtime_s": 47.99213697,
-                "observed_task_runqueue_wait_s": 2.339705557
-              },
-              {
-                "elapsed_s": 49.04384829197079,
-                "selected_cpu_busy_fraction": 0.5800000000000001,
-                "background_busy_fraction": 0.008260869565217432,
+                "elapsed_s": 33.04153572395444,
+                "selected_cpu_busy_fraction": 0.3232323232323232,
+                "background_busy_fraction": 0.060540069686411124,
                 "frequency_khz": 800000,
-                "observed_task_runtime_s": 48.302570718,
-                "observed_task_runqueue_wait_s": 2.367268127
+                "observed_task_runtime_s": 32.312645009,
+                "observed_task_runqueue_wait_s": 2.172118483
               }
             ]
           },
           "summary": {
-            "median_s": 6.420957228168845,
-            "min_s": 6.406684156041592,
-            "max_s": 6.423227718099952,
-            "mean_s": 6.416233887244016,
-            "std_s": 0.007859782003723352
+            "median_s": 3.829745583003387,
+            "min_s": 3.824577716877684,
+            "max_s": 3.848047212930396,
+            "mean_s": 3.8332970135845246,
+            "std_s": 0.009226309195489899
           },
           "stability": {
-            "coefficient_of_variation": 0.0012249837119169276,
-            "range_over_median": 0.002576494667459005,
+            "coefficient_of_variation": 0.0024068860729532554,
+            "range_over_median": 0.006128212839221244,
             "cpu_to_wall_ratios": [
-              0.9967604784723387,
-              0.9998442426232017,
-              0.9997886471816135,
-              0.9998408499597053,
-              0.9967241906766022
+              0.9996700182881612,
+              0.9997344851724964,
+              0.9997545070470032,
+              0.9997267301485786,
+              0.9996127402165467
             ],
             "stable": true,
             "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded."
           },
           "validation": {
-            "position_rmse_m": 4.4038158806139025e-09,
-            "max_position_difference_m": 8.911057365594573e-09,
+            "position_rmse_m": 4.403815849045952e-09,
+            "max_position_difference_m": 8.91105736027003e-09,
             "reference_sha256": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4",
             "num_compared_times": 3001
-          }
+          },
+          "measurement_completed_at_utc": "2026-11-30T21:56:47.685313+00:00"
         },
         "sorosim": {
           "absolute_tolerance": 1e-06,
@@ -5904,7 +5808,9 @@
             "max_position_difference_m": 9.801669917719697e-05,
             "reference_sha256": "22d7ffcc7f017d76f610aca97f3824fb2b604bc618db55b56175d4f712639acc",
             "num_compared_times": 30001
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         },
         "pyelastica": {
           "schema_version": 1,
@@ -6102,10 +6008,12 @@
             "max_position_difference_m": 0.0,
             "reference_sha256": "556286f4485f8b3b247e2fb2803228a8f8da718c3368fdf112c110e7f0d92e7a",
             "num_compared_times": 1501
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         }
       },
-      "soromox_s": 6.420957228168845,
+      "soromox_s": 3.829745583003387,
       "sorosim_s": 20.664277,
       "pyelastica_s": 0.4531405479647219
     },
@@ -6138,481 +6046,369 @@
             "pyelastica": "0.3.3.post2",
             "coomm": "0.1.1"
           },
-          "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+          "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
           "duration": 3.0,
           "solver_dt": 0.0001,
           "save_dt": 0.001,
           "num_internal_dofs": 16,
           "solver": "Tsit5",
+          "execution_backend": "jax",
+          "jax_platform": "cpu",
+          "soromox_installation": {
+            "version": "0.6.0",
+            "repository": "https://github.com/phi-lab-research/soromox",
+            "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+          },
           "cpu_affinity": [
             4
           ],
-          "first_call_seconds": 9.43688662792556,
+          "first_call_seconds": 6.192988087888807,
           "samples_seconds": [
-            6.522729990072548,
-            6.549239567946643,
-            6.536707357969135,
-            6.651144069852307,
-            6.542991143884137
+            4.188765286002308,
+            4.126539222896099,
+            4.063111850060523,
+            4.064112321007997,
+            4.120041702874005
           ],
           "cpu_samples_seconds": [
-            6.521522102999999,
-            6.527682113000001,
-            6.534758282000002,
-            6.649798471000004,
-            6.522011503999998
+            4.165995324999999,
+            4.125298745999999,
+            4.062053172999999,
+            4.063119077,
+            4.118663826000002
           ],
           "repeat_max_state_difference": 0.0,
-          "rollout_sha256": "3b5f40ddde76adac809d09b0485fd43e5f37a158d4f30093648ff2bd11bf390c",
-          "idle_fraction_before": 0.9950248756218906,
+          "rollout_sha256": "2c524c7d3f8b267f8e291c5b1ec5fffe77827283ce2e40f126201019c1ce9713",
+          "idle_fraction_before": 0.995,
           "load_monitor": {
-            "peak_background_busy_fraction": 0.017444395987788908,
-            "mean_background_busy_fraction": 0.009647402234054967,
+            "peak_background_busy_fraction": 0.5824989116238573,
+            "mean_background_busy_fraction": 0.1416956416807608,
             "observed_frequency_khz": {
               "min": 800000,
-              "max": 5500055,
-              "median": 5483331.0
+              "max": 5500000,
+              "median": 5382507.5
             },
-            "observed_task_runtime_s": 50.015144798,
-            "observed_task_runqueue_wait_s": 2.521528738,
+            "observed_task_runtime_s": 34.558046929,
+            "observed_task_runqueue_wait_s": 2.474951176,
             "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
             "samples": [
               {
-                "elapsed_s": 1.0016018359456211,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013043478260869601,
-                "frequency_khz": 5412112,
-                "observed_task_runtime_s": 0.997948373,
-                "observed_task_runqueue_wait_s": 0.114930253
+                "elapsed_s": 1.001323439879343,
+                "selected_cpu_busy_fraction": 0.9900990099009901,
+                "background_busy_fraction": 0.044232437120555024,
+                "frequency_khz": 5438319,
+                "observed_task_runtime_s": 0.996842995,
+                "observed_task_runqueue_wait_s": 0.126627001
               },
               {
-                "elapsed_s": 2.002466896083206,
+                "elapsed_s": 2.002150757936761,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.012216404886561949,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 1.99846557,
-                "observed_task_runqueue_wait_s": 0.539463242
+                "background_busy_fraction": 0.044763146458061676,
+                "frequency_khz": 5410961,
+                "observed_task_runtime_s": 1.997603574,
+                "observed_task_runqueue_wait_s": 0.527762907
               },
               {
-                "elapsed_s": 3.003310377942398,
+                "elapsed_s": 3.0029707080684602,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.00825369244135532,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 2.99894324,
-                "observed_task_runqueue_wait_s": 0.829720413
-              },
-              {
-                "elapsed_s": 4.004116409923881,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013037809647979182,
-                "frequency_khz": 5483622,
-                "observed_task_runtime_s": 3.999796748,
-                "observed_task_runqueue_wait_s": 1.095503414
-              },
-              {
-                "elapsed_s": 5.0049188861157745,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011759581881533143,
-                "frequency_khz": 5484755,
-                "observed_task_runtime_s": 5.000704112,
-                "observed_task_runqueue_wait_s": 1.399030505
-              },
-              {
-                "elapsed_s": 6.005708304001018,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.005664488017429248,
-                "frequency_khz": 5438921,
-                "observed_task_runtime_s": 6.001026524,
-                "observed_task_runqueue_wait_s": 1.761336817
-              },
-              {
-                "elapsed_s": 7.006474388064817,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01305483028720622,
-                "frequency_khz": 5475611,
-                "observed_task_runtime_s": 7.001416704,
-                "observed_task_runqueue_wait_s": 2.076869905
-              },
-              {
-                "elapsed_s": 8.007477964973077,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01302083333333337,
-                "frequency_khz": 5491635,
-                "observed_task_runtime_s": 8.002238582,
-                "observed_task_runqueue_wait_s": 2.190420876
-              },
-              {
-                "elapsed_s": 9.008482969133183,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.003490401396160525,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 9.003069643,
-                "observed_task_runqueue_wait_s": 2.190606904
-              },
-              {
-                "elapsed_s": 10.009408235084265,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.014285714285714235,
-                "frequency_khz": 5488757,
-                "observed_task_runtime_s": 10.003886565,
-                "observed_task_runqueue_wait_s": 2.190789008
-              },
-              {
-                "elapsed_s": 11.010357707971707,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010017421602787402,
-                "frequency_khz": 5466117,
-                "observed_task_runtime_s": 11.004730263,
-                "observed_task_runqueue_wait_s": 2.190944449
-              },
-              {
-                "elapsed_s": 12.011339402059093,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008718395815169977,
-                "frequency_khz": 5470664,
-                "observed_task_runtime_s": 12.005532891,
-                "observed_task_runqueue_wait_s": 2.191140947
-              },
-              {
-                "elapsed_s": 13.01217759703286,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.007372072853425893,
-                "frequency_khz": 5438851,
-                "observed_task_runtime_s": 13.006361523,
-                "observed_task_runqueue_wait_s": 2.191311504
-              },
-              {
-                "elapsed_s": 14.01316980808042,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008718395815169977,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 14.007183601,
-                "observed_task_runqueue_wait_s": 2.191488264
-              },
-              {
-                "elapsed_s": 15.01408575894311,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010008703220191428,
-                "frequency_khz": 5466961,
-                "observed_task_runtime_s": 15.008018061,
-                "observed_task_runqueue_wait_s": 2.191652869
-              },
-              {
-                "elapsed_s": 16.014769495930523,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009573542210617902,
+                "background_busy_fraction": 0.03998261625380273,
                 "frequency_khz": 5400000,
-                "observed_task_runtime_s": 16.007841087,
-                "observed_task_runqueue_wait_s": 2.196204961
+                "observed_task_runtime_s": 2.99837857,
+                "observed_task_runqueue_wait_s": 0.829555855
               },
               {
-                "elapsed_s": 17.01559554412961,
+                "elapsed_s": 4.003955943975598,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.0052242054854158,
+                "background_busy_fraction": 0.04898136107498918,
+                "frequency_khz": 5482872,
+                "observed_task_runtime_s": 3.999202263,
+                "observed_task_runqueue_wait_s": 1.086266308
+              },
+              {
+                "elapsed_s": 5.004731280030683,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.12260869565217392,
+                "frequency_khz": 5468413,
+                "observed_task_runtime_s": 4.999946447,
+                "observed_task_runqueue_wait_s": 1.374056215
+              },
+              {
+                "elapsed_s": 6.005486987996846,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.12679114198871033,
+                "frequency_khz": 5401214,
+                "observed_task_runtime_s": 6.000721452,
+                "observed_task_runqueue_wait_s": 1.772716573
+              },
+              {
+                "elapsed_s": 7.006356216967106,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.05986984815618224,
+                "frequency_khz": 5475401,
+                "observed_task_runtime_s": 7.001456424,
+                "observed_task_runqueue_wait_s": 2.01871618
+              },
+              {
+                "elapsed_s": 8.007279601879418,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.06298870547350133,
+                "frequency_khz": 5465820,
+                "observed_task_runtime_s": 8.002273037,
+                "observed_task_runqueue_wait_s": 2.164470767
+              },
+              {
+                "elapsed_s": 9.00807483191602,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.06157849089332179,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 17.008664505,
-                "observed_task_runqueue_wait_s": 2.196380464
+                "observed_task_runtime_s": 9.002040325,
+                "observed_task_runqueue_wait_s": 2.164749844
               },
               {
-                "elapsed_s": 18.016575856134295,
+                "elapsed_s": 10.008942933054641,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008707009142359556,
-                "frequency_khz": 5494011,
-                "observed_task_runtime_s": 18.009455518,
-                "observed_task_runqueue_wait_s": 2.196588346
+                "background_busy_fraction": 0.05562798783137768,
+                "frequency_khz": 5481848,
+                "observed_task_runtime_s": 10.00274298,
+                "observed_task_runqueue_wait_s": 2.165047574
               },
               {
-                "elapsed_s": 19.017492678947747,
+                "elapsed_s": 11.009788644965738,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008282476024411456,
-                "frequency_khz": 5483773,
-                "observed_task_runtime_s": 19.010282771,
-                "observed_task_runqueue_wait_s": 2.196760044
+                "background_busy_fraction": 0.07291666666666663,
+                "frequency_khz": 5468573,
+                "observed_task_runtime_s": 11.003496717,
+                "observed_task_runqueue_wait_s": 2.165294231
               },
               {
-                "elapsed_s": 20.018401060951874,
+                "elapsed_s": 12.010786616941914,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008232235701906454,
-                "frequency_khz": 5500055,
-                "observed_task_runtime_s": 20.011061509,
-                "observed_task_runqueue_wait_s": 2.196980376
+                "background_busy_fraction": 0.06730351715154148,
+                "frequency_khz": 5333578,
+                "observed_task_runtime_s": 12.004202144,
+                "observed_task_runqueue_wait_s": 2.165589253
               },
               {
-                "elapsed_s": 21.01936797099188,
+                "elapsed_s": 13.01167092192918,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010874293170943905,
-                "frequency_khz": 5466150,
-                "observed_task_runtime_s": 21.011885448,
-                "observed_task_runqueue_wait_s": 2.197155659
+                "background_busy_fraction": 0.18929503916449086,
+                "frequency_khz": 5283974,
+                "observed_task_runtime_s": 13.004961059,
+                "observed_task_runqueue_wait_s": 2.176705195
               },
               {
-                "elapsed_s": 22.020451830001548,
+                "elapsed_s": 14.012964179972187,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009146341463414642,
-                "frequency_khz": 5484914,
-                "observed_task_runtime_s": 22.0126937,
-                "observed_task_runqueue_wait_s": 2.197392187
+                "background_busy_fraction": 0.3805386620330148,
+                "frequency_khz": 5429360,
+                "observed_task_runtime_s": 14.005662024,
+                "observed_task_runqueue_wait_s": 2.17700419
               },
               {
-                "elapsed_s": 23.021397422999144,
+                "elapsed_s": 15.01408667396754,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008278867102396559,
-                "frequency_khz": 5488827,
-                "observed_task_runtime_s": 22.993211573,
-                "observed_task_runqueue_wait_s": 2.217873423
+                "background_busy_fraction": 0.21854592947322593,
+                "frequency_khz": 5300053,
+                "observed_task_runtime_s": 15.006443539,
+                "observed_task_runqueue_wait_s": 2.1772239
               },
               {
-                "elapsed_s": 24.02234780602157,
+                "elapsed_s": 16.01497268001549,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.003050108932461826,
+                "background_busy_fraction": 0.17402597402597397,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 15.985479614,
+                "observed_task_runqueue_wait_s": 2.199187397
+              },
+              {
+                "elapsed_s": 17.016618710942566,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.27656794425087106,
+                "frequency_khz": 5464455,
+                "observed_task_runtime_s": 16.986211086,
+                "observed_task_runqueue_wait_s": 2.199497843
+              },
+              {
+                "elapsed_s": 18.017794904997572,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.11057481351469944,
+                "frequency_khz": 5287313,
+                "observed_task_runtime_s": 17.987923359,
+                "observed_task_runqueue_wait_s": 2.199785859
+              },
+              {
+                "elapsed_s": 19.01885629608296,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.25782608695652176,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 18.988674881,
+                "observed_task_runqueue_wait_s": 2.200035915
+              },
+              {
+                "elapsed_s": 20.019932494033128,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.4014789038712484,
+                "frequency_khz": 5381683,
+                "observed_task_runtime_s": 19.989244572,
+                "observed_task_runqueue_wait_s": 2.20046527
+              },
+              {
+                "elapsed_s": 21.02093675499782,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.08669267446900741,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 20.99010597,
+                "observed_task_runqueue_wait_s": 2.200644062
+              },
+              {
+                "elapsed_s": 22.02171468688175,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.15622280243690168,
+                "frequency_khz": 5315479,
+                "observed_task_runtime_s": 21.990800054,
+                "observed_task_runqueue_wait_s": 2.200950159
+              },
+              {
+                "elapsed_s": 23.022682810900733,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.05775075987841949,
+                "frequency_khz": 5373669,
+                "observed_task_runtime_s": 22.991577208,
+                "observed_task_runqueue_wait_s": 2.201173448
+              },
+              {
+                "elapsed_s": 24.023620195919648,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.06325823223570193,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 23.99397113,
-                "observed_task_runqueue_wait_s": 2.218112862
+                "observed_task_runtime_s": 23.992282296,
+                "observed_task_runqueue_wait_s": 2.201468619
               },
               {
-                "elapsed_s": 25.0232995999977,
+                "elapsed_s": 25.024468278046697,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013876843018213347,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 24.994843193,
-                "observed_task_runqueue_wait_s": 2.218239862
+                "background_busy_fraction": 0.05915615484993475,
+                "frequency_khz": 5451639,
+                "observed_task_runtime_s": 24.993055629,
+                "observed_task_runqueue_wait_s": 2.201740163
               },
               {
-                "elapsed_s": 26.024247859138995,
+                "elapsed_s": 26.025445115054026,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009569377990430672,
-                "frequency_khz": 5483334,
-                "observed_task_runtime_s": 25.995654052,
-                "observed_task_runqueue_wait_s": 2.218427989
+                "background_busy_fraction": 0.061171366594360066,
+                "frequency_khz": 5376344,
+                "observed_task_runtime_s": 25.99374801,
+                "observed_task_runqueue_wait_s": 2.202048387
               },
               {
-                "elapsed_s": 27.024969495134428,
+                "elapsed_s": 27.02639149897732,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009586056644880214,
-                "frequency_khz": 5400000,
-                "observed_task_runtime_s": 26.996485349,
-                "observed_task_runqueue_wait_s": 2.21859609
+                "background_busy_fraction": 0.06817194963091622,
+                "frequency_khz": 5383332,
+                "observed_task_runtime_s": 26.993517991,
+                "observed_task_runqueue_wait_s": 2.20227835
               },
               {
-                "elapsed_s": 28.025902660097927,
+                "elapsed_s": 28.027622980065644,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006084311169056944,
-                "frequency_khz": 5483331,
-                "observed_task_runtime_s": 27.997248972,
-                "observed_task_runqueue_wait_s": 2.218831161
+                "background_busy_fraction": 0.06356116673922507,
+                "frequency_khz": 5470069,
+                "observed_task_runtime_s": 27.995300012,
+                "observed_task_runqueue_wait_s": 2.202496838
               },
               {
-                "elapsed_s": 29.02686008112505,
+                "elapsed_s": 29.028483988018706,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010879025239338591,
-                "frequency_khz": 5499944,
-                "observed_task_runtime_s": 28.99706199,
-                "observed_task_runqueue_wait_s": 2.219061467
+                "background_busy_fraction": 0.10686359687228497,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 28.99606933,
+                "observed_task_runqueue_wait_s": 2.202777129
               },
               {
-                "elapsed_s": 30.027900757966563,
+                "elapsed_s": 30.0293291779235,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.017444395987788908,
-                "frequency_khz": 5489015,
-                "observed_task_runtime_s": 29.998610748,
-                "observed_task_runqueue_wait_s": 2.21951207
+                "background_busy_fraction": 0.5824989116238573,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 29.995752424,
+                "observed_task_runqueue_wait_s": 2.20309368
               },
               {
-                "elapsed_s": 31.028865264961496,
+                "elapsed_s": 31.030986028024927,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.0078125,
-                "frequency_khz": 5441088,
-                "observed_task_runtime_s": 30.998299436,
-                "observed_task_runqueue_wait_s": 2.219822645
+                "background_busy_fraction": 0.0651324359531047,
+                "frequency_khz": 5343148,
+                "observed_task_runtime_s": 30.997486829,
+                "observed_task_runqueue_wait_s": 2.203359768
               },
               {
-                "elapsed_s": 32.02982247713953,
+                "elapsed_s": 32.031845757039264,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011319111885067512,
-                "frequency_khz": 5491597,
-                "observed_task_runtime_s": 31.998978976,
-                "observed_task_runqueue_wait_s": 2.220141657
+                "background_busy_fraction": 0.0735742272529386,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 31.998158062,
+                "observed_task_runqueue_wait_s": 2.203688908
               },
               {
-                "elapsed_s": 33.030753473052755,
+                "elapsed_s": 33.032708117039874,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010439321444106087,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 32.999636866,
-                "observed_task_runqueue_wait_s": 2.220482872
+                "background_busy_fraction": 0.3732057416267942,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 32.998690773,
+                "observed_task_runqueue_wait_s": 2.220710723
               },
               {
-                "elapsed_s": 34.031615565065295,
+                "elapsed_s": 34.03356985608116,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01043478260869568,
-                "frequency_khz": 5403801,
-                "observed_task_runtime_s": 34.000374552,
-                "observed_task_runqueue_wait_s": 2.220744269
+                "background_busy_fraction": 0.06130434782608696,
+                "frequency_khz": 5422630,
+                "observed_task_runtime_s": 33.999364358,
+                "observed_task_runqueue_wait_s": 2.413350302
               },
               {
-                "elapsed_s": 35.03259303001687,
+                "elapsed_s": 35.03434418910183,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.004780530204259059,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 35.001185009,
-                "observed_task_runqueue_wait_s": 2.220971622
+                "background_busy_fraction": 0.2442416340721425,
+                "frequency_khz": 5300000,
+                "observed_task_runtime_s": 34.558046929,
+                "observed_task_runqueue_wait_s": 2.474951176
               },
               {
-                "elapsed_s": 36.03362303809263,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010874293170943905,
-                "frequency_khz": 5465969,
-                "observed_task_runtime_s": 36.001955834,
-                "observed_task_runqueue_wait_s": 2.221199628
-              },
-              {
-                "elapsed_s": 37.03457549214363,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010008703220191428,
-                "frequency_khz": 5413281,
-                "observed_task_runtime_s": 37.00274556,
-                "observed_task_runqueue_wait_s": 2.221409122
-              },
-              {
-                "elapsed_s": 38.03532190900296,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006974716652136004,
-                "frequency_khz": 5436926,
-                "observed_task_runtime_s": 38.003560547,
-                "observed_task_runqueue_wait_s": 2.221593313
-              },
-              {
-                "elapsed_s": 39.036255134036765,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.006962576153176636,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 39.004353259,
-                "observed_task_runqueue_wait_s": 2.221799422
-              },
-              {
-                "elapsed_s": 40.03718278603628,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008264462809917328,
-                "frequency_khz": 5478554,
-                "observed_task_runtime_s": 40.005135101,
-                "observed_task_runqueue_wait_s": 2.222016649
-              },
-              {
-                "elapsed_s": 41.03816256695427,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010452961672473893,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 41.005924527,
-                "observed_task_runqueue_wait_s": 2.222226311
-              },
-              {
-                "elapsed_s": 42.039104123134166,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.005652173913043512,
-                "frequency_khz": 5470940,
-                "observed_task_runtime_s": 42.006730561,
-                "observed_task_runqueue_wait_s": 2.222461232
-              },
-              {
-                "elapsed_s": 43.04007492214441,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.0082716586852416,
-                "frequency_khz": 5400000,
-                "observed_task_runtime_s": 43.007540427,
-                "observed_task_runqueue_wait_s": 2.222650483
-              },
-              {
-                "elapsed_s": 44.04105679993518,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.012184508268059169,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 44.008308092,
-                "observed_task_runqueue_wait_s": 2.2228817
-              },
-              {
-                "elapsed_s": 45.04201955604367,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011713665943600904,
-                "frequency_khz": 5460767,
-                "observed_task_runtime_s": 45.009104435,
-                "observed_task_runqueue_wait_s": 2.223084427
-              },
-              {
-                "elapsed_s": 46.04288393398747,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.0043591979075849885,
-                "frequency_khz": 5480051,
-                "observed_task_runtime_s": 45.990392916,
-                "observed_task_runqueue_wait_s": 2.242794967
-              },
-              {
-                "elapsed_s": 47.04360788012855,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013049151805132664,
-                "frequency_khz": 5402897,
-                "observed_task_runtime_s": 46.990204566,
-                "observed_task_runqueue_wait_s": 2.242982397
-              },
-              {
-                "elapsed_s": 48.044446740997955,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.013466550825369294,
-                "frequency_khz": 5479595,
-                "observed_task_runtime_s": 47.990981485,
-                "observed_task_runqueue_wait_s": 2.24320441
-              },
-              {
-                "elapsed_s": 49.045272276038304,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.00872219799389451,
-                "frequency_khz": 5475210,
-                "observed_task_runtime_s": 48.991818383,
-                "observed_task_runqueue_wait_s": 2.443042757
-              },
-              {
-                "elapsed_s": 50.0461014311295,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011289622231871466,
-                "frequency_khz": 5305917,
-                "observed_task_runtime_s": 49.991342863,
-                "observed_task_runqueue_wait_s": 2.516327407
-              },
-              {
-                "elapsed_s": 51.046649541007355,
-                "selected_cpu_busy_fraction": 0.0505050505050505,
-                "background_busy_fraction": 0.013513513513513487,
+                "elapsed_s": 36.03535336791538,
+                "selected_cpu_busy_fraction": 0.10999999999999999,
+                "background_busy_fraction": 0.1617391304347826,
                 "frequency_khz": 800000,
-                "observed_task_runtime_s": 50.015144798,
-                "observed_task_runqueue_wait_s": 2.521528738
+                "observed_task_runtime_s": 34.558046929,
+                "observed_task_runqueue_wait_s": 2.474951176
               }
             ]
           },
           "summary": {
-            "median_s": 6.542991143884137,
-            "min_s": 6.522729990072548,
-            "max_s": 6.651144069852307,
-            "mean_s": 6.560562425944954,
-            "std_s": 0.05158088006141401
+            "median_s": 4.120041702874005,
+            "min_s": 4.063111850060523,
+            "max_s": 4.188765286002308,
+            "mean_s": 4.1125140765681865,
+            "std_s": 0.052083890870183114
           },
           "stability": {
-            "coefficient_of_variation": 0.007862264957258528,
-            "range_over_median": 0.019626204125278424,
+            "coefficient_of_variation": 0.012664732545705014,
+            "range_over_median": 0.030498098078505828,
             "cpu_to_wall_ratios": [
-              0.9998148187837933,
-              0.9967084033614912,
-              0.9997018260322215,
-              0.9997976891136063,
-              0.9967935704905012
+              0.9945640398906093,
+              0.9996993904991336,
+              0.9997394418121893,
+              0.9997556061620485,
+              0.9996655672506807
             ],
             "stable": true,
             "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded."
           },
           "validation": {
-            "position_rmse_m": 3.5571509493538687e-09,
-            "max_position_difference_m": 9.332018304615841e-09,
+            "position_rmse_m": 3.557150942068549e-09,
+            "max_position_difference_m": 9.332018188629818e-09,
             "reference_sha256": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57",
             "num_compared_times": 301
-          }
+          },
+          "measurement_completed_at_utc": "2026-11-30T22:09:49.208763+00:00"
         },
         "sorosim": {
           "absolute_tolerance": 1e-06,
@@ -8127,7 +7923,9 @@
             "max_position_difference_m": 1.7540265194812763e-06,
             "reference_sha256": "3b08cd31e06abdbb1af55ac6f581c71e20fa89e579d45a87451b343c6b23f748",
             "num_compared_times": 30001
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         },
         "pyelastica": {
           "schema_version": 1,
@@ -8589,10 +8387,12 @@
             "max_position_difference_m": 6.215138502073778e-06,
             "reference_sha256": "a2fceb3d40c2f429a28a893a7f1ee1d43c7c7928c94739264134d3dcb75684bf",
             "num_compared_times": 30001
-          }
+          },
+          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
+          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
         }
       },
-      "soromox_s": 6.542991143884137,
+      "soromox_s": 4.120041702874005,
       "sorosim_s": 28.0914,
       "pyelastica_s": 5.027888130163774
     }
@@ -8653,5 +8453,1358 @@
     "OPENBLAS_NUM_THREADS": "1",
     "MKL_NUM_THREADS": "1",
     "NUMBA_NUM_THREADS": "1"
-  }
+  },
+  "timestamp_scope": "Report assembly; individual measurements record their collection batch or completion time.",
+  "soromox_installation": {
+    "version": "0.6.0",
+    "repository": "https://github.com/phi-lab-research/soromox",
+    "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+  },
+  "soromox_execution_backend": "jax",
+  "jax_platform": "cpu",
+  "measurement_provenance": {
+    "soromox": "Remeasured with the pinned origin/main revision on CPU 4, using the same dependencies and protocol.",
+    "sorosim_and_pyelastica": "Retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
+    "package_versions": "The installed SoRoMoX distribution declares 0.6.0; soromox_installation.revision identifies the main build. Per-measurement metadata describes each actual environment."
+  },
+  "excluded_attempts": [
+    {
+      "case": "complex_gvs",
+      "backend": "sorosim",
+      "reason": "Failed repeat stability during renewed background workload; comparison uses the validated same-day batch, as requested.",
+      "measurement": {
+        "absolute_tolerance": 1e-06,
+        "arc_length_convention": "undeformed backbone, base to tip",
+        "backend": "sorosim",
+        "base_transform": [
+          [
+            1.1102230246251565e-16,
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1.1102230246251565e-16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "case": "complex_gvs",
+        "control_convention": "controls_newtons are positive tendon tensions; SoRoSim inputs are their negatives",
+        "controls_newtons": [],
+        "duration": 3,
+        "elapsed_seconds": 23.174394,
+        "matlab_version": "26.2.0.3386108 (R2026b)",
+        "model_file": "system_complex_gvs.mat",
+        "position_axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "position_frame": "world",
+        "q_convention": "SoRoSim native strain basis, saved model coordinate order",
+        "relative_tolerance": 0.001,
+        "save_dt": 0.001,
+        "schema_version": 1,
+        "solver": "ode45",
+        "sorosim_inputs_newtons": [],
+        "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
+        "timing_scope": "ode45 only; excludes sampling and export",
+        "units": {
+          "p_ts": "m",
+          "s_ps": "m",
+          "t_ts": "s"
+        },
+        "cpu_affinity": 4,
+        "cpu_samples_seconds": [
+          21.930000000000003,
+          24.429999999999993,
+          25.370000000000005,
+          27.870000000000005,
+          23.14999999999999
+        ],
+        "first_call_seconds": 24.7766,
+        "process_id": 3502856.0,
+        "repeat_max_state_difference": 0,
+        "samples_seconds": [
+          21.952236,
+          24.458695,
+          25.388906,
+          27.886724,
+          23.174394
+        ],
+        "rollout_sha256": "8c46a939a6043334ce81ccb3b8e871aeffed2553d395d76eaeab219a8ca2c8df",
+        "idle_fraction_before": 0.9552238805970149,
+        "load_monitor": {
+          "peak_background_busy_fraction": 0.9813124728378966,
+          "mean_background_busy_fraction": 0.6595183781222808,
+          "observed_frequency_khz": {
+            "min": 800000,
+            "max": 5485666,
+            "median": 4908725.5
+          },
+          "observed_task_runtime_s": 149.793363745,
+          "observed_task_runqueue_wait_s": 7.833628024,
+          "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
+          "samples": [
+            {
+              "elapsed_s": 1.0046730779577047,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.0608960417572858,
+              "frequency_khz": 5392785,
+              "observed_task_runtime_s": 0.675539462,
+              "observed_task_runqueue_wait_s": 0.883053667
+            },
+            {
+              "elapsed_s": 2.0083657819777727,
+              "selected_cpu_busy_fraction": 0.6799999999999999,
+              "background_busy_fraction": 0.06222802436901653,
+              "frequency_khz": 5268373,
+              "observed_task_runtime_s": 1.23485104,
+              "observed_task_runqueue_wait_s": 1.060736952
+            },
+            {
+              "elapsed_s": 3.0139501178637147,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.08748375920311824,
+              "frequency_khz": 5400054,
+              "observed_task_runtime_s": 2.234350394,
+              "observed_task_runqueue_wait_s": 2.359560055
+            },
+            {
+              "elapsed_s": 4.017196577973664,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.38561525129982666,
+              "frequency_khz": 5340145,
+              "observed_task_runtime_s": 3.239050325,
+              "observed_task_runqueue_wait_s": 4.283275469
+            },
+            {
+              "elapsed_s": 5.0215175149496645,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.06418039895923677,
+              "frequency_khz": 5400000,
+              "observed_task_runtime_s": 4.221565891,
+              "observed_task_runqueue_wait_s": 5.466208392
+            },
+            {
+              "elapsed_s": 6.025634245015681,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.06252713851498048,
+              "frequency_khz": 5400000,
+              "observed_task_runtime_s": 5.224693534,
+              "observed_task_runqueue_wait_s": 5.791040541
+            },
+            {
+              "elapsed_s": 7.029741930076852,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.0868250539956803,
+              "frequency_khz": 5400000,
+              "observed_task_runtime_s": 6.228074577,
+              "observed_task_runqueue_wait_s": 5.79230361
+            },
+            {
+              "elapsed_s": 8.033215402858332,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.11023965141612202,
+              "frequency_khz": 5400000,
+              "observed_task_runtime_s": 7.231633561,
+              "observed_task_runqueue_wait_s": 5.79275353
+            },
+            {
+              "elapsed_s": 9.037895468994975,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9458874458874459,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 8.234510657,
+              "observed_task_runqueue_wait_s": 5.793741854
+            },
+            {
+              "elapsed_s": 10.042473488021642,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9669133652590335,
+              "frequency_khz": 5100000,
+              "observed_task_runtime_s": 9.238562299,
+              "observed_task_runqueue_wait_s": 5.794941948
+            },
+            {
+              "elapsed_s": 11.048139000078663,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9574652777777778,
+              "frequency_khz": 5000000,
+              "observed_task_runtime_s": 10.242564118,
+              "observed_task_runqueue_wait_s": 6.201192481
+            },
+            {
+              "elapsed_s": 12.055397200863808,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9601903937689312,
+              "frequency_khz": 5000000,
+              "observed_task_runtime_s": 11.24330883,
+              "observed_task_runqueue_wait_s": 6.495575975
+            },
+            {
+              "elapsed_s": 13.059451614040881,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9635416666666666,
+              "frequency_khz": 5014904,
+              "observed_task_runtime_s": 12.249377575,
+              "observed_task_runqueue_wait_s": 6.496820366
+            },
+            {
+              "elapsed_s": 14.063539882889017,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9674620390455532,
+              "frequency_khz": 4800000,
+              "observed_task_runtime_s": 13.252898435,
+              "observed_task_runqueue_wait_s": 6.497750004
+            },
+            {
+              "elapsed_s": 15.069685148075223,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9596178897090751,
+              "frequency_khz": 4990134,
+              "observed_task_runtime_s": 14.255917158,
+              "observed_task_runqueue_wait_s": 6.4990027
+            },
+            {
+              "elapsed_s": 16.073697472922504,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9670853183196189,
+              "frequency_khz": 4899950,
+              "observed_task_runtime_s": 15.261620559,
+              "observed_task_runqueue_wait_s": 6.500091949
+            },
+            {
+              "elapsed_s": 17.07806276693009,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9653379549393414,
+              "frequency_khz": 4879212,
+              "observed_task_runtime_s": 16.264978771,
+              "observed_task_runqueue_wait_s": 6.501944014
+            },
+            {
+              "elapsed_s": 18.085346658015624,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.3671602787456446,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 17.268880813,
+              "observed_task_runqueue_wait_s": 6.502433219
+            },
+            {
+              "elapsed_s": 19.088948462856933,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.8364344439636521,
+              "frequency_khz": 5289674,
+              "observed_task_runtime_s": 18.275445568,
+              "observed_task_runqueue_wait_s": 6.503270961
+            },
+            {
+              "elapsed_s": 20.092652681050822,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.05780095610604086,
+              "frequency_khz": 5340468,
+              "observed_task_runtime_s": 19.278861073,
+              "observed_task_runqueue_wait_s": 6.503712371
+            },
+            {
+              "elapsed_s": 21.096096917055547,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.1083297367285283,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 20.281753264,
+              "observed_task_runqueue_wait_s": 6.504654548
+            },
+            {
+              "elapsed_s": 22.09994377498515,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.3013937282229965,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 21.284660603,
+              "observed_task_runqueue_wait_s": 6.506241884
+            },
+            {
+              "elapsed_s": 23.103889205958694,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9678540399652477,
+              "frequency_khz": 5114342,
+              "observed_task_runtime_s": 22.288247402,
+              "observed_task_runqueue_wait_s": 6.506766465
+            },
+            {
+              "elapsed_s": 24.107713581062853,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9603658536585366,
+              "frequency_khz": 4857066,
+              "observed_task_runtime_s": 23.29172223,
+              "observed_task_runqueue_wait_s": 6.507742905
+            },
+            {
+              "elapsed_s": 25.112767434911802,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9483506944444444,
+              "frequency_khz": 4799951,
+              "observed_task_runtime_s": 24.2939307,
+              "observed_task_runqueue_wait_s": 6.509654384
+            },
+            {
+              "elapsed_s": 26.116700586862862,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9588566478995236,
+              "frequency_khz": 4837005,
+              "observed_task_runtime_s": 25.298142373,
+              "observed_task_runqueue_wait_s": 6.511970757
+            },
+            {
+              "elapsed_s": 27.120626647025347,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9639130434782609,
+              "frequency_khz": 4700047,
+              "observed_task_runtime_s": 26.301000917,
+              "observed_task_runqueue_wait_s": 6.514075962
+            },
+            {
+              "elapsed_s": 28.12506855186075,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9618221258134491,
+              "frequency_khz": 4811439,
+              "observed_task_runtime_s": 27.305119154,
+              "observed_task_runqueue_wait_s": 6.51478439
+            },
+            {
+              "elapsed_s": 29.12903598602861,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9569939183318853,
+              "frequency_khz": 4833332,
+              "observed_task_runtime_s": 28.308434258,
+              "observed_task_runqueue_wait_s": 6.51576052
+            },
+            {
+              "elapsed_s": 30.13629688601941,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9718126626192541,
+              "frequency_khz": 4700000,
+              "observed_task_runtime_s": 29.310703009,
+              "observed_task_runqueue_wait_s": 6.517764911
+            },
+            {
+              "elapsed_s": 31.14033689093776,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.49459576307825337,
+              "frequency_khz": 5319930,
+              "observed_task_runtime_s": 30.317408646,
+              "observed_task_runqueue_wait_s": 6.51886
+            },
+            {
+              "elapsed_s": 32.146927742054686,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.6762277270751846,
+              "frequency_khz": 5151662,
+              "observed_task_runtime_s": 31.32043724,
+              "observed_task_runqueue_wait_s": 6.520550767
+            },
+            {
+              "elapsed_s": 33.15185414790176,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.2701647875108413,
+              "frequency_khz": 5384330,
+              "observed_task_runtime_s": 32.327727856,
+              "observed_task_runqueue_wait_s": 6.521055941
+            },
+            {
+              "elapsed_s": 34.155321216909215,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.05889995669120829,
+              "frequency_khz": 5273903,
+              "observed_task_runtime_s": 33.330719748,
+              "observed_task_runqueue_wait_s": 6.521789651
+            },
+            {
+              "elapsed_s": 35.15838368493132,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.10840226382237705,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 34.333624467,
+              "observed_task_runqueue_wait_s": 6.52241308
+            },
+            {
+              "elapsed_s": 36.16140812705271,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.17281806339557104,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 35.336101183,
+              "observed_task_runqueue_wait_s": 6.523512041
+            },
+            {
+              "elapsed_s": 37.1644334748853,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.8376849434290687,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 36.338112164,
+              "observed_task_runqueue_wait_s": 6.525303289
+            },
+            {
+              "elapsed_s": 38.16761750495061,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.053866203301476956,
+              "frequency_khz": 5277456,
+              "observed_task_runtime_s": 37.341099665,
+              "observed_task_runqueue_wait_s": 6.525779531
+            },
+            {
+              "elapsed_s": 39.17048435495235,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.3783080260303687,
+              "frequency_khz": 5267332,
+              "observed_task_runtime_s": 38.343319172,
+              "observed_task_runqueue_wait_s": 6.526643455
+            },
+            {
+              "elapsed_s": 40.173264757031575,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.5823170731707317,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 39.345774664,
+              "observed_task_runqueue_wait_s": 6.527292212
+            },
+            {
+              "elapsed_s": 41.17640620889142,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.023468057366362483,
+              "frequency_khz": 5383717,
+              "observed_task_runtime_s": 40.348194908,
+              "observed_task_runqueue_wait_s": 6.528373387
+            },
+            {
+              "elapsed_s": 42.17925125407055,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.04383680555555558,
+              "frequency_khz": 5341065,
+              "observed_task_runtime_s": 41.350587229,
+              "observed_task_runqueue_wait_s": 6.529669328
+            },
+            {
+              "elapsed_s": 43.18252745294012,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.1915725456125109,
+              "frequency_khz": 5338570,
+              "observed_task_runtime_s": 42.353319344,
+              "observed_task_runqueue_wait_s": 6.530281195
+            },
+            {
+              "elapsed_s": 44.18538624397479,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.056111352762070466,
+              "frequency_khz": 5400054,
+              "observed_task_runtime_s": 43.355687551,
+              "observed_task_runqueue_wait_s": 6.531020508
+            },
+            {
+              "elapsed_s": 45.18823516694829,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.06081668114682881,
+              "frequency_khz": 5388343,
+              "observed_task_runtime_s": 44.358238403,
+              "observed_task_runqueue_wait_s": 6.531509065
+            },
+            {
+              "elapsed_s": 46.19117266102694,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.059921841076856275,
+              "frequency_khz": 5400000,
+              "observed_task_runtime_s": 45.360787686,
+              "observed_task_runqueue_wait_s": 6.532962939
+            },
+            {
+              "elapsed_s": 47.19423942104913,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.052219321148825104,
+              "frequency_khz": 5485666,
+              "observed_task_runtime_s": 46.363016,
+              "observed_task_runqueue_wait_s": 6.533911355
+            },
+            {
+              "elapsed_s": 48.19730262202211,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.41222366710013003,
+              "frequency_khz": 5292933,
+              "observed_task_runtime_s": 47.36568821,
+              "observed_task_runqueue_wait_s": 6.534452027
+            },
+            {
+              "elapsed_s": 49.20028495090082,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.06472632493483932,
+              "frequency_khz": 5390055,
+              "observed_task_runtime_s": 48.368191396,
+              "observed_task_runqueue_wait_s": 6.535260837
+            },
+            {
+              "elapsed_s": 50.2031821210403,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.06825053995680341,
+              "frequency_khz": 5349584,
+              "observed_task_runtime_s": 49.370767407,
+              "observed_task_runqueue_wait_s": 6.535762672
+            },
+            {
+              "elapsed_s": 51.206871513975784,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.057826086956521694,
+              "frequency_khz": 5400000,
+              "observed_task_runtime_s": 50.372934441,
+              "observed_task_runqueue_wait_s": 6.537736034
+            },
+            {
+              "elapsed_s": 52.210308878915384,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.07064980375054519,
+              "frequency_khz": 5375728,
+              "observed_task_runtime_s": 51.376161935,
+              "observed_task_runqueue_wait_s": 6.538431088
+            },
+            {
+              "elapsed_s": 53.21316377189942,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.13315926892950392,
+              "frequency_khz": 5378307,
+              "observed_task_runtime_s": 52.378957069,
+              "observed_task_runqueue_wait_s": 6.539249487
+            },
+            {
+              "elapsed_s": 54.21697928989306,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.5613269314709735,
+              "frequency_khz": 5289261,
+              "observed_task_runtime_s": 53.38152541,
+              "observed_task_runqueue_wait_s": 6.540321025
+            },
+            {
+              "elapsed_s": 55.22081574285403,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9675885911840968,
+              "frequency_khz": 5099948,
+              "observed_task_runtime_s": 54.384682965,
+              "observed_task_runqueue_wait_s": 6.54120132
+            },
+            {
+              "elapsed_s": 56.22473839693703,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9690496948561464,
+              "frequency_khz": 4882669,
+              "observed_task_runtime_s": 55.387392079,
+              "observed_task_runqueue_wait_s": 6.546439695
+            },
+            {
+              "elapsed_s": 57.22859089192934,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9631556133506719,
+              "frequency_khz": 5103952,
+              "observed_task_runtime_s": 56.39058526,
+              "observed_task_runqueue_wait_s": 6.547562449
+            },
+            {
+              "elapsed_s": 58.23257533391006,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9721618094823836,
+              "frequency_khz": 4800000,
+              "observed_task_runtime_s": 57.394150191,
+              "observed_task_runqueue_wait_s": 6.548105216
+            },
+            {
+              "elapsed_s": 59.236081956885755,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9695254680017414,
+              "frequency_khz": 5008382,
+              "observed_task_runtime_s": 58.397444379,
+              "observed_task_runqueue_wait_s": 6.549020154
+            },
+            {
+              "elapsed_s": 60.23945045797154,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9723542116630669,
+              "frequency_khz": 5000000,
+              "observed_task_runtime_s": 59.400419942,
+              "observed_task_runqueue_wait_s": 6.549894743
+            },
+            {
+              "elapsed_s": 61.243538189912215,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9643012625163256,
+              "frequency_khz": 4897526,
+              "observed_task_runtime_s": 60.402696948,
+              "observed_task_runqueue_wait_s": 6.552618051
+            },
+            {
+              "elapsed_s": 62.24807391688228,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9683982683982684,
+              "frequency_khz": 4917501,
+              "observed_task_runtime_s": 61.396122191,
+              "observed_task_runqueue_wait_s": 6.554612867
+            },
+            {
+              "elapsed_s": 63.25193149386905,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9718126626192541,
+              "frequency_khz": 5003800,
+              "observed_task_runtime_s": 62.39795532,
+              "observed_task_runqueue_wait_s": 6.556834835
+            },
+            {
+              "elapsed_s": 64.25619599199854,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9678540399652477,
+              "frequency_khz": 4100000,
+              "observed_task_runtime_s": 63.398153987,
+              "observed_task_runqueue_wait_s": 6.561121547
+            },
+            {
+              "elapsed_s": 65.25960183795542,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9731252709146078,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 64.401549118,
+              "observed_task_runqueue_wait_s": 6.562126862
+            },
+            {
+              "elapsed_s": 66.2637957779225,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.964332318399304,
+              "frequency_khz": 4122041,
+              "observed_task_runtime_s": 65.404000963,
+              "observed_task_runqueue_wait_s": 6.564543117
+            },
+            {
+              "elapsed_s": 67.2679918508511,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9718004338394794,
+              "frequency_khz": 4100041,
+              "observed_task_runtime_s": 66.406993416,
+              "observed_task_runqueue_wait_s": 6.566004424
+            },
+            {
+              "elapsed_s": 68.27218180103227,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9809276116168184,
+              "frequency_khz": 4165699,
+              "observed_task_runtime_s": 67.410561478,
+              "observed_task_runqueue_wait_s": 6.566864741
+            },
+            {
+              "elapsed_s": 69.27964518894441,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9679376083188909,
+              "frequency_khz": 4179703,
+              "observed_task_runtime_s": 68.413965695,
+              "observed_task_runqueue_wait_s": 6.568241466
+            },
+            {
+              "elapsed_s": 70.28595488891006,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9739921976592978,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 69.420500929,
+              "observed_task_runqueue_wait_s": 6.569553485
+            },
+            {
+              "elapsed_s": 71.28972053504549,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9741602067183462,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 70.425419772,
+              "observed_task_runqueue_wait_s": 6.571989511
+            },
+            {
+              "elapsed_s": 72.29324319586158,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9738789725729212,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 71.428437318,
+              "observed_task_runqueue_wait_s": 6.572950668
+            },
+            {
+              "elapsed_s": 73.3006769020576,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9801038062283737,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 72.435522385,
+              "observed_task_runqueue_wait_s": 6.573523057
+            },
+            {
+              "elapsed_s": 74.30481542996131,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9756733275412685,
+              "frequency_khz": 4162338,
+              "observed_task_runtime_s": 73.438601799,
+              "observed_task_runqueue_wait_s": 6.574698498
+            },
+            {
+              "elapsed_s": 75.30892633390613,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9743589743589743,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 74.438967154,
+              "observed_task_runqueue_wait_s": 6.578918639
+            },
+            {
+              "elapsed_s": 76.31328819296323,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9718248807975726,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 75.441926248,
+              "observed_task_runqueue_wait_s": 6.584956848
+            },
+            {
+              "elapsed_s": 77.3168911030516,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9709579540528825,
+              "frequency_khz": 4183996,
+              "observed_task_runtime_s": 76.445523816,
+              "observed_task_runqueue_wait_s": 6.586112471
+            },
+            {
+              "elapsed_s": 78.32095773192123,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9722222222222222,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 77.449158803,
+              "observed_task_runqueue_wait_s": 6.586819528
+            },
+            {
+              "elapsed_s": 79.32501606899314,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.980426272292301,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 78.452094349,
+              "observed_task_runqueue_wait_s": 6.587817731
+            },
+            {
+              "elapsed_s": 80.3291659608949,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9744367417677643,
+              "frequency_khz": 4207053,
+              "observed_task_runtime_s": 79.455693782,
+              "observed_task_runqueue_wait_s": 6.588478062
+            },
+            {
+              "elapsed_s": 81.33349309093319,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9701298701298702,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 80.45879503,
+              "observed_task_runqueue_wait_s": 6.59111904
+            },
+            {
+              "elapsed_s": 82.3376313529443,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9696048632218845,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 81.462473332,
+              "observed_task_runqueue_wait_s": 6.591831255
+            },
+            {
+              "elapsed_s": 83.34195234789513,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.98046875,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 82.466267722,
+              "observed_task_runqueue_wait_s": 6.592547181
+            },
+            {
+              "elapsed_s": 84.34602456795983,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9722823733217844,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 83.470131803,
+              "observed_task_runqueue_wait_s": 6.593493399
+            },
+            {
+              "elapsed_s": 85.350206800038,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9773913043478261,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 84.473161945,
+              "observed_task_runqueue_wait_s": 6.594694595
+            },
+            {
+              "elapsed_s": 86.3550420908723,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9667099005620406,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 85.476265729,
+              "observed_task_runqueue_wait_s": 6.597417812
+            },
+            {
+              "elapsed_s": 87.360329892952,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9809193408499566,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 86.480393238,
+              "observed_task_runqueue_wait_s": 6.598443593
+            },
+            {
+              "elapsed_s": 88.36467287992127,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9700650759219089,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 87.485242425,
+              "observed_task_runqueue_wait_s": 6.599206964
+            },
+            {
+              "elapsed_s": 89.37091621290892,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9782986111111112,
+              "frequency_khz": 4199745,
+              "observed_task_runtime_s": 88.488754115,
+              "observed_task_runqueue_wait_s": 6.600361672
+            },
+            {
+              "elapsed_s": 90.37435956695117,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.43493298746217035,
+              "frequency_khz": 5365432,
+              "observed_task_runtime_s": 89.494364116,
+              "observed_task_runqueue_wait_s": 6.601094392
+            },
+            {
+              "elapsed_s": 91.378799112048,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.631578947368421,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 90.497189834,
+              "observed_task_runqueue_wait_s": 6.603872992
+            },
+            {
+              "elapsed_s": 92.38366281986237,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.27225358228397745,
+              "frequency_khz": 5368022,
+              "observed_task_runtime_s": 91.501614503,
+              "observed_task_runqueue_wait_s": 6.60451305
+            },
+            {
+              "elapsed_s": 93.38710583304055,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.051060147122457766,
+              "frequency_khz": 5299946,
+              "observed_task_runtime_s": 92.504958483,
+              "observed_task_runqueue_wait_s": 6.605299567
+            },
+            {
+              "elapsed_s": 94.39065194106661,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.061002178649237515,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 93.508093166,
+              "observed_task_runqueue_wait_s": 6.606049939
+            },
+            {
+              "elapsed_s": 95.39414384495467,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.12914485165794065,
+              "frequency_khz": 5281182,
+              "observed_task_runtime_s": 94.510984739,
+              "observed_task_runqueue_wait_s": 6.606955378
+            },
+            {
+              "elapsed_s": 96.39725073892623,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.4212358572671888,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 95.513179355,
+              "observed_task_runqueue_wait_s": 6.609199576
+            },
+            {
+              "elapsed_s": 97.40141099295579,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9708822251195133,
+              "frequency_khz": 5067130,
+              "observed_task_runtime_s": 96.516850837,
+              "observed_task_runqueue_wait_s": 6.610015713
+            },
+            {
+              "elapsed_s": 98.4053773409687,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.975704989154013,
+              "frequency_khz": 4848085,
+              "observed_task_runtime_s": 97.519802431,
+              "observed_task_runqueue_wait_s": 6.610947285
+            },
+            {
+              "elapsed_s": 99.40962493303232,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9747496734871571,
+              "frequency_khz": 4100000,
+              "observed_task_runtime_s": 98.523165731,
+              "observed_task_runqueue_wait_s": 6.6119514
+            },
+            {
+              "elapsed_s": 100.41384690906852,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9735587342869527,
+              "frequency_khz": 4100041,
+              "observed_task_runtime_s": 99.526428832,
+              "observed_task_runqueue_wait_s": 6.613348648
+            },
+            {
+              "elapsed_s": 101.42118783504702,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9756733275412685,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 100.529340873,
+              "observed_task_runqueue_wait_s": 6.615875951
+            },
+            {
+              "elapsed_s": 102.42538474290632,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9749134948096886,
+              "frequency_khz": 4100000,
+              "observed_task_runtime_s": 101.536107307,
+              "observed_task_runqueue_wait_s": 6.618417675
+            },
+            {
+              "elapsed_s": 103.42996292794123,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9736159169550173,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 102.540329157,
+              "observed_task_runqueue_wait_s": 6.619210724
+            },
+            {
+              "elapsed_s": 104.43772528204136,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9782891880156318,
+              "frequency_khz": 4099958,
+              "observed_task_runtime_s": 103.544157095,
+              "observed_task_runqueue_wait_s": 6.620053642
+            },
+            {
+              "elapsed_s": 105.44182889396325,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9632670700086431,
+              "frequency_khz": 4080033,
+              "observed_task_runtime_s": 104.550860622,
+              "observed_task_runqueue_wait_s": 6.620955415
+            },
+            {
+              "elapsed_s": 106.44609788293019,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.979175704989154,
+              "frequency_khz": 4100000,
+              "observed_task_runtime_s": 105.553739686,
+              "observed_task_runqueue_wait_s": 6.62363477
+            },
+            {
+              "elapsed_s": 107.45020517194644,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9727036395147314,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 106.55735409,
+              "observed_task_runqueue_wait_s": 6.62440378
+            },
+            {
+              "elapsed_s": 108.4543745520059,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9743366681165724,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 107.560918295,
+              "observed_task_runqueue_wait_s": 6.624963576
+            },
+            {
+              "elapsed_s": 109.45972003089264,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9726799653078925,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 108.564692689,
+              "observed_task_runqueue_wait_s": 6.625955104
+            },
+            {
+              "elapsed_s": 110.46381274494343,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.964053702901689,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 109.569555109,
+              "observed_task_runqueue_wait_s": 6.626632664
+            },
+            {
+              "elapsed_s": 111.46795455692336,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9656969170646982,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 110.5723428,
+              "observed_task_runqueue_wait_s": 6.629996204
+            },
+            {
+              "elapsed_s": 112.47233066498302,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9726799653078925,
+              "frequency_khz": 4100000,
+              "observed_task_runtime_s": 111.575560278,
+              "observed_task_runqueue_wait_s": 6.631277663
+            },
+            {
+              "elapsed_s": 113.47755369590595,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9718370883882149,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 112.578801581,
+              "observed_task_runqueue_wait_s": 6.632451298
+            },
+            {
+              "elapsed_s": 114.4823686729651,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9766031195840554,
+              "frequency_khz": 4099958,
+              "observed_task_runtime_s": 113.583978069,
+              "observed_task_runqueue_wait_s": 6.63342842
+            },
+            {
+              "elapsed_s": 115.4864256249275,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9765828274067649,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 114.585941283,
+              "observed_task_runqueue_wait_s": 6.635782774
+            },
+            {
+              "elapsed_s": 116.49069936899468,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9769765421372719,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 115.588786876,
+              "observed_task_runqueue_wait_s": 6.640413676
+            },
+            {
+              "elapsed_s": 117.49491471704096,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9727036395147314,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 116.59235179,
+              "observed_task_runqueue_wait_s": 6.641174828
+            },
+            {
+              "elapsed_s": 118.49915552604944,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9674902470741222,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 117.596319332,
+              "observed_task_runqueue_wait_s": 6.641774297
+            },
+            {
+              "elapsed_s": 119.50331164291129,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.97398091934085,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 118.599742039,
+              "observed_task_runqueue_wait_s": 6.642659225
+            },
+            {
+              "elapsed_s": 120.51856311992742,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.963620614984842,
+              "frequency_khz": 4200042,
+              "observed_task_runtime_s": 119.605294834,
+              "observed_task_runqueue_wait_s": 6.643335374
+            },
+            {
+              "elapsed_s": 121.52388765104115,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.969475494411006,
+              "frequency_khz": 4199957,
+              "observed_task_runtime_s": 120.617443564,
+              "observed_task_runqueue_wait_s": 6.645972827
+            },
+            {
+              "elapsed_s": 122.52795987692662,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9726681127982646,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 121.622223344,
+              "observed_task_runqueue_wait_s": 6.646963477
+            },
+            {
+              "elapsed_s": 123.53215780504979,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9809770860354518,
+              "frequency_khz": 4100000,
+              "observed_task_runtime_s": 122.62591912,
+              "observed_task_runqueue_wait_s": 6.647625679
+            },
+            {
+              "elapsed_s": 124.53629650594667,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9748154580981329,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 123.628409238,
+              "observed_task_runqueue_wait_s": 6.649852466
+            },
+            {
+              "elapsed_s": 125.54038237198256,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9731369150779896,
+              "frequency_khz": 4137049,
+              "observed_task_runtime_s": 124.631894763,
+              "observed_task_runqueue_wait_s": 6.650519045
+            },
+            {
+              "elapsed_s": 126.54457844095305,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9722703639514731,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 125.634810463,
+              "observed_task_runqueue_wait_s": 6.653271989
+            },
+            {
+              "elapsed_s": 127.54871476488188,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9813124728378966,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 126.638565195,
+              "observed_task_runqueue_wait_s": 6.654104807
+            },
+            {
+              "elapsed_s": 128.5550646390766,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9748373101952278,
+              "frequency_khz": 4061679,
+              "observed_task_runtime_s": 127.642423955,
+              "observed_task_runqueue_wait_s": 6.654760135
+            },
+            {
+              "elapsed_s": 129.55912730004638,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9787878787878788,
+              "frequency_khz": 4099958,
+              "observed_task_runtime_s": 128.647463448,
+              "observed_task_runqueue_wait_s": 6.656461199
+            },
+            {
+              "elapsed_s": 130.5633700368926,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9740147249891729,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 129.650484449,
+              "observed_task_runqueue_wait_s": 6.657725515
+            },
+            {
+              "elapsed_s": 131.56878442992456,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9752818733738075,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 130.652863302,
+              "observed_task_runqueue_wait_s": 6.661035443
+            },
+            {
+              "elapsed_s": 132.5723725410644,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.9714285714285714,
+              "frequency_khz": 4200000,
+              "observed_task_runtime_s": 131.657810821,
+              "observed_task_runqueue_wait_s": 6.66166301
+            },
+            {
+              "elapsed_s": 133.57544358097948,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.6134782608695653,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 132.660616385,
+              "observed_task_runqueue_wait_s": 6.662469578
+            },
+            {
+              "elapsed_s": 134.57886070385575,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.5698178664353859,
+              "frequency_khz": 5183336,
+              "observed_task_runtime_s": 133.663245813,
+              "observed_task_runqueue_wait_s": 6.663249301
+            },
+            {
+              "elapsed_s": 135.58181440690532,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.36546009594417794,
+              "frequency_khz": 5281045,
+              "observed_task_runtime_s": 134.666235068,
+              "observed_task_runqueue_wait_s": 6.663962784
+            },
+            {
+              "elapsed_s": 136.58514620992355,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.054930795847750846,
+              "frequency_khz": 5284597,
+              "observed_task_runtime_s": 135.668548796,
+              "observed_task_runqueue_wait_s": 6.666061809
+            },
+            {
+              "elapsed_s": 137.58853779989295,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.0608960417572858,
+              "frequency_khz": 5262990,
+              "observed_task_runtime_s": 136.671619374,
+              "observed_task_runqueue_wait_s": 6.666539183
+            },
+            {
+              "elapsed_s": 138.59212021902204,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.15364469663902225,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 137.673878692,
+              "observed_task_runqueue_wait_s": 6.667549907
+            },
+            {
+              "elapsed_s": 139.59509434504434,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.20871459694989103,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 138.667277585,
+              "observed_task_runqueue_wait_s": 6.681616167
+            },
+            {
+              "elapsed_s": 140.59810604900122,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.28577642453240537,
+              "frequency_khz": 5297030,
+              "observed_task_runtime_s": 139.669857741,
+              "observed_task_runqueue_wait_s": 6.682142704
+            },
+            {
+              "elapsed_s": 141.60097308503464,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.8873423227490214,
+              "frequency_khz": 5264125,
+              "observed_task_runtime_s": 140.671526025,
+              "observed_task_runqueue_wait_s": 6.689308602
+            },
+            {
+              "elapsed_s": 142.60455591185018,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.07608695652173914,
+              "frequency_khz": 5283085,
+              "observed_task_runtime_s": 141.674249883,
+              "observed_task_runqueue_wait_s": 6.689903732
+            },
+            {
+              "elapsed_s": 143.6075538760051,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.062012142237640955,
+              "frequency_khz": 5269605,
+              "observed_task_runtime_s": 142.67721735,
+              "observed_task_runqueue_wait_s": 6.690460655
+            },
+            {
+              "elapsed_s": 144.6103791850619,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.061954624781849876,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 143.67953418,
+              "observed_task_runqueue_wait_s": 6.691158196
+            },
+            {
+              "elapsed_s": 145.61380568193272,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.1996512641673932,
+              "frequency_khz": 5260896,
+              "observed_task_runtime_s": 144.682180008,
+              "observed_task_runqueue_wait_s": 6.691781745
+            },
+            {
+              "elapsed_s": 146.6170942678582,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.6445704317488007,
+              "frequency_khz": 5295836,
+              "observed_task_runtime_s": 145.684614543,
+              "observed_task_runqueue_wait_s": 6.694058831
+            },
+            {
+              "elapsed_s": 147.61998191289604,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.027367506516073004,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 146.687179875,
+              "observed_task_runqueue_wait_s": 6.694616052
+            },
+            {
+              "elapsed_s": 148.62362897396088,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.03552859618717508,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 147.690038515,
+              "observed_task_runqueue_wait_s": 6.69513696
+            },
+            {
+              "elapsed_s": 149.62644336093217,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.06742061765985208,
+              "frequency_khz": 5300000,
+              "observed_task_runtime_s": 148.692758481,
+              "observed_task_runqueue_wait_s": 6.695866387
+            },
+            {
+              "elapsed_s": 150.6292355780024,
+              "selected_cpu_busy_fraction": 1.0,
+              "background_busy_fraction": 0.22135416666666663,
+              "frequency_khz": 5311585,
+              "observed_task_runtime_s": 149.696245177,
+              "observed_task_runqueue_wait_s": 7.771736044
+            },
+            {
+              "elapsed_s": 151.63222477189265,
+              "selected_cpu_busy_fraction": 0.7,
+              "background_busy_fraction": 0.06837979094076652,
+              "frequency_khz": 800000,
+              "observed_task_runtime_s": 149.710470742,
+              "observed_task_runqueue_wait_s": 7.832886128
+            },
+            {
+              "elapsed_s": 152.6328046619892,
+              "selected_cpu_busy_fraction": 0.27,
+              "background_busy_fraction": 0.0842059336823735,
+              "frequency_khz": 1775579,
+              "observed_task_runtime_s": 149.793363745,
+              "observed_task_runqueue_wait_s": 7.833628024
+            }
+          ]
+        },
+        "summary": {
+          "median_s": 24.458695,
+          "min_s": 21.952236,
+          "max_s": 27.886724,
+          "mean_s": 24.572190999999997,
+          "std_s": 2.2629645598508614
+        },
+        "stability": {
+          "coefficient_of_variation": 0.0920945372698292,
+          "range_over_median": 0.24263305953158998,
+          "cpu_to_wall_ratios": [
+            0.9989870735719133,
+            0.9988267975867067,
+            0.9992553440467268,
+            0.9994002881084205,
+            0.9989473726907375
+          ],
+          "stable": false,
+          "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded."
+        },
+        "validation": {
+          "position_rmse_m": 3.111236644807821e-05,
+          "max_position_difference_m": 9.801669917719697e-05,
+          "reference_sha256": "22d7ffcc7f017d76f610aca97f3824fb2b604bc618db55b56175d4f712639acc",
+          "num_compared_times": 30001
+        }
+      }
+    }
+  ]
 }

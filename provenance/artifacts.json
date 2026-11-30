@@ -134,8 +134,8 @@
       "bytes": 6895
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/benchmark_cpu_runtime.json": {
-      "sha256": "5965f6c2fb8364b39706f776b7fcd56c547a88ae12546690eae668462bcb33ad",
-      "bytes": 373197
+      "sha256": "3a5e2c757f7c7e783f8e2ce7c81787ae6d86a32354157832c95f71a56c32bc8c",
+      "bytes": 421795
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
       "sha256": "3e78619294ec00e972191e46a02afa8b5b4e3cc93ed7b48d5f5240663e74bce5",
@@ -190,16 +190,16 @@
       "bytes": 15385870
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.pdf": {
-      "sha256": "d05a43afef14bd91e94502c48da96b0ead2a24007dca73a024c224f8a6e6d1cf",
-      "bytes": 43320
+      "sha256": "30051beedb21d74ce48b7bce1ded9d6674bda6e0c9d896d0b01c95f08dd59be4",
+      "bytes": 43324
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.png": {
-      "sha256": "6bf7236286fb350e9fa6985d6ecbf0fdd9d65e5722b31732c2a3d966c9f3745a",
-      "bytes": 93254
+      "sha256": "ee5003214a1a9ccebea4730779b4be171c84baebb6e47df74815c4c3b26a49ad",
+      "bytes": 93124
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.svg": {
-      "sha256": "86a0e62d5ae588c8dece254ef0b413f7b853ad81be576df72550b222b349243d",
-      "bytes": 60858
+      "sha256": "922294e21a2f14f6cd413aa42018cad9287fd8575d1151ce051e5507341a27fa",
+      "bytes": 60856
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
       "sha256": "7ac04bb5e2baf8a0a23f6b9934e4035555b5da3c93599ed64f2472325c6784da",
@@ -981,7 +981,7 @@
       },
       "cpu_runtime_benchmark": {
         "report": "data/benchmark_cpu_runtime.json",
-        "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+        "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
         "host": "drl-hpz2",
         "cpu_affinity": [
           4
@@ -996,7 +996,20 @@
         "kernels": "Native Linux MEX, compiled using MATLAB Coder; hashes and compiler settings in report",
         "load_policy": "10 seconds with selected core utilization <=5% before launch; record other-core activity, scheduler contention and frequency without a background-load cutoff",
         "stability": "All twelve batches passed: coefficient of variation <=5% and range/median <=10%; all samples retained.",
-        "validation": "All repeated states identical within each batch; maximum trajectory difference from committed references <0.1 mm. Validation archives keep their own provenance."
+        "validation": "All repeated states identical within each batch; maximum trajectory difference from committed references <0.1 mm. Validation archives keep their own provenance.",
+        "soromox_installation": {
+          "version": "0.6.0",
+          "repository": "https://github.com/phi-lab-research/soromox",
+          "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+        },
+        "soromox_execution_backend": "jax",
+        "jax_platform": "cpu",
+        "measurement_provenance": {
+          "soromox": "Remeasured with the pinned origin/main revision on CPU 4, using the same dependencies and protocol.",
+          "sorosim_and_pyelastica": "Retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
+          "package_versions": "The installed SoRoMoX distribution declares 0.6.0; soromox_installation.revision identifies the main build. Per-measurement metadata describes each actual environment."
+        },
+        "excluded_attempts": "One complex GVS SoRoSim batch failed stability; full samples retained in report and excluded from plotted timings."
       }
     }
   }

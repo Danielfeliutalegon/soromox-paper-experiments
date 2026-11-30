@@ -232,18 +232,28 @@ Median integration times for 3 s simulations (seconds):
 
 | Case | SoRoMoX | SoRoSim | PyElastica |
 | --- | ---: | ---: | ---: |
-| Planar PCS | 1.078 | 28.689 | 0.335 |
+| Planar PCS | 1.086 | 28.689 | 0.335 |
 | Spatial PCS | 2.810 | 30.268 | 0.334 |
-| Complex GVS | 6.421 | 20.664 | 0.453 |
-| Tendon-driven GVS | 6.543 | 28.091 | 5.028 |
+| Complex GVS | 3.830 | 20.664 | 0.453 |
+| Tendon-driven GVS | 4.120 | 28.091 | 5.028 |
 
-All twelve batches meet the stability criteria below. The largest coefficient
-of variation is 1.53%, and the largest full range is 3.68% of the median.
-Integration CPU/wall ratios are at least 0.9928. Whole-process sampled median
-frequencies range from 5.42 to 5.49 GHz; mean other-core utilization ranges
-from 0.92% to 5.43%. Every repeated trajectory is identical within its batch,
-and every regenerated trajectory differs from its committed reference by less
-than 0.1 mm. PyElastica uses 12, 11, 48, and 96 elements respectively.
+The four SoRoMoX batches were remeasured with the pinned main revision below.
+SoRoSim and PyElastica retain the validated November 30 measurements from the
+same host and CPU 4, with the same models, solvers, dependencies, and recording
+intervals. The report records collection times and source revisions separately.
+An additional complex GVS SoRoSim attempt was unstable during renewed background
+activity; its full samples are retained under `excluded_attempts` and are excluded
+from the plotted comparison. The SoRoSim kernel metadata belongs to the retained
+measurement batch.
+
+All twelve plotted batches meet the stability criteria below. The largest
+coefficient of variation is 1.53%, and the largest full range is 3.68% of
+the median. Integration CPU/wall ratios are at least 0.9924.
+Whole-process sampled median frequencies range from 5.38 to 5.49 GHz;
+mean other-core utilization ranges from 0.93% to 14.17%.
+Every repeated trajectory is identical within its batch, and every regenerated
+trajectory differs from its committed reference by less than 0.1 mm.
+PyElastica uses 12, 11, 48, and 96 elements respectively.
 
 SoRoMoX is installed from `origin/main` revision
 `2f48237bdf963ad88da0056f469a46a7c7ba0041`, resolved November 30, 2026,
