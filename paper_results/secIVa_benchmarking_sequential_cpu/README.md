@@ -1,73 +1,150 @@
 # Section IVa: Sequential CPU Benchmarks
 
-This case compares end-effector rollouts produced by SoRoMoX, PyElastica, and
-SoRoSim. Generator code, the committed paper data, and the canonical plots are
-kept in `code/`, `data/`, and `outputs/`, respectively.
+This section compares SoRoMoX, PyElastica, and SoRoSim for four validation
+cases: `planar_pcs`, `spatial_pcs`, `complex_gvs`, and `tendon_driven_gvs`.
+Generator code, numerical results, and figures live in `code/`, `data/`, and
+`outputs/`. The spatial PyElastica reference is also used for `complex_gvs`.
 
-The paper reports three-second rollouts on an Intel Core Ultra 7 165H CPU with
-16 GB RAM. SoRoSim uses adaptive `ode45`; SoRoMoX uses `Tsit5` and PyElastica
-uses `PositionVerlet`, both with a fixed 0.1 ms step. See
-[Paper & Results](https://phi-lab-research.github.io/soromox/research/#sequential-cpu-rollouts)
-for the reported runtimes and trajectory agreement.
+## Result format
 
-Install the paper dependencies from the repository root:
+Each case/backend has one compressed NPZ under `data/rollouts/`, for example
+`planar_pcs_soromox.npz`. Arrays use the package's sampling conventions:
+
+| Field | Shape | Meaning |
+| --- | --- | --- |
+| `t_ts` | `(T,)` | Sample times in seconds |
+| `s_ps` | `(S,)` | Reference arc lengths in metres, from base to tip |
+| `p_ts` | `(T, S, 3)` | World positions in metres, axes `[x, y, z]` |
+| `q_ts` | `(T, nq)` | Optional backend-native generalized coordinates |
+| `metadata_json` | scalar string | JSON schema version, conventions, source and solver settings |
+
+The end-effector trajectory is `p_ts[:, -1, :]`. Planar positions are embedded
+in the world x-z plane, with zero y. Generalized coordinates follow each
+backend's model and basis; do not compare `q_ts` directly across backends
+without an explicit coordinate mapping. Every array in a newly generated
+result uses the same time grid. The number of spatial points defaults to 21.
+
+Use `code/rollout_data.py::load_rollout` to validate an archive, or load it with
+`np.load(path, allow_pickle=False)`. No pickled dictionaries are stored.
+
+## Generate Python results
+
+Install the pinned experiment dependencies from the repository root:
 
 ```bash
 uv sync --extra paper_results --group paper-benchmarks
 ```
 
-Generate the SoRoMoX data:
+Run either backend's scripts:
 
 ```bash
-for script in paper_results/secIVa_benchmarking_sequential_cpu/code/soromox/*.py; do
-  JAX_PLATFORMS=cpu uv run --extra paper_results --group paper-benchmarks python "$script"
+for script in paper_results/secIVa_benchmarking_sequential_cpu/code/soromox/simulate_*.py; do
+  JAX_PLATFORMS=cpu uv run --extra paper_results --group paper-benchmarks python "$script" --output-dir /tmp/soromox-validation
+done
+
+for script in paper_results/secIVa_benchmarking_sequential_cpu/code/pyelastica/simulate_*.py; do
+  uv run --extra paper_results --group paper-benchmarks python "$script" --output-dir /tmp/soromox-validation
 done
 ```
 
-Generate the PyElastica data:
+All generators accept `--duration`, `--solver-dt`, `--save-dt`, `--num-points`,
+`--output-dir`, `--plot`, and `--force`. They run without opening windows by
+default. Existing files require `--force` to replace. Python simulations use
+3 seconds and a fixed 0.1 ms integration step by default. SoRoMoX uses Tsit5;
+PyElastica uses the public `PositionVerlet.step()` API and the pinned COOMM
+package for tendon forces in newtons. PyElastica samples all backbone points
+from the same callback history, including the final step when it lies on the
+save grid. Cubic interpolation is along reference arc length only.
+
+The SoRoMoX model definitions explicitly retain uniform shear and polar-moment
+torsion. The tendon model retains the base orientation introduced in PR #5;
+this is recorded in new result metadata and is separate from the export fixes.
+
+## Generate SoRoSim results
+
+Configure the **original SoRoSim** toolbox (the `SoRoSim/` directory, not
+`Differentiable_SoRoSim/`) and its platform-compatible kernels on the MATLAB
+path. The runner calls `ode45` and the model's `derivatives` method directly,
+using SoRoSim's standard tolerances (`RelTol=1e-3`, `AbsTol=1e-6`), so no
+interactive simulation or actuator dialogs are required.
+
+```matlab
+addpath(genpath('/path/to/SoRoSim/SoRoSim'));
+addpath('paper_results/secIVa_benchmarking_sequential_cpu/code/sorosim');
+for case_name = ["planar_pcs", "spatial_pcs", "complex_gvs", "tendon_driven_gvs"]
+    simulate_sorosim(case_name, OutputDir="/tmp/sorosim-validation");
+end
+```
+
+Case selection is required and validated. Options are `Duration`, `SaveDt`,
+`NumPoints`, `OutputDir`, and `Force`. The default output interval is 0.1 ms;
+`ode45` uses adaptive internal steps. The tendon case applies two constant 1 N
+tensions. The four saved models contain one soft link with two divisions.
+
+Spatial sampling is performed **after** integration. It adds sample locations
+to the FK grid and finds pose indices from each division's actual `Xs` values.
+It does not change the dynamics grid or override SoRoSim's cable-actuation
+function. MATLAB writes a structured MAT file with the same field names and
+axis order as the NPZ schema. Convert each file with:
 
 ```bash
-for script in paper_results/secIVa_benchmarking_sequential_cpu/code/pyelastica/simulate_*_pyelastica.py; do
-  uv run --extra paper_results --group paper-benchmarks python "$script"
+for result in /tmp/sorosim-validation/*_sorosim.mat; do
+  uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/convert_rollouts.py "$result" --output-dir /tmp/soromox-validation
 done
 ```
 
-SoRoSim requires MATLAB and a configured SoRoSim installation. Run all four
-cases by setting `Case` to 1 through 4:
+## Committed data migration and known discrepancies
+
+The NPZ archives were converted from PR #5 at
+`306dcf1128867af164d83937fdc6c562bbfb742d`, without resampling times or changing
+numeric values. Source filenames and SHA-256 hashes are recorded in each
+archive. The old independent tip exports are retained as `legacy_tip_t_ts`
+and `legacy_tip_p_ts`, solely for provenance; plotting uses `p_ts[:, -1, :]`.
+The original spreadsheets remain recoverable from that Git revision.
+
+Two source inconsistencies are preserved and reported rather than silently
+corrected:
+
+- The old planar and spatial SoRoMoX tip exports differ from the corresponding
+  backbone tips by up to 0.002129 m and 0.014338 m. The current figures use the
+  backbone histories consistently.
+- The supplied planar SoRoSim `q` spreadsheet has 12 columns, but its stored
+  planar model has 6 degrees of freedom. The migrated archive retains those
+  12 source columns; a new run with the stored model exports 6. Treat the
+  migrated planar SoRoSim coordinates as unverified against that model.
+
+The PyElastica tendon backbone history includes the final 3 s callback; its
+old independent tip export ends one integration step earlier. Both original
+time grids are retained. Solver/library versions not recorded with the old
+data are marked unknown rather than inferred from the conversion environment.
+
+To reproduce the conversion, extract this section's `data/` directory from
+the PR revision into a temporary directory, then run:
 
 ```bash
-matlab -batch "Case=1; run('paper_results/secIVa_benchmarking_sequential_cpu/code/sorosim/simulate_sorosim.m')"
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/convert_rollouts.py /path/to/original/data --legacy --output-dir /tmp/migrated-rollouts
 ```
 
-Repeat that command for `Case=2`, `Case=3`, and `Case=4`. The script resolves
-the system MAT files relative to itself and writes rollout MAT files to `data/`.
-
-Recreate the four canonical figures without rerunning simulations:
+## Plotting and checks
 
 ```bash
 uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu.py
+uv run --extra test --group paper-benchmarks python -m pytest -q tests/paper_results/secIVa
 ```
 
-The generators replace same-named files in `data/`. Use a clean worktree or
-copy the committed canonical data before intentionally regenerating it.
+Plotting reads the NPZ files directly. Use `--data-dir` and `--output-dir` for
+new simulations. Results validate array dimensions, finite values, and strictly
+increasing time and spatial grids; tests exercise short Python simulations,
+pose extraction, interpolation, MAT conversion, and NPZ round trips.
+With SoRoSim configured in MATLAB, run
+`runtests('tests/paper_results/secIVa/test_simulate_sorosim.m')` to check all
+four cases, invalid case selection, and independence of dynamics from the
+number of spatial output points.
 
-## PyElastica compatibility
-
-All three generators are compatible with **PyElastica 1.0.0** and have also
-been verified with 0.3.3.post2. They use the public `PositionVerlet.step()` API.
-The tendon model uses COOMM while preserving force inputs in newtons and
-constant stored tendon area.
-
-Run the short rollout tests with:
-
-```bash
-uv sync --extra test --extra paper_results --group paper-benchmarks
-MPLBACKEND=Agg uv run --extra test --extra paper_results --group paper-benchmarks python -m pytest -q tests/paper_results/secIVa/test_simulate_pyelastica.py
-```
-
-The `paper-benchmarks` group installs COOMM from the Git revision pinned in
-[`pyproject.toml`](../../pyproject.toml), which contains the compatibility fixes
-from [upstream PR #11](https://github.com/hanson-hschang/COOMM/pull/11).
+Generator timings are diagnostic: SoRoMoX timings include first-call compilation
+and synchronize JAX completion; PyElastica timings include callbacks and any
+first-call compilation. Spatial sampling and serialization are excluded.
+These timings do not replace the published runtime table below.
 
 ## Runtime comparison
 

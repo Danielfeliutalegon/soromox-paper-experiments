@@ -122,8 +122,8 @@
       "bytes": 5777
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/code/sorosim/system_planar_pcs.mat": {
-      "sha256": "719ece790dd57e40fc2bec4d34cff7cc21b83c9ff99d504425d98bc483a47d17",
-      "bytes": 5392
+      "sha256": "0d62f8ec2d61832e0f62ca66c5ca76850e59f736422162e88505ad38e42b00c8",
+      "bytes": 4985
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/code/sorosim/system_spatial_pcs.mat": {
       "sha256": "a4b4fac130e750fd3265a39ad954be0a19b19df35500ba92ef6631955591bf4f",
@@ -137,49 +137,49 @@
       "sha256": "c0faaaa507480c598133fc48e3728478f18b67b859b71420ca79b55db849091b",
       "bytes": 1078
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_complex_gvs_soromox.csv": {
-      "sha256": "dbc38da40d156139bb689b3077dad7796f5dc29d2ca53b2a9d888d449441a482",
-      "bytes": 306249
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_soromox.npz": {
+      "sha256": "93592623785185ed646252f0187a74c1d896ac778619ca9c0f968bc378e86b45",
+      "bytes": 1380670
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_complex_gvs_sorosim.mat": {
-      "sha256": "4fd9b9175b79bf3b61d63a650501235d8e2286d0ff49c4fd559c6036d6958661",
-      "bytes": 625812
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_sorosim.npz": {
+      "sha256": "f3e13d45724b0a2514ee25b064675ce19a002a0a9b1f0d15bdf43f6a3ce294ba",
+      "bytes": 13339507
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_planar_pcs_soromox.csv": {
-      "sha256": "c095bb1e4c6ae33441227d416e463ab20f1abc59ed8abce2554e1a534d1bc324",
-      "bytes": 228081
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_pyelastica.npz": {
+      "sha256": "7ca3ef13b2d5b8c48eeddf91ae261f07475177eb773afd2a4f798e02a8879919",
+      "bytes": 505251
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_planar_pcs_sorosim.mat": {
-      "sha256": "40b5890c83fa1fd1a16dc629b581403fba92b06a16d80b8fc780eeb1d01f0d37",
-      "bytes": 558819
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_soromox.npz": {
+      "sha256": "b01b8522999e2b4945a2006d4c847a62c02f243e7eaa61565433f48e584d1448",
+      "bytes": 1120685
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_planar_pyelastica.xlsx": {
-      "sha256": "3e4fca74667d0ed97769bc823460e1736b6af6195f4c83ba4a27d4bb0fe3d861",
-      "bytes": 67247
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_sorosim.npz": {
+      "sha256": "b795ddada7bba2cb4078bff887541c8050bbbdbe274730fa1529714e41a4fcae",
+      "bytes": 11406066
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_spatial_pcs_soromox.csv": {
-      "sha256": "87945c327e4df8f65c2fad6cbfaf3950fd24c31a0f428b68102ae6a3a1a97d76",
-      "bytes": 306188
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_pyelastica.npz": {
+      "sha256": "8690c74b5698f2edbefdb9d90970d7feb9a2895e765f1191a5102ff166ad3dd3",
+      "bytes": 531411
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_spatial_pcs_sorosim.mat": {
-      "sha256": "a09f872a66ffedf598bcf3cc208c6d603509b43fc04bce07d0999c5a9d5ae66b",
-      "bytes": 623630
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_soromox.npz": {
+      "sha256": "b07f3147e237a61b6d38af41a67ffa1be277871cba2ebcdc87822d4ea8eb3456",
+      "bytes": 1345188
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_spatial_pyelastica.xlsx": {
-      "sha256": "6b84249e7e83b1cee08bdfec5f635f504f9d74cbf7108bf8afc153d5aba9f306",
-      "bytes": 67669
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_sorosim.npz": {
+      "sha256": "f191a52731c5eee299cb7e356c290b2237449e59e24292807fdefc3ca1c7c14f",
+      "bytes": 13330689
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_tendon_driven_gvs_soromox.csv": {
-      "sha256": "9ebbee241f7dc1a86e2bd9e4b3cbd0de99501cb1eb52c7e5228687c744601d74",
-      "bytes": 30409
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_pyelastica.npz": {
+      "sha256": "3b7cd93b0fecccce80cd296b2d1ffd17fd7050a797fcffd61c735a4e67095d2b",
+      "bytes": 10440590
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_tendon_driven_gvs_sorosim.mat": {
-      "sha256": "a929081586f22f1f30337067c96628a0bd1f2974b0ae2d2b935260dbf71a2edb",
-      "bytes": 638167
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_soromox.npz": {
+      "sha256": "6b2b03e26aec311f0ec49450a6ac8e4ef2e7ed89bda382f2e5f013b6a3f7f0c6",
+      "bytes": 151062
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_tendon_driven_pyelastica.xlsx": {
-      "sha256": "542522df7ade0e062b50d078fe43d671229c188643eb88a8254cddd09352d443",
-      "bytes": 1206301
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_sorosim.npz": {
+      "sha256": "904a6a87b82b81ca3aea915a03dae0e60471c573b18dc4690b0c7616fb79a5a0",
+      "bytes": 14436050
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.pdf": {
       "sha256": "c5a85b0f1c874ac36090652959d3b8d81a30ae3a331ad98cdf2bffbef3c99493",
@@ -194,20 +194,20 @@
       "bytes": 47888
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.pdf": {
-      "sha256": "a6b39dd448600dafdeac92a4fb349d732a258265393212450f269ab41eb2030c",
-      "bytes": 25930
+      "sha256": "8e2c4047dd055b2971f1f5a9f7eb65ac5f9329fdc83d78490d4e8b0ef3106f39",
+      "bytes": 174837
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.pdf": {
-      "sha256": "2dc0b81591de29e586f425078f3a6f2890fdd0381adfe1d526de234fc372fa03",
-      "bytes": 24966
+      "sha256": "11eb7602ab2261b372a7e36d01feaef8406d8743abcf2147db0598be143f0ea4",
+      "bytes": 173897
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_spatial_pcs.pdf": {
-      "sha256": "bebc9c221fa4c26a59fd45d354f793fbdde694c8dc9ce67a3c945295bd9660ab",
-      "bytes": 26011
+      "sha256": "3555f375b3c8f3161def25e44f6ca4c6dd4c28e54ac52d39297e572350518542",
+      "bytes": 174883
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.pdf": {
-      "sha256": "f2b9c90004b11e80ce685bc8f5f5a99a917446ef22a9114c918c1269e538da4f",
-      "bytes": 21432
+      "sha256": "17320a8488ce9eab01ad57cb398889a767a8b14333b0f0cf027150e928b136c2",
+      "bytes": 170191
     },
     "paper_results/secIVb_parallel_rollouts_gpu/data/gvs_basis_order_1s.csv": {
       "sha256": "d59c39848cbb493a422a65c1135e5775e11e502219ddf6565a6ebd3fbcd8f070",
@@ -900,6 +900,13 @@
     "paper_results/secVg_parallel_rl/outputs/rl_rollout_trained_64_envs.mp4": {
       "sha256": "1d221cf841ac0a1e124f94ff788006edeb4a2cfce02b697f94603ce448c874bf",
       "bytes": 5886688
+    }
+  },
+  "artifact_updates": {
+    "paper_results/secIVa_benchmarking_sequential_cpu": {
+      "source_repository": "https://github.com/phi-lab-research/soromox-paper-experiments",
+      "source_commit": "306dcf1128867af164d83937fdc6c562bbfb742d",
+      "transformation": "NPZ schema v1 conversion without temporal resampling; original tip histories retained in legacy_tip fields. Figures regenerated from backbone tips. See section README for source discrepancies."
     }
   }
 }

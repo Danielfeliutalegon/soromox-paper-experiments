@@ -12,16 +12,15 @@ from typing import Literal
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
-import scipy.io as sio
 from matplotlib import colors
 from matplotlib.lines import Line2D
+from rollout_data import load_rollout
 
 Coordinate = Literal["x", "y", "z"]
 
 SCRIPT_DIR = Path(__file__).resolve()
 BENCHMARK_DIR = SCRIPT_DIR.parents[1]
-DEFAULT_DATA_DIR = BENCHMARK_DIR / "data"
+DEFAULT_DATA_DIR = BENCHMARK_DIR / "data" / "rollouts"
 DEFAULT_OUTPUT_DIR = BENCHMARK_DIR / "outputs"
 PAPER_RESULTS_DIR = SCRIPT_DIR.parents[2]
 if str(PAPER_RESULTS_DIR) not in sys.path:
@@ -92,30 +91,30 @@ CASES: dict[str, CaseSpec] = {
     "planar-pcs": CaseSpec(
         key="planar-pcs",
         output_stem="rollout_planar_pcs",
-        sorosim_file="end_effector_position_planar_pcs_sorosim.mat",
-        pyelastica_file="end_effector_position_planar_pyelastica.xlsx",
-        soromox_file="end_effector_position_planar_pcs_soromox.csv",
+        sorosim_file="planar_pcs_sorosim.npz",
+        pyelastica_file="planar_pcs_pyelastica.npz",
+        soromox_file="planar_pcs_soromox.npz",
     ),
     "spatial-pcs": CaseSpec(
         key="spatial-pcs",
         output_stem="rollout_spatial_pcs",
-        sorosim_file="end_effector_position_spatial_pcs_sorosim.mat",
-        pyelastica_file="end_effector_position_spatial_pyelastica.xlsx",
-        soromox_file="end_effector_position_spatial_pcs_soromox.csv",
+        sorosim_file="spatial_pcs_sorosim.npz",
+        pyelastica_file="spatial_pcs_pyelastica.npz",
+        soromox_file="spatial_pcs_soromox.npz",
     ),
     "complex-gvs": CaseSpec(
         key="complex-gvs",
         output_stem="rollout_complex_gvs",
-        sorosim_file="end_effector_position_complex_gvs_sorosim.mat",
-        pyelastica_file="end_effector_position_spatial_pyelastica.xlsx",
-        soromox_file="end_effector_position_complex_gvs_soromox.csv",
+        sorosim_file="complex_gvs_sorosim.npz",
+        pyelastica_file="spatial_pcs_pyelastica.npz",
+        soromox_file="complex_gvs_soromox.npz",
     ),
     "tendon-driven-gvs": CaseSpec(
         key="tendon-driven-gvs",
         output_stem="rollout_tendon_driven_gvs",
-        sorosim_file="end_effector_position_tendon_driven_gvs_sorosim.mat",
-        pyelastica_file="end_effector_position_tendon_driven_pyelastica.xlsx",
-        soromox_file="end_effector_position_tendon_driven_gvs_soromox.csv",
+        sorosim_file="tendon_driven_gvs_sorosim.npz",
+        pyelastica_file="tendon_driven_gvs_pyelastica.npz",
+        soromox_file="tendon_driven_gvs_soromox.npz",
     ),
 }
 
@@ -136,58 +135,26 @@ def configure_matplotlib() -> None:
         plt.rcParams.update({"text.usetex": True})
 
 
-def _as_1d_array(values: np.ndarray | pd.Series) -> np.ndarray:
-    return np.asarray(values, dtype=float).reshape(-1)
-
-
-def load_sorosim(path: Path) -> RolloutData:
-    mat = sio.loadmat(path)
-    try:
-        t = _as_1d_array(mat["t"])
-        pos = np.asarray(mat["Pos_EE_all"], dtype=float)
-    except KeyError as exc:
-        raise KeyError(f"{path} must contain 't' and 'Pos_EE_all'") from exc
-
-    if pos.shape[0] != 3:
-        raise ValueError(f"{path} has unexpected Pos_EE_all shape {pos.shape}")
-
+def load_npz(path: Path, *, backend: str) -> RolloutData:
+    data = load_rollout(path)
+    positions = data["p_ts"][:, -1, :]
     return RolloutData(
-        backend="SoRoSim",
-        t=t,
-        x=_as_1d_array(pos[0, :]),
-        y=_as_1d_array(pos[1, :]),
-        z=_as_1d_array(pos[2, :]),
+        backend=backend,
+        t=data["t_ts"],
+        x=positions[:, 0],
+        y=positions[:, 1],
+        z=positions[:, 2],
     )
-
-
-def load_table(path: Path, *, backend: str, time_column: str) -> RolloutData:
-    if path.suffix.lower() == ".csv":
-        table = pd.read_csv(path)
-    elif path.suffix.lower() in {".xls", ".xlsx"}:
-        table = pd.read_excel(path)
-    else:
-        raise ValueError(f"Unsupported table format: {path.suffix}")
-
-    missing = {time_column, "x", "z"} - set(table.columns)
-    if missing:
-        raise KeyError(f"{path} is missing columns: {', '.join(sorted(missing))}")
-
-    t = _as_1d_array(table[time_column])
-    x = _as_1d_array(table["x"])
-    y = _as_1d_array(table["y"]) if "y" in table.columns else np.zeros_like(t)
-    z = _as_1d_array(table["z"])
-    return RolloutData(backend=backend, t=t, x=x, y=y, z=z)
 
 
 def load_case(data_dir: Path, case: CaseSpec) -> list[RolloutData]:
     return [
-        load_sorosim(data_dir / case.sorosim_file),
-        load_table(
-            data_dir / case.pyelastica_file,
-            backend="PyElastica",
-            time_column="time",
-        ),
-        load_table(data_dir / case.soromox_file, backend="SoRoMoX", time_column="t"),
+        load_npz(data_dir / filename, backend=backend)
+        for filename, backend in (
+            (case.sorosim_file, "SoRoSim"),
+            (case.pyelastica_file, "PyElastica"),
+            (case.soromox_file, "SoRoMoX"),
+        )
     ]
 
 

@@ -1,161 +1,108 @@
-startup
-
-clearvars -except Case;
-close all;
-clc;
+function output_file = simulate_sorosim(case_name, options)
+%SIMULATE_SOROSIM Run one of the four paper validation cases without dialogs.
+% Configure the original SoRoSim toolbox on the MATLAB path before calling.
+% Convert the resulting MAT file with ../convert_rollouts.py for Python use.
+arguments
+    case_name (1, 1) string {mustBeMember(case_name, ...
+        ["planar_pcs", "spatial_pcs", "complex_gvs", "tendon_driven_gvs"])}
+    options.OutputDir (1, 1) string = ""
+    options.Duration (1, 1) double {mustBePositive, mustBeFinite} = 3
+    options.SaveDt (1, 1) double {mustBePositive, mustBeFinite} = 1e-4
+    options.NumPoints (1, 1) double {mustBeInteger, mustBeGreaterThanOrEqual(options.NumPoints, 2)} = 21
+    options.Force (1, 1) logical = false
+end
 
 script_dir = fileparts(mfilename('fullpath'));
-data_dir = fullfile(script_dir, '..', '..', 'data');
-
-FontLabels      = 32;
-set(groot, 'defaultAxesFontName', 'Times New Roman');
-set(groot, 'defaultAxesFontSize', FontLabels);
-set(groot, 'defaultTextInterpreter', 'latex');
-set(groot, 'defaultLegendInterpreter', 'latex');
-set(groot, 'defaultAxesTickLabelInterpreter', 'latex');
-
-colors = [0 0.6 1;  % blue
-    0.55 0.27 0.07;
-    0.4660 0.6740 0.1880;  % green
-    1 0.1 0.1];
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% I RUN THE SELECTED CASE: Case = 1: Planar PCS, Case = 2: Spatial PCS,
-% Case = 3: Complex GVS, Case 4: Tendon-driven GVS, u = [1, 1] N
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-Case = 4;
-
-if ~exist('Case', 'var')
-    Case = 4;
+if options.OutputDir == ""
+    options.OutputDir = fullfile(script_dir, '..', '..', 'data', 'sorosim_exports');
 end
+output_file = fullfile(options.OutputDir, case_name + "_sorosim.mat");
+assert(options.Force || ~isfile(output_file), ...
+    'Output exists; set Force=true to replace it: %s', output_file);
+assert(exist('SorosimLinkage', 'class') == 8, ...
+    'Add the original SoRoSim toolbox to the MATLAB path first.');
 
-switch Case
-   case 1
-      load(fullfile(script_dir, 'system_planar_pcs.mat'));
-      output_file = 'end_effector_position_planar_pcs_sorosim.mat';
-   case 2
-      load(fullfile(script_dir, 'system_spatial_pcs.mat'));
-      output_file = 'end_effector_position_spatial_pcs_sorosim.mat';
-   case 3
-      load(fullfile(script_dir, 'system_complex_gvs.mat'));
-      output_file = 'end_effector_position_complex_gvs_sorosim.mat';
-   otherwise
-      load(fullfile(script_dir, 'system_tendon_driven_gvs.mat'));
-      output_file = 'end_effector_position_tendon_driven_gvs_sorosim.mat';
+model_file = fullfile(script_dir, "system_" + case_name + ".mat");
+loaded = load(model_file, 'S1');
+robot = loaded.S1;
+assert(robot.n_jact == 0 && ~robot.CAS && ~robot.CAP && ~robot.CEFP, ...
+    'These validation cases require no joint or custom actuation/force callbacks.');
+
+% Use the saved model's integration grid during dynamics. Adding output
+% samples before integration would change kinematic quadrature and cable arrays.
+uqt = cell(robot.nact, 1);
+if case_name == "tendon_driven_gvs"
+    assert(robot.nact == 2, 'The tendon case requires two actuators.');
+    uqt(:) = {@(t) 1}; % Constant tendon tension, newtons.
+else
+    assert(robot.nact == 0, 'Gravity validation cases must be unactuated.');
 end
-
-% return
-S1.PlotParameters.CameraPosition = [0 -6.235382907247957 0];
-S1.PlotParameters.CameraTarget = [0 0 0];
-S1.PlotParameters.CameraUpVector = [0 0 1];
-
-% Simulation seettings
-tmax                    = 3;
-h                       = 0.0001;
-odetype                 = 'ode45'; 
-global gv;
-gv.tmax                 = tmax;
-qqd0                    = zeros(2*S1.ndof,1);
-
-Npoints                     = 10;
-X_inc                       = 1/Npoints;
-X_new                       = [X_inc:X_inc:1];
-
-S1.CVTwists{1}(2).Xadd      = linspace(0.1,1,10)';
-S1.CVTwists{1}(3).Xadd      = linspace(0.1,1,10)';
-
-Location                    = [1 4 5 7 8 9 10 11 13 14 16 19 20 22 23 24 25 26 28 29 31];
-% S1                      = S1.Update;
-
-% S1.CVTwists{1}(2).Xadd      = X_new;
-% S1.CVTwists{1}(3).Xadd      = X_new;
-% S1                          = S1.Update;
-
-% S1.CVTwists{1}(2).Xs = [0:0.01:1];
-% S1.CVTwists{1}(3).Xs = [0:0.01:1];
-% S1.CVTwists{1}(2).Ws = [0.01/2 0.01*ones(1,99) 0.01/2];
-% S1.CVTwists{1}(2).nip = 101;
-% S1.CVTwists{1}(3).Ws = [0.01/2 0.01*ones(1,99) 0.01/2];
-% S1.CVTwists{1}(3).nip = 101;
-% S1.CVTwists{1}(2).UpdatePreCompute();
-% S1.CVTwists{1}(3).UpdatePreCompute();
-
-tic
-
-[t,qqd] = dynamics(S1,qqd0,odetype,h);
-
-% S1.plotqqd(t,qqd)
-time_comp = toc;
-
-
-fprintf("Computation time: %.6f s\n", time_comp);
-
-%%
-
-
-Pos_EE_all                  = [];
-Data_All                    = [];
-kk                          = 1;        % reduce the size of the data
-for i=1:kk:length(t)    
-    q_here                  = qqd(i,1:end/2);
-    g_all                   = FwdKinematics(S1,q_here);
-    Pos_all                 = [g_all(1:4:end-3,4) g_all(2:4:end-2,4) g_all(3:4:end-1,4)];
-    Pos_Points              = Pos_all(Location,:);
-    Data_here               = [Pos_Points(:,1)' Pos_Points(:,2)' Pos_Points(:,3)'];
-    Data_All                = [Data_All;Data_here];
-    g_EE                    = g_all(end-3:end,end-3:end);
-    Pos_EE                  = g_EE(1:3,4);
-    Pos_EE_all              = [Pos_EE_all Pos_EE];
+sample_times = (0:options.SaveDt:options.Duration)';
+if sample_times(end) < options.Duration
+    sample_times(end + 1) = options.Duration;
 end
+assert(numel(sample_times) >= 3, 'Use Duration >= 2 * SaveDt for prescribed ode45 output times.');
+solver_options = odeset('RelTol', 1e-3, 'AbsTol', 1e-6);
+started = tic;
+[t_ts, state_ts] = ode45(@(t, state) robot.derivatives(t, state, uqt), ...
+    sample_times, zeros(2 * robot.ndof, 1), solver_options);
+elapsed_seconds = toc(started);
+q_ts = state_ts(:, 1:robot.ndof);
 
-headers = {'time', ...
-           'x_0.00m', 'x_0.03m', 'x_0.06m', 'x_0.09m', 'x_0.12m', 'x_0.15m', 'x_0.18m', 'x_0.21m', 'x_0.24m', 'x_0.27m', 'x_0.30m', 'x_0.33m', 'x_0.36m', 'x_0.39m', 'x_0.42m', 'x_0.45m', 'x_0.48m', 'x_0.51m', 'x_0.54m', 'x_0.57m', 'x_0.60m', ...
-           'y_0.00m', 'y_0.03m', 'y_0.06m', 'y_0.09m', 'y_0.12m', 'y_0.15m', 'y_0.18m', 'y_0.21m', 'y_0.24m', 'y_0.27m', 'y_0.30m', 'y_0.33m', 'y_0.36m', 'y_0.39m', 'y_0.42m', 'y_0.45m', 'y_0.48m', 'y_0.51m', 'y_0.54m', 'y_0.57m', 'y_0.60m', ...
-           'z_0.00m', 'z_0.03m', 'z_0.06m', 'z_0.09m', 'z_0.12m', 'z_0.15m', 'z_0.18m', 'z_0.21m', 'z_0.24m', 'z_0.27m', 'z_0.30m', 'z_0.33m', 'z_0.36m', 'z_0.39m', 'z_0.42m', 'z_0.45m', 'z_0.48m', 'z_0.51m', 'z_0.54m', 'z_0.57m', 'z_0.60m'};
-
-headers2 = [{'time'}, arrayfun(@(i) sprintf('q_{%d}', i), 1: size(qqd,2)/2, 'UniformOutput', false)];
-
-
-T = array2table([t, Data_All], 'VariableNames', headers);
-T2 = array2table([t, qqd(:,1:end/2)], 'VariableNames', headers2);
-
-switch Case
-   case 1
-      writetable(T, 'Positions_21_planar_pcs_sorosim.xlsx');
-      writetable(T2, 'Vector_q_planar_pcs_sorosim.xlsx');
-   case 2
-      writetable(T, 'Positions_21_spatial_pcs_sorosim.xlsx');
-      writetable(T2, 'Vector_q_spatial_pcs_sorosim.xlsx');
-   case 3
-      writetable(T, 'Positions_21_complex_gvs_sorosim.xlsx');
-      writetable(T2, 'Vector_q_complex_gvs_sorosim.xlsx');
-    otherwise
-      writetable(T, 'Positions_21_tendon_driven_gvs_sorosim.xlsx');
-      writetable(T2, 'Vector_q_tendon_driven_gvs_sorosim.xlsx');
+% These four stored models have one soft link with two contiguous divisions.
+% Resolve output indices from the actual abscissae instead of fixed row numbers.
+link = robot.VLinks(robot.LinkIndex(1));
+assert(robot.N == 1 && link.linktype == 's' && link.npie == 3, ...
+    'Expected the two-division soft rod used in the four validation cases.');
+lengths = [link.lp{:}];
+s_ps = linspace(0, sum(lengths), options.NumPoints);
+point_indices = zeros(1, options.NumPoints);
+start_s = 0;
+pose_offset = 1; % FwdKinematics starts with the fixed joint pose.
+for division = 1:numel(lengths)
+    stop_s = start_s + lengths(division);
+    selected = s_ps >= start_s & s_ps <= stop_s;
+    local_s = (s_ps(selected) - start_s) / lengths(division);
+    twist = robot.CVTwists{1}(division + 1);
+    % Xadd updates the FK basis and reference strain at the new locations.
+    % Endpoints already exist; only add strictly interior locations.
+    twist.Xadd = unique([twist.Xadd(:); local_s(local_s > 0 & local_s < 1)']);
+    [distance, local_indices] = min(abs(twist.Xs(:) - local_s), [], 1);
+    assert(all(distance < 1e-12), 'Could not resolve all spatial sample locations.');
+    point_indices(selected) = pose_offset + local_indices;
+    pose_offset = pose_offset + twist.nip;
+    start_s = stop_s;
 end
-
-if ~exist(data_dir, 'dir')
-    mkdir(data_dir);
+robot.nsig = pose_offset;
+assert(all(point_indices > 0), 'Every backbone point must have a pose index.');
+p_ts = zeros(numel(t_ts), numel(s_ps), 3);
+for frame = 1:numel(t_ts)
+    poses = FwdKinematics(robot, q_ts(frame, :));
+    positions = [poses(1:4:end, 4), poses(2:4:end, 4), poses(3:4:end, 4)];
+    p_ts(frame, :, :) = reshape(positions(point_indices, :), 1, numel(s_ps), 3);
 end
-save(fullfile(output_file), 't', 'Pos_EE_all');
+assert(all(isfinite(p_ts), 'all') && all(isfinite(q_ts), 'all'), ...
+    'Simulation produced nonfinite values.');
 
-return
-
-%%
-
-plot(t,Pos_EE_all(1,:),'LineWidth',3,'Color', colors(1,:));hold on;grid on;
-plot(t,Pos_EE_all(2,:),'LineWidth',3,'Color', colors(2,:));hold on;grid on;
-plot(t,Pos_EE_all(3,:),'LineWidth',3,'Color', colors(3,:));hold on;grid on;
-xlabel('Time $(\mathrm{s})$','Interpreter','latex','FontName','Times New Roman','FontSize',FontLabels);
-ylabel('Tip Coordinates $(\mathrm{m})$','Interpreter','latex','FontName','Times New Roman','FontSize',FontLabels);
-
-legend({'$x_t$ (SoRoSim)', '$y_t$ (SoRoSim)','$z_t$ (SoRoSim)'}, ...
-        'Interpreter','latex', ...
-        'Location','north', ...
-        'Orientation','horizontal', ...
-        'NumColumns',3);
-
-
-
-
+[status, revision] = system(sprintf('git -C "%s" rev-parse HEAD', script_dir));
+if status ~= 0
+    revision = 'unknown';
+end
+info = struct('schema_version', 1, 'case', case_name, 'backend', 'sorosim', ...
+    'units', struct('t_ts', 's', 's_ps', 'm', 'p_ts', 'm'), ...
+    'position_axes', {{'x', 'y', 'z'}}, 'position_frame', 'world', ...
+    'arc_length_convention', 'undeformed backbone, base to tip', ...
+    'q_convention', 'SoRoSim native strain basis, saved model coordinate order', ...
+    'solver', 'ode45', 'relative_tolerance', 1e-3, 'absolute_tolerance', 1e-6, ...
+    'save_dt', options.SaveDt, 'duration', options.Duration, ...
+    'elapsed_seconds', elapsed_seconds, 'timing_scope', 'ode45 only; excludes sampling and export', ...
+    'matlab_version', version, 'source_revision', strtrim(revision), ...
+    'model_file', "system_" + case_name + ".mat", ...
+    'base_transform', robot.g_ini, 'controls_newtons', ones(1, robot.nact));
+metadata_json = jsonencode(info);
+if ~isfolder(options.OutputDir)
+    mkdir(options.OutputDir);
+end
+save(output_file, 't_ts', 's_ps', 'p_ts', 'q_ts', 'metadata_json', '-v7');
+fprintf('Saved %s; ode45: %.6f s\n', output_file, elapsed_seconds);
+end

@@ -8,6 +8,12 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
+CODE_DIR = (
+    Path(__file__).resolve().parents[3]
+    / "paper_results/secIVa_benchmarking_sequential_cpu/code"
+)
+sys.path.insert(0, str(CODE_DIR))
+
 MODULE_DIR = (
     Path(__file__).resolve().parents[3]
     / "paper_results"
@@ -32,12 +38,12 @@ def generators():
                 side_effect=AssertionError("Plot opened during import"),
             ),
             patch(
-                "pandas.DataFrame.to_excel",
+                "rollout_data.save_rollout",
                 side_effect=AssertionError("Paper data written during import"),
             ),
         ):
             modules = {
-                case: importlib.import_module(f"simulate_{case}_pyelastica")
+                case: importlib.import_module(f"simulate_{case}")
                 for case in ("planar", "spatial", "tendon_driven")
             }
         yield modules
@@ -98,3 +104,26 @@ def test_tendon_generator_constructs_and_applies_forces(
             not callback.get("internal_force")
             for callback in arm.tendon_post_processing_list
         )
+
+
+@pytest.mark.parametrize("case", ["planar", "spatial", "tendon_driven"])
+def test_generator_exports_callback_times(generators, tmp_path, case):
+    from rollout_data import load_rollout
+
+    target = generators[case].main(
+        [
+            "--duration",
+            "0.002",
+            "--save-dt",
+            "0.001",
+            "--num-points",
+            "7",
+            "--output-dir",
+            str(tmp_path),
+        ]
+    )
+    result = load_rollout(target)
+    assert result["p_ts"].shape == (3, 7, 3)
+    np.testing.assert_allclose(result["t_ts"], [0.0, 0.001, 0.002], atol=1e-12)
+    np.testing.assert_allclose(result["p_ts"][:, 0, :], 0.0, atol=1e-12)
+    assert "q_ts" not in result
