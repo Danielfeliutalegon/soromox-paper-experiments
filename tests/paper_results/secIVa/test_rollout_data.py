@@ -134,6 +134,10 @@ def test_soromox_short_rollout_exports_valid_positions(tmp_path, case):
     assert data["p_ts"].shape == (3, 5, 3)
     np.testing.assert_allclose(data["t_ts"], [0.0, 0.001, 0.002])
     robot = module.build_robot()
+    assert robot.backend == "jax"
+    assert data["metadata"]["execution_backend"] == "jax"
+    assert data["metadata"]["jax_platform"] == "cpu"
+    assert data["metadata"]["soromox_installation"]["revision"]
     expected = np.asarray(robot.forward_kinematics(data["q_ts"][-1], data["s_ps"][-1]))
     expected = (
         [expected[1], 0.0, expected[2]] if case == "planar_pcs" else expected[:3, 3]

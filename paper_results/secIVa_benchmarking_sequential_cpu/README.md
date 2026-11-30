@@ -245,6 +245,13 @@ from 0.92% to 5.43%. Every repeated trajectory is identical within its batch,
 and every regenerated trajectory differs from its committed reference by less
 than 0.1 mm. PyElastica uses 12, 11, 48, and 96 elements respectively.
 
+SoRoMoX is installed from `origin/main` revision
+`2f48237bdf963ad88da0056f469a46a7c7ba0041`, resolved November 30, 2026,
+and pinned in `pyproject.toml` and `uv.lock`. The library still declares version
+`0.6.0`, so the runtime report also records and verifies its installed Git revision.
+Every SoRoMoX model explicitly selects `backend="jax"`; the benchmark worker
+requires `jax.default_backend() == "cpu"`.
+
 Install a fresh Python 3.12 environment from `uv.lock`, fetch the pinned
 upstream SoRoSim revision, and build its three Linux MEX kernels:
 

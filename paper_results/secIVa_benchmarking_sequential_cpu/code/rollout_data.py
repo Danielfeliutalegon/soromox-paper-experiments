@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import PackageNotFoundError, distribution, version
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +13,17 @@ import numpy as np
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "rollouts"
 SCHEMA_VERSION = 1
 CASES = ("planar_pcs", "spatial_pcs", "complex_gvs", "tendon_driven_gvs")
+
+
+def soromox_installation():
+    """Identify the installed library's Git source, beyond its package version."""
+    package = distribution("soromox")
+    direct = json.loads(package.read_text("direct_url.json") or "{}")
+    return {
+        "version": package.version,
+        "repository": direct.get("url"),
+        "revision": direct.get("vcs_info", {}).get("commit_id"),
+    }
 
 
 def metadata(case: str, backend: str, **settings) -> dict:

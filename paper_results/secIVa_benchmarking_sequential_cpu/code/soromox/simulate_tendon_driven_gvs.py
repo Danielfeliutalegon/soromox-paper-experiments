@@ -80,6 +80,7 @@ def build_robot():
     ]
     robot = GVS.from_segments(
         segments,
+        backend="jax",
         gravity=jnp.asarray(g),
         base_pose=base_pose,
         actuators=ThreadlikeActuator.tendons(active_tendon_routing),

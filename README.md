@@ -18,7 +18,9 @@ git lfs pull
 uv sync --locked --group test --group paper-benchmarks
 ```
 
-The root environment pins **SoRoMoX 0.6.0** and supports Python 3.11–3.14.
+The root environment pins **SoRoMoX main at `2f48237b`** (resolved November 30,
+2026) and supports Python 3.11–3.14. The library still declares version `0.6.0`;
+`pyproject.toml` and `uv.lock` identify the exact Git source revision.
 It installs the library as a dependency; no separate SoRoMoX checkout is needed.
 The bundled [Open3D build recipe](third_party/open3d/README.md) applies the
 renderer patches used for the paper. Its first installation requires native

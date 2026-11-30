@@ -11,7 +11,12 @@ from pathlib import Path
 
 import numpy as np
 
-from rollout_data import metadata, sample_pyelastica_positions, save_rollout
+from rollout_data import (
+    metadata,
+    sample_pyelastica_positions,
+    save_rollout,
+    soromox_installation,
+)
 
 CODE = Path(__file__).resolve().parent
 
@@ -45,13 +50,21 @@ def run(args):
 
         sys.path.insert(0, str(CODE / "soromox"))
         robot = importlib.import_module(f"simulate_{args.case}").build_robot()
+        if jax.default_backend() != "cpu" or robot.backend != "jax":
+            raise RuntimeError("CPU benchmarks require the explicit JAX backend on CPU")
         q0 = jnp.zeros(robot.num_internal_dofs)
         state = SystemState(t=0.0, y=jnp.concatenate((q0, q0)))
         control = (
             jnp.ones(2) if args.case == "tendon_driven_gvs" else jnp.zeros_like(q0)
         )
         jax.block_until_ready(state.y)
-        settings = {"num_internal_dofs": robot.num_internal_dofs, "solver": "Tsit5"}
+        settings = {
+            "num_internal_dofs": robot.num_internal_dofs,
+            "solver": "Tsit5",
+            "execution_backend": robot.backend,
+            "jax_platform": jax.default_backend(),
+            "soromox_installation": soromox_installation(),
+        }
         for index in range(args.repeats + 1):
             check_affinity(args.cpu)
             c0, w0 = time.process_time(), time.perf_counter()

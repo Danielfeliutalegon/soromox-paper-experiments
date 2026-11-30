@@ -117,3 +117,13 @@ def test_idle_check_allows_busy_other_cores(monkeypatch):
     monkeypatch.setattr(benchmark_cpu, "background_times", lambda _: (next(ticks), 0))
     monkeypatch.setattr(benchmark_cpu.time, "sleep", lambda _: None)
     assert benchmark_cpu.wait_for_idle(4) == 1.0
+
+
+def test_benchmark_rejects_wrong_soromox_revision(monkeypatch):
+    import benchmark_cpu
+
+    monkeypatch.setattr(
+        benchmark_cpu, "soromox_installation", lambda: {"revision": "wrong"}
+    )
+    with pytest.raises(RuntimeError, match="pinned Git revision"):
+        benchmark_cpu.verify_soromox_installation()

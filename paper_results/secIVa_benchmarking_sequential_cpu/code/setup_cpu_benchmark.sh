@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install only the locked dependencies needed for the sequential CPU benchmark.
+# Install the Git-pinned SoRoMoX and locked dependencies for the CPU benchmark.
 set -euo pipefail
 benchmark_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$benchmark_root"
@@ -10,7 +10,7 @@ uv export --frozen --no-default-groups --group paper-benchmarks --group test --n
   -o "$benchmark_dir/constraints.txt"
 uv venv --python 3.12 --allow-existing "$benchmark_dir/venv"
 uv pip install --python "$benchmark_dir/venv/bin/python" \
-  -c "$benchmark_dir/constraints.txt" 'soromox[warp]==0.6.0' \
+  -c "$benchmark_dir/constraints.txt" 'soromox[warp]' \
   pyelastica coomm matplotlib scipy pytest ruff
 sorosim_revision=24d573a3e864ffda87c42ee462a6ed620133cc7b
 if [[ ! -d "$benchmark_dir/SoRoSim/.git" ]]; then

@@ -53,7 +53,9 @@ def build_robot():
     ]
     params = PCS.params_from_links(links, gravity=jnp.array([-9.81, -9.81, 0.0]))
     robot = PCS(
-        params=params, base_pose=jnp.array([0.5, -0.5, 0.5, 0.5, 0.0, 0.0, 0.0])
+        backend="jax",
+        params=params,
+        base_pose=jnp.array([0.5, -0.5, 0.5, 0.5, 0.0, 0.0, 0.0]),
     )
     return robot
 

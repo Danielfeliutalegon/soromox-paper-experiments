@@ -9,6 +9,7 @@ import signal
 import subprocess
 import sys
 import time
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,7 +17,7 @@ import numpy as np
 from scipy.interpolate import interp1d
 
 from convert_rollouts import convert_mat
-from rollout_data import CASES, DATA_DIR, load_rollout
+from rollout_data import CASES, DATA_DIR, load_rollout, soromox_installation
 
 CODE = Path(__file__).resolve().parent
 ROOT = CODE.parents[2]
@@ -231,6 +232,26 @@ def matlab_string(value):
     return "'" + str(value).replace("'", "''") + "'"
 
 
+def verify_soromox_installation():
+    import soromox
+    from importlib.metadata import distribution
+
+    installed = soromox_installation()
+    pinned = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["uv"][
+        "sources"
+    ]["soromox"]["rev"]
+    if installed["revision"] != pinned:
+        raise RuntimeError(
+            "SoRoMoX installation does not match the pinned Git revision; run setup_cpu_benchmark.sh"
+        )
+    expected_path = distribution("soromox").locate_file("soromox/__init__.py")
+    if Path(soromox.__file__).resolve() != Path(expected_path).resolve():
+        raise RuntimeError(
+            "SoRoMoX source is overridden outside its pinned installation"
+        )
+    return installed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu", type=int, required=True)
@@ -281,6 +302,9 @@ def main():
     cpu_path = Path(f"/sys/devices/system/cpu/cpu{args.cpu}/cpufreq")
     report = {
         "schema_version": 2,
+        "soromox_installation": verify_soromox_installation(),
+        "soromox_execution_backend": "jax",
+        "jax_platform": "cpu",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "source_revision": revision,
         "simulation_duration_s": args.duration,

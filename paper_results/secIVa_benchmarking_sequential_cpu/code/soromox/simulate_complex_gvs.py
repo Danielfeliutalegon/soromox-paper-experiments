@@ -79,6 +79,7 @@ def build_robot():
     ]
     robot = GVS.from_segments(
         segments,
+        backend="jax",
         gravity=jnp.array([-9.81, -9.81, 0.0]),
         max_dof=6,
         base_pose=jnp.array([0.5, -0.5, 0.5, 0.5, 0.0, 0.0, 0.0]),

@@ -51,7 +51,9 @@ def build_robot():
         for index in range(num_segments)
     ]
     params = PlanarPCS.params_from_links(links, gravity=jnp.array([-9.81, 0.0]))
-    robot = PlanarPCS(params=params, base_pose=jnp.array([jnp.pi / 2, 0.0, 0.0]))
+    robot = PlanarPCS(
+        backend="jax", params=params, base_pose=jnp.array([jnp.pi / 2, 0.0, 0.0])
+    )
     return robot
 
 

@@ -11,6 +11,7 @@ from rollout_data import (
     metadata,
     plot_tip,
     save_rollout,
+    soromox_installation,
     validate_options,
 )
 from soromox.systems import SystemState
@@ -72,6 +73,9 @@ def run(build_robot, case, argv=None):
             case,
             "soromox",
             solver="Tsit5",
+            execution_backend=robot.backend,
+            jax_platform=jax.default_backend(),
+            soromox_installation=soromox_installation(),
             solver_dt=args.solver_dt,
             save_dt=args.save_dt,
             duration=args.duration,
