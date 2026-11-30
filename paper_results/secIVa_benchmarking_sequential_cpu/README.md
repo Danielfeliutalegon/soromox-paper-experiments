@@ -235,12 +235,12 @@ a dimensionless ratio. Higher values are faster; $\Gamma_\mathrm{sim}=1$ is
 real-time performance. Each measured wall time is converted using its recorded
 simulation duration (3 s for these runs), then summarized by the median:
 
-| Case | SoRoMoX | SoRoSim | PyElastica |
+| Case | PyElastica | SoRoSim | SoRoMoX |
 | --- | ---: | ---: | ---: |
-| Planar PCS | 2.761 | 0.105 | 8.955 |
-| Spatial PCS | 1.068 | 0.099 | 8.989 |
-| Complex GVS | 0.783 | 0.145 | 6.620 |
-| Tendon-driven GVS | 0.728 | 0.107 | 0.597 |
+| Planar PCS | 8.955 | 0.105 | 2.761 |
+| Spatial PCS | 8.989 | 0.099 | 1.068 |
+| Complex GVS | 6.620 | 0.145 | 0.783 |
+| Tendon-driven GVS | 0.597 | 0.107 | 0.728 |
 
 The four SoRoMoX batches were remeasured with the pinned main revision below.
 SoRoSim and PyElastica retain the validated November 30 measurements from the
@@ -335,3 +335,6 @@ The plotting command writes `outputs/benchmark_cpu_runtime.pdf`, `.svg`, and
 LaTeX and `dvipng`. The calibration error chart and the throughput chart describe
 trajectory agreement and simulation throughput, respectively. Raw wall times
 remain in the measurement report for reproducibility.
+
+The paper caption in [`figure_caption.tex`](figure_caption.tex) describes the
+measurement protocol, whiskers, and dotted real-time reference line.

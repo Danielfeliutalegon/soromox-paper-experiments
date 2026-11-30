@@ -86,11 +86,12 @@ def test_throughput_plot_includes_all_backends_and_inverts_measured_ranges():
         {"cases": [row], "repetitions": 3, "simulation_duration_s": 3.0}
     )
     ax = fig.axes[0]
-    assert [bar.get_height() for bar in ax.patches] == pytest.approx([0.3, 6.0, 1.5])
-    for collection, bounds in zip(ax.collections, [(3 / 11, 3 / 9), (5, 7.5), (1, 3)]):
+    assert [bar.get_height() for bar in ax.patches] == pytest.approx([6.0, 0.3, 1.5])
+    for collection, bounds in zip(ax.collections, [(5, 7.5), (3 / 11, 3 / 9), (1, 3)]):
         np.testing.assert_allclose(collection.get_segments()[0][:, 1], bounds)
     assert ax.get_ylabel() == r"Simulation throughput $\Gamma_\mathrm{sim}$"
-    assert ax.get_legend_handles_labels()[1] == ["SoRoSim", "PyElastica", "SoRoMoX"]
+    assert not ax.get_title()
+    assert ax.get_legend_handles_labels()[1] == ["PyElastica", "SoRoSim", "SoRoMoX"]
     plt.close(fig)
 
 

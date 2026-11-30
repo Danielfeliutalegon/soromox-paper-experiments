@@ -50,7 +50,7 @@ def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
                 case["measurements"][backend]["samples_seconds"],
                 data["simulation_duration_s"],
             )
-            for backend in ("sorosim", "pyelastica", "soromox")
+            for backend in ("pyelastica", "sorosim", "soromox")
         }
         for case in cases
     ]
@@ -75,8 +75,8 @@ def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
     x = np.arange(len(cases))
     width = 0.23
     styles = (
-        ("sorosim", "SoRoSim", PAPER_COLORS["pre_opt_1"]),
         ("pyelastica", "PyElastica", PAPER_COLORS["x_t"]),
+        ("sorosim", "SoRoSim", PAPER_COLORS["pre_opt_1"]),
         ("soromox", "SoRoMoX", PAPER_COLORS["post_opt_1"]),
     )
     for index, (backend, label, color) in enumerate(styles):
@@ -105,12 +105,6 @@ def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
     max_throughput = max(
         summary[backend]["max"] for summary in summaries for backend, _, _ in styles
     )
-    ax.set_title(
-        f"Median of {data['repetitions']} warm runs; whiskers show the measured range",
-        fontsize=9,
-        pad=38,
-    )
-
     labels = [
         case["label"].replace(" PCS", "\nPCS").replace(" GVS", "\nGVS")
         for case in cases
@@ -120,17 +114,6 @@ def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
     ax.set_ylabel(r"Simulation throughput $\Gamma_\mathrm{sim}$")
     ax.set_ylim(0, max(1.0, max_throughput) * 1.17)
     ax.axhline(1.0, color="0.45", linestyle=":", linewidth=0.9, zorder=2)
-    ax.annotate(
-        "Real time",
-        xy=(0.99, 1.0),
-        xycoords=ax.get_yaxis_transform(),
-        xytext=(0, 18),
-        textcoords="offset points",
-        ha="right",
-        va="bottom",
-        fontsize=8,
-        color="0.35",
-    )
     ax.set_xlim(-0.55, len(cases) - 0.45)
     ax.yaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
     ax.set_axisbelow(True)
