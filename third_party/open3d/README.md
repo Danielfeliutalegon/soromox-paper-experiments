@@ -11,6 +11,12 @@ From this experiments repository, build and install with:
 uv sync --locked --group test --group paper-benchmarks
 ```
 
+Linux wheels include the common ISPC instruction sets and select a supported
+variant at runtime. This allows cached wheels to be reused across CI runners
+with different CPUs, avoiding illegal-instruction crashes from a build that
+targets only its original host. The recipe fingerprint invalidates older
+cached builds when this setting changes.
+
 On macOS, Open3D and PyTorch may load different OpenMP libraries. If the
 process reports `OMP: Error #15`, put PyTorch's library directory first:
 

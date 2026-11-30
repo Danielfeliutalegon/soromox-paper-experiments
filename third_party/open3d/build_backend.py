@@ -265,6 +265,9 @@ def _build_linux():
     cmake = os.environ.get("SOROMOX_CMAKE", shutil.which("cmake") or "cmake")
     flags = [
         "-DCMAKE_BUILD_TYPE=Release",
+        # Wheels are cached across machines. The default selects only the
+        # build host's ISA, which can SIGILL on another CI runner's CPU.
+        "-DBUILD_COMMON_ISPC_ISAS=ON",
         "-DBUILD_SHARED_LIBS=ON",
         "-DBUILD_GUI=ON",
         "-DBUILD_EXAMPLES=OFF",
