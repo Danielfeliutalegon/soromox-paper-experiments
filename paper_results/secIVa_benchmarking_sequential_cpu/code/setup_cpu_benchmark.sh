@@ -5,7 +5,7 @@ benchmark_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$benchmark_root"
 benchmark_dir="$benchmark_root/.cache/benchmark_cpu"
 mkdir -p "$benchmark_dir"
-uv export --frozen --no-default-groups --group paper-benchmarks --no-hashes \
+uv export --frozen --no-default-groups --group paper-benchmarks --group test --no-hashes \
   --no-annotate --no-emit-package open3d --format requirements.txt \
   -o "$benchmark_dir/constraints.txt"
 uv venv --python 3.12 --allow-existing "$benchmark_dir/venv"

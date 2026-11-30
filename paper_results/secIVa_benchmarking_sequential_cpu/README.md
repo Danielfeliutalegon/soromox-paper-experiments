@@ -213,35 +213,73 @@ number of spatial output points.
 Generator timings are diagnostic: SoRoMoX timings include first-call compilation
 and synchronize JAX completion; PyElastica timings include callbacks and any
 first-call compilation. Spatial sampling and serialization are excluded.
-These timings do not replace the published runtime table below.
+These individual CLI timings are distinct from the warmed, repeated benchmark
+measurements below.
 
-## Runtime comparison
+## Runtime comparison on one performance core
 
-Recreate the publication-style grouped bar chart from the four-case wall-clock
-time table in [`docs/research.md`](https://github.com/phi-lab-research/soromox/blob/b4856ec7c4ca5c6509255945f004aa7516bbe114/docs/research.md#sequential-cpu-rollouts),
-updated in commit `3b3815c` (paper Table IV):
+The runtime table and figure are measured on `drl-hpz2` (Intel Core Ultra 9
+285K, 128 GB installed RAM). All twelve case/backend combinations run serially
+on Linux CPU 7, a performance core. The driver verifies the core type and waits
+for a 10-second window with the selected CPU and the mean of other CPUs at
+least 95% idle. During each process it monitors background activity and CPU
+frequency. An attempt is rejected if mean other-core activity exceeds 5%;
+the driver waits before retrying, up to three attempts. Every
+Python and MATLAB thread must retain that CPU affinity. Numerical libraries
+are limited to one thread, and MATLAB uses `-singleCompThread`.
+
+Install a fresh Python 3.12 environment from `uv.lock`, fetch the pinned
+upstream SoRoSim revision, and build its three Linux MEX kernels:
 
 ```bash
-uv run --extra paper_results python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu_runtime.py
+bash paper_results/secIVa_benchmarking_sequential_cpu/code/setup_cpu_benchmark.sh
 ```
 
-This writes `outputs/benchmark_cpu_runtime.pdf`, `.svg`, and a 300 dpi `.png`.
-All three formats have transparent figure, axes, and legend backgrounds.
-Pass `--force` to replace existing figures. The transcribed values and source
-metadata are stored in `data/benchmark_cpu_runtime.json`; simulations are not rerun.
-The figure uses `paper.mplstyle`, the shared blue/orange palette, Computer Modern
-serif fonts rendered with LaTeX, and a linear axis starting at zero. Runtimes,
-units, and speedup ratios use LaTeX math formatting. Regeneration requires LaTeX
-and `dvipng`, as used by Matplotlib's TeX renderer. SVG text is saved as paths
-to preserve the typography when imported into other applications.
-A bar chart is used because the table contains scalar timings without repeated
-measurements or uncertainty estimates needed for box plots or error bars.
+This requires `uv`, Git, MATLAB, MATLAB Coder, and a supported C compiler.
+`BENCHMARK_MATLAB=/path/to/matlab` can select MATLAB for the setup script.
+The SoRoSim source is pinned to `24d573a3e864ffda87c42ee462a6ed620133cc7b`,
+the upstream HEAD verified for this run. Dependencies and generated kernels
+live under `.cache/benchmark_cpu/`. Existing unrelated environments are not used.
+The setup records MATLAB, Coder, compiler, and kernel build settings.
 
-Suggested caption: Sequential CPU computation time for a 3 s simulation with
-adaptive Dormand-Prince `ode45` for SoRoSim and fixed-step Tsitouras `Tsit5`
-(0.1 ms) for SoRoMoX on an Intel Core Ultra 7 165H CPU. Labels above bars give
-reported runtimes in seconds; annotations give the SoRoMoX speedup, calculated
-as the SoRoSim runtime divided by the SoRoMoX runtime. Lower runtime is better.
-Values are reproduced from the updated table in `docs/research.md`; the exact
-source commit is recorded in the data JSON. The spatial GVS case
-corresponds to the repository's `complex-gvs` rollout.
+Run the benchmark using a free performance core listed in
+`/sys/bus/event_source/devices/cpu_core/cpus`:
+
+```bash
+.cache/benchmark_cpu/venv/bin/python paper_results/secIVa_benchmarking_sequential_cpu/code/benchmark_cpu.py \
+  --cpu 7 --repeats 5 \
+  --sorosim-dir .cache/benchmark_cpu/SoRoSim/SoRoSim \
+  --mex-dir .cache/benchmark_cpu/sorosim_mex --force
+.cache/benchmark_cpu/venv/bin/python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu_runtime.py --force
+```
+
+Each process performs one full 3 s warmup followed by five measured runs from
+identical initial conditions. The main chart shows median wall time with
+minimum-to-maximum whiskers. The first integration call is stored separately;
+it may include JAX or Numba compilation. Python/MATLAB startup, model construction,
+MEX compilation, spatial resampling, serialization, and plotting are excluded.
+Native state recording and callbacks are included. All backends use a common
+1 ms output interval and 21 points for the subsequent position comparison.
+SoRoMoX uses fixed-step Tsit5 and PyElastica uses PositionVerlet, both at 0.1 ms;
+SoRoSim uses adaptive `ode45` with `RelTol=1e-3` and `AbsTol=1e-6`.
+
+The driver compares every regenerated trajectory with its committed validation
+archive and rejects differences above 1 mm. This tolerance includes linear time
+interpolation between different output grids. Temporary MAT/NPZ rollouts and
+per-process logs remain in `.cache/benchmark_cpu/results/`; the committed report
+contains their hashes and comparison errors. Validation archives retain their
+own provenance and are not timing inputs.
+
+`data/benchmark_cpu_runtime.json` stores all timing samples, process CPU times,
+first-call times, repetition consistency, actual PyElastica parameters, source
+revisions, dependency versions, kernel hashes, hardware and CPU-affinity details,
+and the CPU governor. CPU frequency policy is recorded without changing the
+machine's power settings. Pinning does not reserve a core against unrelated
+processes. The load monitor protects against large background workloads, while
+CPU times and sample spread expose remaining operating-system noise. Rejected
+attempts are retained in the local logs and recorded in the report.
+
+The plotting command writes `outputs/benchmark_cpu_runtime.pdf`, `.svg`, and
+`.png` with all three backends. It uses the shared paper style and requires
+LaTeX and `dvipng`. The calibration error chart and the runtime chart describe
+different measurements: trajectory agreement and execution time, respectively.

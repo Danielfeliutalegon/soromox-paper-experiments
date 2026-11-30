@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot the sequential CPU computation times reported in paper Table IV."""
+"""Plot repeated sequential CPU timings for all three simulation backends."""
 
 from __future__ import annotations
 
@@ -21,10 +21,14 @@ from paper_style import PAPER_COLORS, PAPER_STYLE_PATH
 
 
 def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
-    """Show reported runtimes on a zero-based linear axis, with speedup ratios."""
+    """Show median runtimes with the measured minimum-to-maximum range."""
     cases = data["cases"]
     values = np.array(
-        [[case["sorosim_s"], case["soromox_s"]] for case in cases], dtype=float
+        [
+            [case["sorosim_s"], case["pyelastica_s"], case["soromox_s"]]
+            for case in cases
+        ],
+        dtype=float,
     )
     if not len(cases) or not np.all(np.isfinite(values) & (values > 0)):
         raise ValueError("Runtime values must be finite and positive.")
@@ -45,35 +49,51 @@ def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
             "svg.fonttype": "path",
         }
     )
-    fig, ax = plt.subplots(figsize=(7.0, 3.3), layout="constrained")
+    fig, ax = plt.subplots(figsize=(7.8, 3.5), layout="constrained")
     x = np.arange(len(cases))
-    width = 0.32
+    width = 0.23
     styles = (
-        ("SoRoSim", PAPER_COLORS["pre_opt_1"]),
-        ("SoRoMoX", PAPER_COLORS["post_opt_1"]),
+        ("sorosim", "SoRoSim", PAPER_COLORS["pre_opt_1"]),
+        ("pyelastica", "PyElastica", PAPER_COLORS["x_t"]),
+        ("soromox", "SoRoMoX", PAPER_COLORS["post_opt_1"]),
     )
-    for index, (label, color) in enumerate(styles):
+    for index, (backend, label, color) in enumerate(styles):
+        ranges = np.array(
+            [
+                [
+                    case["measurements"][backend]["summary"]["min_s"],
+                    case["measurements"][backend]["summary"]["max_s"],
+                ]
+                for case in cases
+            ]
+        )
+        errors = np.stack(
+            (values[:, index] - ranges[:, 0], ranges[:, 1] - values[:, index])
+        )
         bars = ax.bar(
-            x + (index - 0.5) * (width + 0.035),
+            x + (index - 1) * (width + 0.025),
             values[:, index],
             width,
             label=label,
+            yerr=errors,
+            capsize=3,
+            error_kw={"linewidth": 0.8},
             color=color,
             edgecolor="white",
             zorder=3,
         )
         ax.bar_label(bars, fmt=r"$%.2f$", padding=4, fontsize=9)
 
-    max_runtime = float(values.max())
-    for xpos, speedup in zip(x, values[:, 0] / values[:, 1]):
-        ax.text(
-            xpos,
-            max_runtime * 1.19,
-            rf"${speedup:.1f}\times$ faster",
-            ha="center",
-            va="center",
-            fontsize=10,
-        )
+    max_runtime = max(
+        case["measurements"][backend]["summary"]["max_s"]
+        for case in cases
+        for backend, _, _ in styles
+    )
+    ax.set_title(
+        f"Median of {data['repetitions']} warm runs; whiskers show the measured range",
+        fontsize=9,
+        pad=38,
+    )
 
     labels = [
         case["label"].replace(" PCS", "\nPCS").replace(" GVS", "\nGVS")
@@ -82,14 +102,14 @@ def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
     ax.set_xticks(x, labels)
     ax.tick_params(axis="x", length=0, pad=8)
     ax.set_ylabel(r"Wall-clock time $\mathrm{[s]}$")
-    ax.set_ylim(0, max_runtime * 1.30)
+    ax.set_ylim(0, max_runtime * 1.17)
     ax.set_xlim(-0.55, len(cases) - 0.45)
     ax.yaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
     ax.set_axisbelow(True)
     ax.grid(axis="x", visible=False)
     ax.grid(axis="y", visible=True)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3)
     return fig
 
 

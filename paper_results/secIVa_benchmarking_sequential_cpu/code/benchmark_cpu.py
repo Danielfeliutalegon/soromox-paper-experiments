@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import platform
+import signal
 import subprocess
 import sys
 import time
@@ -44,18 +45,119 @@ def cpu_times(cpu):
     raise ValueError(f"CPU {cpu} not found")
 
 
-def wait_for_idle(cpu, timeout=300):
+def background_times(cpu):
+    total = idle = 0
+    for line in Path("/proc/stat").read_text().splitlines():
+        name = line.split()[0]
+        if name.startswith("cpu") and name[3:].isdigit() and name != f"cpu{cpu}":
+            values = [int(x) for x in line.split()[1:9]]
+            total += sum(values)
+            idle += values[3] + values[4]
+    return total, idle
+
+
+def busy_fraction(before, after):
+    total = after[0] - before[0]
+    idle = after[1] - before[1]
+    return max(0.0, min(1.0, 1.0 - idle / max(1, total)))
+
+
+def wait_for_idle(cpu, timeout=1800):
     deadline = time.monotonic() + timeout
+    quiet_samples = 0
     while time.monotonic() < deadline:
-        total0, idle0 = cpu_times(cpu)
+        core0, background0 = cpu_times(cpu), background_times(cpu)
         time.sleep(2)
-        total1, idle1 = cpu_times(cpu)
-        idle_fraction = (idle1 - idle0) / max(1, total1 - total0)
-        if idle_fraction >= 0.95:
-            return idle_fraction
-        print(f"Waiting for CPU {cpu}: {100 * idle_fraction:.1f}% idle", flush=True)
-        time.sleep(3)
-    raise RuntimeError(f"CPU {cpu} did not become at least 95% idle")
+        core_busy = busy_fraction(core0, cpu_times(cpu))
+        background_busy = busy_fraction(background0, background_times(cpu))
+        if core_busy <= 0.05 and background_busy <= 0.05:
+            quiet_samples += 1
+            if quiet_samples == 5:
+                return 1.0 - core_busy
+        else:
+            quiet_samples = 0
+            print(
+                f"Waiting for quiet CPU {cpu}: core busy {100 * core_busy:.1f}%, "
+                f"other CPUs busy {100 * background_busy:.1f}%",
+                flush=True,
+            )
+            time.sleep(3)
+    raise RuntimeError("No 10-second quiet measurement window became available")
+
+
+def run_when_quiet(command, env, log_path, cpu):
+    rejected = []
+    for attempt in range(1, 4):
+        idle = wait_for_idle(cpu)
+        background = background_times(cpu)
+        samples, frequencies = [], []
+        reason = None
+        deadline = time.monotonic() + 1800
+        attempt_log = log_path.with_name(f"{log_path.stem}.attempt{attempt}.log")
+        with attempt_log.open("w") as log:
+            process = subprocess.Popen(
+                command,
+                env=env,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                start_new_session=True,
+            )
+            try:
+                while process.poll() is None:
+                    time.sleep(1)
+                    current = background_times(cpu)
+                    samples.append(busy_fraction(background, current))
+                    background = current
+                    frequencies.append(
+                        int(
+                            Path(
+                                f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_cur_freq"
+                            ).read_text()
+                        )
+                    )
+                    if samples[-1] > 0.05:
+                        reason = "background CPU activity exceeded 5%"
+                        break
+                    if time.monotonic() > deadline:
+                        raise TimeoutError("Benchmark process exceeded 30 minutes")
+            finally:
+                if process.poll() is None:
+                    os.killpg(process.pid, signal.SIGTERM)
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(process.pid, signal.SIGKILL)
+                        process.wait()
+        if reason:
+            rejected.append(
+                {
+                    "attempt": attempt,
+                    "reason": reason,
+                    "peak_background_busy_fraction": max(samples),
+                }
+            )
+            print(
+                f"Rejected {attempt_log.name}: {reason}; waiting before retry",
+                flush=True,
+            )
+            continue
+        if process.returncode != 0:
+            raise subprocess.CalledProcessError(process.returncode, command)
+        return idle, {
+            "peak_background_busy_fraction": max(samples, default=0),
+            "mean_background_busy_fraction": float(np.mean(samples))
+            if samples
+            else 0.0,
+            "observed_frequency_khz": {
+                "min": min(frequencies),
+                "max": max(frequencies),
+                "median": float(np.median(frequencies)),
+            },
+            "rejected_attempts": rejected,
+        }
+    raise RuntimeError(
+        "Three attempts interrupted by background CPU activity; reserve a quiet measurement window"
+    )
 
 
 def summarize(samples):
@@ -159,6 +261,7 @@ def main():
         "save_dt_s": args.save_dt,
         "repetitions": args.repeats,
         "warmup_runs": 1,
+        "load_policy": "10 seconds with selected core and mean other-core utilization <=5%; reject a process if mean other-core utilization exceeds 5% during the run",
         "statistic": "median",
         "timing_scope": "Integration plus native state recording/callbacks; excludes construction, spatial resampling, export and plotting. First integration call recorded separately; repeated runs start from the same initial state.",
         "host": platform.node(),
@@ -219,7 +322,6 @@ def main():
     for case, label in zip(CASES, LABELS):
         row = {"case": case, "label": label, "measurements": {}}
         for backend in BACKENDS:
-            idle = wait_for_idle(args.cpu)
             target = args.raw_dir / f"{case}_{backend}.npz"
             env["NUMBA_CACHE_DIR"] = str(args.raw_dir / f"numba_{case}_{backend}")
             if backend == "sorosim":
@@ -254,15 +356,12 @@ def main():
                     str(args.raw_dir),
                 ]
             print(f"Running {case}/{backend} on CPU {args.cpu}", flush=True)
-            with target.with_suffix(".log").open("w") as log:
-                subprocess.run(
-                    ["taskset", "-c", str(args.cpu), *command],
-                    env=env,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    check=True,
-                    timeout=1800,
-                )
+            idle, load_monitor = run_when_quiet(
+                ["taskset", "-c", str(args.cpu), *command],
+                env,
+                target.with_suffix(".log"),
+                args.cpu,
+            )
             if backend == "sorosim":
                 convert_mat(target.with_suffix(".mat"), args.raw_dir, force=True)
                 info = load_rollout(target)["metadata"]
@@ -272,6 +371,7 @@ def main():
             else:
                 measurement = json.loads(target.with_suffix(".json").read_text())
             measurement["idle_fraction_before"] = idle
+            measurement["load_monitor"] = load_monitor
             measurement["samples_seconds"] = np.atleast_1d(
                 measurement["samples_seconds"]
             ).tolist()
