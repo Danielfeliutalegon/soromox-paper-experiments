@@ -335,6 +335,3 @@ The plotting command writes `outputs/benchmark_cpu_runtime.pdf`, `.svg`, and
 LaTeX and `dvipng`. The calibration error chart and the throughput chart describe
 trajectory agreement and simulation throughput, respectively. Raw wall times
 remain in the measurement report for reproducibility.
-
-The paper caption in [`figure_caption.tex`](figure_caption.tex) describes the
-measurement protocol, whiskers, and dotted real-time reference line.
