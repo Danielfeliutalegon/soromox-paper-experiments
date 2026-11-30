@@ -125,8 +125,17 @@ MAT-to-NPZ step above for MATLAB.
 
 ```bash
 uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu.py
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu.py --format png
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_benchmark_cpu.py
 uv run --extra test --group paper-benchmarks python -m pytest -q tests/paper_results/secIVa
 ```
+
+The four PNG plots and `outputs/rollout_comparison.gif` provide previews of
+the committed NPZ histories. The animation shows all four cases with fixed
+world axes and a fixed camera per case, using linear time interpolation for display
+at 20 frames per second. The underlying numerical results are unchanged.
+The spatial PyElastica result is shared by the spatial PCS and complex GVS
+comparisons. Pass `--force` to replace an existing animation.
 
 Plotting reads the NPZ files directly. Use `--data-dir` and `--output-dir` for
 new simulations. Results validate array dimensions, finite values, and strictly
