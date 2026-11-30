@@ -92,3 +92,28 @@ def test_background_cpu_fraction_detects_other_core_activity():
     assert busy_fraction((100, 90), (200, 190)) == 0
     assert busy_fraction((100, 90), (200, 90)) == 1
     assert busy_fraction((100, 90), (200, 185)) == pytest.approx(0.05)
+
+
+def test_stability_flags_variable_timings_and_preserves_contention():
+    from benchmark_cpu import assess_stability
+
+    result = assess_stability([1.0, 1.01, 0.99, 1.0, 1.0], [0.9] * 5)
+    assert result["stable"]
+    assert result["cpu_to_wall_ratios"][0] == pytest.approx(0.9)
+    assert not assess_stability([1, 1, 1, 1, 1.2], [1] * 5)["stable"]
+    assert not assess_stability([1] * 4, [1] * 4)["stable"]
+    with pytest.raises(ValueError, match="matching shapes"):
+        assess_stability([1] * 5, [1] * 4)
+
+
+def test_idle_check_allows_busy_other_cores(monkeypatch):
+    import benchmark_cpu
+
+    ticks = iter(range(0, 1200, 100))
+    core_ticks = iter(range(0, 1200, 100))
+    monkeypatch.setattr(
+        benchmark_cpu, "cpu_times", lambda _: (t := next(core_ticks), t)
+    )
+    monkeypatch.setattr(benchmark_cpu, "background_times", lambda _: (next(ticks), 0))
+    monkeypatch.setattr(benchmark_cpu.time, "sleep", lambda _: None)
+    assert benchmark_cpu.wait_for_idle(4) == 1.0

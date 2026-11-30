@@ -220,11 +220,11 @@ measurements below.
 
 The runtime table and figure are measured on `drl-hpz2` (Intel Core Ultra 9
 285K, 128 GB installed RAM). All twelve case/backend combinations run serially
-on Linux CPU 7, a performance core. The driver verifies the core type and waits
-for a 10-second window with the selected CPU and the mean of other CPUs at
-least 95% idle. During each process it monitors background activity and CPU
-frequency. An attempt is rejected if mean other-core activity exceeds 5%;
-the driver waits before retrying, up to three attempts. Every
+on Linux CPU 4, a performance core. The driver verifies the core type and waits
+for a 10-second window with the selected CPU at least 95% idle. Other-core
+activity is recorded without a rejection threshold. During each process the
+driver samples CPU frequency, utilization, and runnable thread waiting time
+once per second. Every
 Python and MATLAB thread must retain that CPU affinity. Numerical libraries
 are limited to one thread, and MATLAB uses `-singleCompThread`.
 
@@ -247,7 +247,7 @@ Run the benchmark using a free performance core listed in
 
 ```bash
 .cache/benchmark_cpu/venv/bin/python paper_results/secIVa_benchmarking_sequential_cpu/code/benchmark_cpu.py \
-  --cpu 7 --repeats 5 \
+  --cpu 4 --repeats 5 \
   --sorosim-dir .cache/benchmark_cpu/SoRoSim/SoRoSim \
   --mex-dir .cache/benchmark_cpu/sorosim_mex --force
 .cache/benchmark_cpu/venv/bin/python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu_runtime.py --force
@@ -275,9 +275,19 @@ first-call times, repetition consistency, actual PyElastica parameters, source
 revisions, dependency versions, kernel hashes, hardware and CPU-affinity details,
 and the CPU governor. CPU frequency policy is recorded without changing the
 machine's power settings. Pinning does not reserve a core against unrelated
-processes. The load monitor protects against large background workloads, while
-CPU times and sample spread expose remaining operating-system noise. Rejected
-attempts are retained in the local logs and recorded in the report.
+processes. The report retains whole-process load samples and scheduler waiting
+(including startup and postprocessing), plus integration CPU/wall ratios for
+each repeat. Scheduler waiting also includes competition between the benchmark's
+own threads; short-lived threads may be missed by sampling. Frequency samples
+are instantaneous `scaling_cur_freq` readings, not integration-weighted clocks.
+
+Timings are flagged stable only with at least five repeats, a coefficient of
+variation at most 5%, and a full range at most 10% of the median. All samples
+are retained, including unstable measurements. Stability describes repeatability
+under the observed machine load; shared cache, memory and power effects can
+still shift timings between otherwise stable batches. Other workloads and
+machine power settings are left untouched.
+
 
 The plotting command writes `outputs/benchmark_cpu_runtime.pdf`, `.svg`, and
 `.png` with all three backends. It uses the shared paper style and requires

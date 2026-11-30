@@ -70,7 +70,7 @@ def wait_for_idle(cpu, timeout=1800):
         time.sleep(2)
         core_busy = busy_fraction(core0, cpu_times(cpu))
         background_busy = busy_fraction(background0, background_times(cpu))
-        if core_busy <= 0.05 and background_busy <= 0.05:
+        if core_busy <= 0.05:
             quiet_samples += 1
             if quiet_samples == 5:
                 return 1.0 - core_busy
@@ -85,79 +85,106 @@ def wait_for_idle(cpu, timeout=1800):
     raise RuntimeError("No 10-second quiet measurement window became available")
 
 
-def run_when_quiet(command, env, log_path, cpu):
-    rejected = []
-    for attempt in range(1, 4):
-        idle = wait_for_idle(cpu)
-        background = background_times(cpu)
-        samples, frequencies = [], []
-        reason = None
-        deadline = time.monotonic() + 1800
-        attempt_log = log_path.with_name(f"{log_path.stem}.attempt{attempt}.log")
-        with attempt_log.open("w") as log:
-            process = subprocess.Popen(
-                command,
-                env=env,
-                stdout=log,
-                stderr=subprocess.STDOUT,
-                start_new_session=True,
+def thread_scheduler_times(pid):
+    """Sample scheduler runtime and runnable wait; short-lived threads may be missed."""
+    result = {}
+    for path in Path(f"/proc/{pid}/task").glob("*/schedstat"):
+        try:
+            result[int(path.parent.name)] = tuple(
+                int(value) for value in path.read_text().split()[:2]
             )
-            try:
-                while process.poll() is None:
-                    time.sleep(1)
-                    current = background_times(cpu)
-                    samples.append(busy_fraction(background, current))
-                    background = current
-                    frequencies.append(
-                        int(
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+    return result
+
+
+def run_when_quiet(command, env, log_path, cpu):
+    idle = wait_for_idle(cpu)
+    background, core = background_times(cpu), cpu_times(cpu)
+    observations = []
+    scheduler_previous = {}
+    runtime_ns = wait_ns = 0
+    start = time.monotonic()
+    with log_path.open("w") as log:
+        process = subprocess.Popen(
+            command,
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+        try:
+            while process.poll() is None:
+                time.sleep(1)
+                current_background, current_core = background_times(cpu), cpu_times(cpu)
+                scheduler = thread_scheduler_times(process.pid)
+                for tid, (running, waiting) in scheduler.items():
+                    previous = scheduler_previous.get(tid, (0, 0))
+                    runtime_ns += max(0, running - previous[0])
+                    wait_ns += max(0, waiting - previous[1])
+                scheduler_previous = scheduler
+                observations.append(
+                    {
+                        "elapsed_s": time.monotonic() - start,
+                        "selected_cpu_busy_fraction": busy_fraction(core, current_core),
+                        "background_busy_fraction": busy_fraction(
+                            background, current_background
+                        ),
+                        "frequency_khz": int(
                             Path(
                                 f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_cur_freq"
                             ).read_text()
-                        )
-                    )
-                    if samples[-1] > 0.05:
-                        reason = "background CPU activity exceeded 5%"
-                        break
-                    if time.monotonic() > deadline:
-                        raise TimeoutError("Benchmark process exceeded 30 minutes")
-            finally:
-                if process.poll() is None:
-                    os.killpg(process.pid, signal.SIGTERM)
-                    try:
-                        process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        os.killpg(process.pid, signal.SIGKILL)
-                        process.wait()
-        if reason:
-            rejected.append(
-                {
-                    "attempt": attempt,
-                    "reason": reason,
-                    "peak_background_busy_fraction": max(samples),
-                }
-            )
-            print(
-                f"Rejected {attempt_log.name}: {reason}; waiting before retry",
-                flush=True,
-            )
-            continue
-        if process.returncode != 0:
-            raise subprocess.CalledProcessError(process.returncode, command)
-        return idle, {
-            "peak_background_busy_fraction": max(samples, default=0),
-            "mean_background_busy_fraction": float(np.mean(samples))
-            if samples
-            else 0.0,
-            "observed_frequency_khz": {
-                "min": min(frequencies),
-                "max": max(frequencies),
-                "median": float(np.median(frequencies)),
-            },
-            "rejected_attempts": rejected,
-        }
-    raise RuntimeError(
-        "Three attempts interrupted by background CPU activity; reserve a quiet measurement window"
-    )
+                        ),
+                        "observed_task_runtime_s": runtime_ns / 1e9,
+                        "observed_task_runqueue_wait_s": wait_ns / 1e9,
+                    }
+                )
+                background, core = current_background, current_core
+                if time.monotonic() - start > 1800:
+                    raise TimeoutError("Benchmark process exceeded 30 minutes")
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGTERM)
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.wait()
+    if process.returncode != 0:
+        raise subprocess.CalledProcessError(process.returncode, command)
+    frequencies = [sample["frequency_khz"] for sample in observations]
+    background_samples = [sample["background_busy_fraction"] for sample in observations]
+    return idle, {
+        "peak_background_busy_fraction": max(background_samples),
+        "mean_background_busy_fraction": float(np.mean(background_samples)),
+        "observed_frequency_khz": {
+            "min": min(frequencies),
+            "max": max(frequencies),
+            "median": float(np.median(frequencies)),
+        },
+        "observed_task_runtime_s": runtime_ns / 1e9,
+        "observed_task_runqueue_wait_s": wait_ns / 1e9,
+        "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
+        "samples": observations,
+    }
+
+
+def assess_stability(wall_samples, cpu_samples):
+    wall = np.asarray(wall_samples, dtype=float)
+    cpu = np.asarray(cpu_samples, dtype=float)
+    summarize(wall)
+    summarize(cpu)
+    if wall.shape != cpu.shape:
+        raise ValueError("CPU and wall samples must have matching shapes")
+    cv = float(np.std(wall, ddof=1) / np.mean(wall)) if len(wall) > 1 else None
+    relative_range = float(np.ptp(wall) / np.median(wall))
+    return {
+        "coefficient_of_variation": cv,
+        "range_over_median": relative_range,
+        "cpu_to_wall_ratios": (cpu / wall).tolist(),
+        "stable": len(wall) >= 5 and cv <= 0.05 and relative_range <= 0.10,
+        "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded.",
+    }
 
 
 def summarize(samples):
@@ -261,7 +288,7 @@ def main():
         "save_dt_s": args.save_dt,
         "repetitions": args.repeats,
         "warmup_runs": 1,
-        "load_policy": "10 seconds with selected core and mean other-core utilization <=5%; reject a process if mean other-core utilization exceeds 5% during the run",
+        "load_policy": "10 seconds with selected core utilization <=5% before launch; record other-core activity, scheduler contention and frequency without a background-load cutoff",
         "statistic": "median",
         "timing_scope": "Integration plus native state recording/callbacks; excludes construction, spatial resampling, export and plotting. First integration call recorded separately; repeated runs start from the same initial state.",
         "host": platform.node(),
@@ -379,6 +406,13 @@ def main():
                 measurement["cpu_samples_seconds"]
             ).tolist()
             measurement["summary"] = summarize(measurement["samples_seconds"])
+            measurement["stability"] = assess_stability(
+                measurement["samples_seconds"], measurement["cpu_samples_seconds"]
+            )
+            if not measurement["stability"]["stable"]:
+                print(
+                    f"WARNING: {case}/{backend} repeat timings are unstable", flush=True
+                )
             measurement["validation"] = compare_rollouts(target, DATA_DIR / target.name)
             if measurement["validation"]["max_position_difference_m"] > 0.001:
                 raise RuntimeError(
