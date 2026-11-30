@@ -78,7 +78,7 @@ def main():
             0.5,
             0.025,
             "Committed NPZ histories · 21 points per rod · world coordinates in metres\n"
-            "Time interpolation is for display only; spatial PyElastica is shared by the GVS case.",
+            "Time interpolation is for display only; PyElastica GVS comparisons use calibrated settings.",
             ha="center",
             fontsize=9,
             color="#505050",

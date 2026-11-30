@@ -44,7 +44,7 @@ def generators():
         ):
             modules = {
                 case: importlib.import_module(f"simulate_{case}")
-                for case in ("planar", "spatial", "tendon_driven")
+                for case in ("planar", "spatial", "complex_gvs", "tendon_driven")
             }
         yield modules
     finally:
@@ -106,7 +106,7 @@ def test_tendon_generator_constructs_and_applies_forces(
         )
 
 
-@pytest.mark.parametrize("case", ["planar", "spatial", "tendon_driven"])
+@pytest.mark.parametrize("case", ["planar", "spatial", "complex_gvs", "tendon_driven"])
 def test_generator_exports_callback_times(generators, tmp_path, case):
     from rollout_data import load_rollout
 
@@ -127,3 +127,37 @@ def test_generator_exports_callback_times(generators, tmp_path, case):
     np.testing.assert_allclose(result["t_ts"], [0.0, 0.001, 0.002], atol=1e-12)
     np.testing.assert_allclose(result["p_ts"][:, 0, :], 0.0, atol=1e-12)
     assert "q_ts" not in result
+
+
+def test_calibrated_generator_allows_explicit_parameter_overrides(generators, tmp_path):
+    from rollout_data import load_rollout
+
+    target = generators["complex_gvs"].main(
+        [
+            "--duration",
+            "0.002",
+            "--save-dt",
+            "0.001",
+            "--num-elements",
+            "8",
+            "--damping-nu",
+            "0.01",
+            "--output-dir",
+            str(tmp_path),
+        ]
+    )
+    info = load_rollout(target)["metadata"]
+    assert info["num_elements"] == 8
+    assert info["damping_nu"] == 0.01
+    assert not info["calibration"]["matches_selected_settings"]
+
+
+def test_calibration_loss_keeps_holdout_out_of_training():
+    from tune_pyelastica import TIMES, TRAIN, score
+
+    reference = np.zeros((len(TIMES), 21, 3))
+    candidate = reference.copy()
+    candidate[~TRAIN, :, 0] = 0.1
+    metrics = score(candidate, [reference, reference])
+    assert metrics["train_rmse_m"] == 0
+    assert metrics["holdout_rmse_m"] == pytest.approx(0.1)

@@ -85,6 +85,7 @@ class RolloutData:
     x: np.ndarray
     y: np.ndarray
     z: np.ndarray
+    calibrated: bool = False
 
 
 CASES: dict[str, CaseSpec] = {
@@ -106,7 +107,7 @@ CASES: dict[str, CaseSpec] = {
         key="complex-gvs",
         output_stem="rollout_complex_gvs",
         sorosim_file="complex_gvs_sorosim.npz",
-        pyelastica_file="spatial_pcs_pyelastica.npz",
+        pyelastica_file="complex_gvs_pyelastica.npz",
         soromox_file="complex_gvs_soromox.npz",
     ),
     "tendon-driven-gvs": CaseSpec(
@@ -144,6 +145,9 @@ def load_npz(path: Path, *, backend: str) -> RolloutData:
         x=positions[:, 0],
         y=positions[:, 1],
         z=positions[:, 2],
+        calibrated=data["metadata"]
+        .get("calibration", {})
+        .get("matches_selected_settings", False),
     )
 
 
@@ -210,6 +214,10 @@ def plot_case(
     ax.set_ylim(-0.6, 0.8)
     ax.set_xlabel(r"Time $\mathrm{[s]}$")
     ax.set_ylabel(r"Tip coordinates $\mathrm{[m]}$")
+    if any(rollout.calibrated for rollout in rollouts):
+        ax.set_title(
+            "PyElastica damping and resolution calibrated to the references", fontsize=8
+        )
     # ax.margins(x=0.01)
 
     # --- THE LEGEND DECOUPLING ---

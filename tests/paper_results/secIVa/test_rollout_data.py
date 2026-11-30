@@ -194,7 +194,7 @@ def test_committed_archives_have_complete_histories():
         "tendon_driven_gvs": 16,
     }
     files = list((CODE.parent / "data/rollouts").glob("*.npz"))
-    assert len(files) == 11
+    assert len(files) == 12
     for path in files:
         result = load_rollout(path)
         assert result["p_ts"].shape[1:] == (21, 3)
