@@ -148,3 +148,7 @@ def test_committed_archives_have_complete_histories():
         assert result["p_ts"].shape[1:] == (21, 3)
         assert result["metadata"]["case"] in path.name
         assert result["metadata"]["source_files"]
+        assert set(result) == (
+            {"t_ts", "s_ps", "p_ts", "metadata"}
+            | ({"q_ts"} if result["metadata"]["backend"] != "pyelastica" else set())
+        )

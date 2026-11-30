@@ -93,17 +93,16 @@ for result in /tmp/sorosim-validation/*_sorosim.mat; do
 done
 ```
 
-## Committed data migration and known discrepancies
+## Committed results and source provenance
 
 The NPZ archives were converted from PR #5 at
 `306dcf1128867af164d83937fdc6c562bbfb742d`, without resampling times or changing
 numeric values. Source filenames and SHA-256 hashes are recorded in each
-archive. The old independent tip exports are retained as `legacy_tip_t_ts`
-and `legacy_tip_p_ts`, solely for provenance; plotting uses `p_ts[:, -1, :]`.
-The original spreadsheets remain recoverable from that Git revision.
+archive. All committed archives use the fields documented above, and figures
+use the tip trajectory `p_ts[:, -1, :]`. The original spreadsheets and
+independent tip exports remain recoverable from that Git revision.
 
-Two source inconsistencies are preserved and reported rather than silently
-corrected:
+The source data has two known inconsistencies:
 
 - The old planar and spatial SoRoMoX tip exports differ from the corresponding
   backbone tips by up to 0.002129 m and 0.014338 m. The current figures use the
@@ -114,16 +113,13 @@ corrected:
   migrated planar SoRoSim coordinates as unverified against that model.
 
 The PyElastica tendon backbone history includes the final 3 s callback; its
-old independent tip export ends one integration step earlier. Both original
-time grids are retained. Solver/library versions not recorded with the old
-data are marked unknown rather than inferred from the conversion environment.
+old independent tip export ends one integration step earlier. The archive
+uses the complete backbone time grid. Solver/library versions not recorded
+with the source data are marked unknown.
 
-To reproduce the conversion, extract this section's `data/` directory from
-the PR revision into a temporary directory, then run:
-
-```bash
-uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/convert_rollouts.py /path/to/original/data --legacy --output-dir /tmp/migrated-rollouts
-```
+The spreadsheet migration is complete; no spreadsheet conversion option is
+needed to use these results. New runs write NPZ directly, with the structured
+MAT-to-NPZ step above for MATLAB.
 
 ## Plotting and checks
 
