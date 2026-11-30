@@ -8465,7 +8465,7 @@
   "measurement_provenance": {
     "soromox": "Remeasured with the pinned origin/main revision on CPU 4, using the same dependencies and protocol.",
     "sorosim_and_pyelastica": "Retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
-    "package_versions": "The installed SoRoMoX distribution declares 0.6.0; soromox_installation.revision identifies the main build. Per-measurement metadata describes each actual environment."
+    "package_versions": "soromox_installation.revision identifies the installed Git source. Per-measurement metadata records package versions for each environment."
   },
   "excluded_attempts": [
     {

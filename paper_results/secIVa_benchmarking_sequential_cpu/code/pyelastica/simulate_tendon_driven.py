@@ -28,6 +28,8 @@ from elastica import (
 from elastica._calculus import _isnan_check
 from tendon import Tendon1, Tendon2
 
+from pyelastica_rollout import run_tendon
+
 
 class ArmSimulator(
     BaseSystemCollection, Constraints, Connections, Forcing, CallBacks, Damping, Contact
@@ -239,8 +241,6 @@ class BaseArmEnvElastica:
 
 
 def main(argv=None):
-    from pyelastica_rollout import run_tendon
-
     return run_tendon(BaseArmEnvElastica, argv)
 
 

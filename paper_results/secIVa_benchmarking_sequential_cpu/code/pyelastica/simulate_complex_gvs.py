@@ -2,10 +2,10 @@
 
 from simulate_spatial import simulate
 
+from pyelastica_rollout import run_gravity
+
 
 def main(argv=None):
-    from pyelastica_rollout import run_gravity
-
     return run_gravity(simulate, "complex_gvs", argv)
 
 

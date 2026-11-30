@@ -127,3 +127,64 @@ def test_benchmark_rejects_wrong_soromox_revision(monkeypatch):
     )
     with pytest.raises(RuntimeError, match="pinned Git revision"):
         benchmark_cpu.verify_soromox_installation()
+
+
+@pytest.mark.parametrize("start,end", [(0, 0.5), (0.5, 1), (0, 1.5)])
+def test_validation_rejects_incomplete_time_coverage(tmp_path, start, end):
+    reference, candidate = tmp_path / "reference.npz", tmp_path / "candidate.npz"
+    for path, times in [
+        (reference, np.linspace(0, 1, 11)),
+        (candidate, np.linspace(start, end, 11)),
+    ]:
+        save_rollout(
+            path,
+            t_ts=times,
+            s_ps=[0, 0.6],
+            p_ts=np.zeros((len(times), 2, 3)),
+            metadata={"schema_version": 1},
+        )
+    with pytest.raises(ValueError, match="requested time span"):
+        compare_rollouts(candidate, reference)
+    if start == 0 and end == 0.5:
+        # An explicitly requested shorter smoke run is still valid.
+        assert (
+            compare_rollouts(candidate, reference, duration=0.5)[
+                "max_position_difference_m"
+            ]
+            == 0
+        )
+    if end > 1:
+        with pytest.raises(ValueError, match="Reference trajectory"):
+            compare_rollouts(candidate, reference, duration=end)
+
+
+def test_benchmark_checks_module_origin_without_importing_library(monkeypatch):
+    import benchmark_cpu
+    from types import SimpleNamespace
+
+    pinned = benchmark_cpu.tomllib.loads(
+        (benchmark_cpu.ROOT / "pyproject.toml").read_text()
+    )["tool"]["uv"]["sources"]["soromox"]["rev"]
+    monkeypatch.setattr(
+        benchmark_cpu, "soromox_installation", lambda: {"revision": pinned}
+    )
+    monkeypatch.setattr(
+        benchmark_cpu,
+        "distribution",
+        lambda _: SimpleNamespace(
+            locate_file=lambda _: Path("/installed/soromox/__init__.py")
+        ),
+    )
+    monkeypatch.setattr(
+        benchmark_cpu,
+        "find_spec",
+        lambda _: SimpleNamespace(origin="/installed/soromox/__init__.py"),
+    )
+    assert benchmark_cpu.verify_soromox_installation()["revision"] == pinned
+    monkeypatch.setattr(
+        benchmark_cpu,
+        "find_spec",
+        lambda _: SimpleNamespace(origin="/override/soromox/__init__.py"),
+    )
+    with pytest.raises(RuntimeError, match="overridden"):
+        benchmark_cpu.verify_soromox_installation()

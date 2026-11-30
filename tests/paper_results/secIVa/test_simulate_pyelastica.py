@@ -38,7 +38,7 @@ def generators():
                 side_effect=AssertionError("Plot opened during import"),
             ),
             patch(
-                "rollout_data.save_rollout",
+                "pyelastica_rollout.save_rollout",
                 side_effect=AssertionError("Paper data written during import"),
             ),
         ):

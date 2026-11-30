@@ -257,8 +257,8 @@ PyElastica uses 12, 11, 48, and 96 elements respectively.
 
 SoRoMoX is installed from `origin/main` revision
 `2f48237bdf963ad88da0056f469a46a7c7ba0041`, resolved November 30, 2026,
-and pinned in `pyproject.toml` and `uv.lock`. The library still declares version
-`0.6.0`, so the runtime report also records and verifies its installed Git revision.
+and pinned in `pyproject.toml` and `uv.lock`. The runtime report records and
+verifies the installed Git revision.
 Every SoRoMoX model explicitly selects `backend="jax"`; the benchmark worker
 requires `jax.default_backend() == "cpu"`.
 

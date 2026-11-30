@@ -28,6 +28,8 @@ from elastica import (
     RodSelfContact,
 )
 
+from pyelastica_rollout import run_gravity
+
 
 class RodSimulator(
     BaseSystemCollection, Constraints, Connections, Forcing, CallBacks, Damping, Contact
@@ -133,8 +135,6 @@ def simulate(
 
 
 def main(argv=None):
-    from pyelastica_rollout import run_gravity
-
     return run_gravity(simulate, "spatial", argv)
 
 

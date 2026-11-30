@@ -11,6 +11,8 @@ import sys
 import time
 import tomllib
 from datetime import datetime, timezone
+from importlib.metadata import distribution, distributions
+from importlib.util import find_spec
 from pathlib import Path
 
 import numpy as np
@@ -201,8 +203,15 @@ def summarize(samples):
     }
 
 
-def compare_rollouts(result_path, reference_path):
+def compare_rollouts(result_path, reference_path, *, duration=None):
     candidate, reference = load_rollout(result_path), load_rollout(reference_path)
+    expected_end = reference["t_ts"][-1] if duration is None else duration
+    if not np.allclose(
+        candidate["t_ts"][[0, -1]], [0.0, expected_end], rtol=0, atol=1e-9
+    ):
+        raise ValueError("Candidate trajectory must cover the requested time span")
+    if reference["t_ts"][0] > 1e-9 or reference["t_ts"][-1] < expected_end - 1e-9:
+        raise ValueError("Reference trajectory must cover the requested time span")
     np.testing.assert_allclose(candidate["s_ps"], reference["s_ps"], atol=1e-12)
     times = reference["t_ts"]
     times = times[
@@ -233,9 +242,6 @@ def matlab_string(value):
 
 
 def verify_soromox_installation():
-    import soromox
-    from importlib.metadata import distribution
-
     installed = soromox_installation()
     pinned = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["uv"][
         "sources"
@@ -245,7 +251,12 @@ def verify_soromox_installation():
             "SoRoMoX installation does not match the pinned Git revision; run setup_cpu_benchmark.sh"
         )
     expected_path = distribution("soromox").locate_file("soromox/__init__.py")
-    if Path(soromox.__file__).resolve() != Path(expected_path).resolve():
+    spec = find_spec("soromox")
+    if (
+        spec is None
+        or spec.origin is None
+        or Path(spec.origin).resolve() != Path(expected_path).resolve()
+    ):
         raise RuntimeError(
             "SoRoMoX source is overridden outside its pinned installation"
         )
@@ -341,8 +352,6 @@ def main():
         "cases": [],
     }
     # Distribution metadata works with uv environments, which need not contain pip.
-    from importlib.metadata import distributions
-
     report["python_packages"] = sorted(
         f"{d.metadata['Name']}=={d.version}" for d in distributions()
     )
@@ -437,7 +446,9 @@ def main():
                 print(
                     f"WARNING: {case}/{backend} repeat timings are unstable", flush=True
                 )
-            measurement["validation"] = compare_rollouts(target, DATA_DIR / target.name)
+            measurement["validation"] = compare_rollouts(
+                target, DATA_DIR / target.name, duration=args.duration
+            )
             if measurement["validation"]["max_position_difference_m"] > 0.001:
                 raise RuntimeError(
                     f"{case}/{backend} differs from the reference by more than 1 mm; inspect {target}"

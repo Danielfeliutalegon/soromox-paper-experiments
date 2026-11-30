@@ -134,8 +134,8 @@
       "bytes": 6895
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/benchmark_cpu_runtime.json": {
-      "sha256": "3a5e2c757f7c7e783f8e2ce7c81787ae6d86a32354157832c95f71a56c32bc8c",
-      "bytes": 421795
+      "sha256": "b13315e953e275f6fcd03f168a95ef861728b67f0160130b63c30ab55e95d87d",
+      "bytes": 421766
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
       "sha256": "3e78619294ec00e972191e46a02afa8b5b4e3cc93ed7b48d5f5240663e74bce5",
@@ -1007,7 +1007,7 @@
         "measurement_provenance": {
           "soromox": "Remeasured with the pinned origin/main revision on CPU 4, using the same dependencies and protocol.",
           "sorosim_and_pyelastica": "Retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
-          "package_versions": "The installed SoRoMoX distribution declares 0.6.0; soromox_installation.revision identifies the main build. Per-measurement metadata describes each actual environment."
+          "package_versions": "soromox_installation.revision identifies the installed Git source. Per-measurement metadata records package versions for each environment."
         },
         "excluded_attempts": "One complex GVS SoRoSim batch failed stability; full samples retained in report and excluded from plotted timings."
       }

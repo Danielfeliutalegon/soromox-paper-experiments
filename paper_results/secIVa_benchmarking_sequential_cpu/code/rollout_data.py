@@ -8,7 +8,9 @@ import subprocess
 from importlib.metadata import PackageNotFoundError, distribution, version
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
+from scipy.interpolate import interp1d
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "rollouts"
 SCHEMA_VERSION = 1
@@ -118,8 +120,6 @@ def planar_position_from_pose(chi_ts):
 
 def sample_pyelastica_positions(positions, length, num_points=21):
     """Interpolate all callback frames at fixed reference arc lengths."""
-    from scipy.interpolate import interp1d
-
     positions = np.asarray(positions)
     s_nodes = np.linspace(0, length, positions.shape[-1])
     s_ps = np.linspace(0, length, num_points)
@@ -154,8 +154,6 @@ def validate_options(args):
 
 
 def plot_tip(t_ts, p_ts):
-    import matplotlib.pyplot as plt
-
     for index, axis in enumerate(("x", "y", "z")):
         plt.plot(t_ts, p_ts[:, -1, index], label=f"{axis} [m]")
     plt.xlabel("Time [s]")
