@@ -129,10 +129,13 @@ def test_generator_exports_callback_times(generators, tmp_path, case):
     assert "q_ts" not in result
 
 
-def test_calibrated_generator_allows_explicit_parameter_overrides(generators, tmp_path):
+@pytest.mark.parametrize("case", ["spatial", "complex_gvs"])
+def test_calibrated_generator_allows_explicit_parameter_overrides(
+    generators, tmp_path, case
+):
     from rollout_data import load_rollout
 
-    target = generators["complex_gvs"].main(
+    target = generators[case].main(
         [
             "--duration",
             "0.002",

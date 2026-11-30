@@ -23,7 +23,7 @@ CALIBRATION_FILE = (
 
 def options(case, argv, *, save_dt):
     defaults = {"num_elements": 12, "damping_nu": 0.048}
-    if case in ("complex_gvs", "tendon_driven_gvs"):
+    if case in ("spatial_pcs", "complex_gvs", "tendon_driven_gvs"):
         defaults = json.loads(CALIBRATION_FILE.read_text())["cases"][case]["selected"]
     parser = generator_parser(f"Generate {case} with PyElastica", save_dt=save_dt)
     parser.add_argument("--num-elements", type=int, default=defaults["num_elements"])
@@ -48,7 +48,7 @@ def options(case, argv, *, save_dt):
 
 def export(data, args, target, case, elapsed, **settings):
     s_ps, p_ts = sample_pyelastica_positions(data["position"], 0.6, args.num_points)
-    if case in ("complex_gvs", "tendon_driven_gvs"):
+    if case in ("spatial_pcs", "complex_gvs", "tendon_driven_gvs"):
         selected = json.loads(CALIBRATION_FILE.read_text())["cases"][case]["selected"]
         settings["calibration"] = {
             "report": CALIBRATION_FILE.name,

@@ -1,4 +1,4 @@
-"""Calibrate GVS comparison damping and resolution, keeping physical inputs fixed."""
+"""Calibrate comparison damping and resolution, keeping physical inputs fixed."""
 
 from __future__ import annotations
 
@@ -22,10 +22,15 @@ from simulate_spatial import simulate
 from simulate_tendon_driven import BaseArmEnvElastica
 
 BASELINES = {
+    "spatial_pcs": {"num_elements": 12, "damping_nu": 0.048},
     "complex_gvs": {"num_elements": 12, "damping_nu": 0.048},
     "tendon_driven_gvs": {"num_elements": 100, "damping_nu": 0.0048},
 }
-ELEMENT_COUNTS = (24, 48, 72, 96)
+ELEMENT_COUNTS = {
+    "spatial_pcs": (6, 8, 9, 10, 11, 12, 13, 14, 16, 24, 48, 72, 96),
+    "complex_gvs": (24, 48, 72, 96),
+    "tendon_driven_gvs": (24, 48, 72, 96),
+}
 TIMES = np.linspace(0, 3, 601)
 TRAIN = TIMES <= 2
 
@@ -52,7 +57,7 @@ def score(positions, references):
 
 def rollout(case, num_elements, damping_nu, *, solver_dt=1e-4):
     stride = round(0.005 / solver_dt)
-    if case == "complex_gvs":
+    if case in ("spatial_pcs", "complex_gvs"):
         data = simulate(
             n_elems=num_elements,
             damping_nu=damping_nu,
@@ -87,6 +92,7 @@ def main():
         "--output", type=Path, default=DATA_DIR.parent / "pyelastica_calibration.json"
     )
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--case", choices=["all", *BASELINES], default="all")
     args = parser.parse_args()
     if args.output.exists() and not args.force:
         raise FileExistsError(f"{args.output} exists; pass --force to replace it")
@@ -99,7 +105,9 @@ def main():
             name: version(name) for name in ("numpy", "scipy", "pyelastica", "coomm")
         },
         "method": "bounded scalar minimization of log damping for each discrete element count",
-        "element_counts": list(ELEMENT_COUNTS),
+        "element_counts": {
+            case: list(counts) for case, counts in ELEMENT_COUNTS.items()
+        },
         "damping_bounds": [0.005, 0.1],
         "log_damping_tolerance": 0.002,
         "objective": "equal-backend mean squared Euclidean position error across 21 backbone points",
@@ -117,12 +125,27 @@ def main():
             "tendon_tensions_newtons": [1, 1],
             "tendon_offset_m": 0.02,
             "complex_gravity_m_s2": [-9.81, -9.81, 0],
+            "spatial_gravity_m_s2": [-9.81, -9.81, 0],
             "tendon_gravity_m_s2": [0, 0, -9.81],
         },
         "interpretation": "Effective damping calibration against these reference trajectories; the later time window checks temporal extrapolation within the same load cases.",
         "cases": {},
     }
+    # A targeted rerun retains other cases and their original generator revisions.
+    if args.case != "all" and args.output.exists():
+        previous = json.loads(args.output.read_text())
+        report["cases"] = {
+            case: {
+                **settings,
+                "source_revision": settings.get(
+                    "source_revision", previous["source_revision"]
+                ),
+            }
+            for case, settings in previous["cases"].items()
+        }
     for case, baseline_parameters in BASELINES.items():
+        if args.case != "all" and args.case != case:
+            continue
         references, source_hashes = [], {}
         for backend in ("soromox", "sorosim"):
             path = args.data_dir / f"{case}_{backend}.npz"
@@ -134,7 +157,7 @@ def main():
             source_hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
         baseline = score(rollout(case, **baseline_parameters), references)
         evaluations = []
-        for num_elements in ELEMENT_COUNTS:
+        for num_elements in ELEMENT_COUNTS[case]:
 
             def objective(log_damping):
                 parameters = {
@@ -161,6 +184,7 @@ def main():
             raise RuntimeError(f"Selected {case} settings do not improve the holdout")
         half_step = score(rollout(case, **selected, solver_dt=5e-5), references)
         report["cases"][case] = {
+            "source_revision": revision,
             "reference_sha256": source_hashes,
             "baseline_parameters": baseline_parameters,
             "baseline": baseline,
