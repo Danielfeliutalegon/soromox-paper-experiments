@@ -138,12 +138,12 @@
       "bytes": 1078
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
-      "sha256": "92eaed9d84482118c8360bd5a6f5cc32a727a22a35195768f51332f7dd6f2979",
-      "bytes": 21782
+      "sha256": "3e78619294ec00e972191e46a02afa8b5b4e3cc93ed7b48d5f5240663e74bce5",
+      "bytes": 50746
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_pyelastica.npz": {
-      "sha256": "4a4acb828971d4fa7c66615b5d08c2ccf5dc8a883d35427c67a7a9b0f1d67ed8",
-      "bytes": 499096
+      "sha256": "556286f4485f8b3b247e2fb2803228a8f8da718c3368fdf112c110e7f0d92e7a",
+      "bytes": 499095
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_soromox.npz": {
       "sha256": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4",
@@ -166,8 +166,8 @@
       "bytes": 9538097
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_pyelastica.npz": {
-      "sha256": "218ded539fda37fd962ce65937e9ff8166e54306467b0421375072cc673428e7",
-      "bytes": 498759
+      "sha256": "48c5e34fd6440b72624b6641baed188af6094be71fe6751a876dfab8a8c9d854",
+      "bytes": 498743
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_soromox.npz": {
       "sha256": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12",
@@ -178,8 +178,8 @@
       "bytes": 12754999
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_pyelastica.npz": {
-      "sha256": "163c5e7f1f5aa2bb465b5d5ec2d18f3d84be70f9755c92f4c7731f5784e72f76",
-      "bytes": 9748522
+      "sha256": "a2fceb3d40c2f429a28a893a7f1ee1d43c7c7928c94739264134d3dcb75684bf",
+      "bytes": 9748521
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_soromox.npz": {
       "sha256": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57",
@@ -202,16 +202,16 @@
       "bytes": 47888
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
-      "sha256": "a7feb11efa61c3f662cda0118914e1f75938191c97264c29cf01f055e6c7b8d1",
-      "bytes": 29782
+      "sha256": "7ac04bb5e2baf8a0a23f6b9934e4035555b5da3c93599ed64f2472325c6784da",
+      "bytes": 29305
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.png": {
-      "sha256": "d2d37b31e44b22c2b80afb5391d7311d1b17ef1eb89a3cd543492e0641880d39",
-      "bytes": 109877
+      "sha256": "041d936cce42c06be99448709b357d338d2409f7f492ff5f28b39359509bccfc",
+      "bytes": 114945
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_comparison.gif": {
-      "sha256": "6f0e904514d5ff05b7c8377e0cf9b7b714400d33bc56c9b5809712488ba15a51",
-      "bytes": 1036034
+      "sha256": "fdf047ec4174edbe9085a4edd21673bff6c370286db2abc6b8d73e4ec7834fef",
+      "bytes": 1241121
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.pdf": {
       "sha256": "e4e38ef1a949a4c9ad43384cd32780c45760a7a7e59b912d1570898028a7f316",
@@ -230,12 +230,12 @@
       "bytes": 142219
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_spatial_pcs.pdf": {
-      "sha256": "9e864b5bb5c5ae50286b72ea6f2c980ea0af431fe2b8e5f33eb53aef8b8bf321",
-      "bytes": 174883
+      "sha256": "3bfc494635ab58ec97ebc95f74de2ce0d35d664584f8a288ecacce6fadaece73",
+      "bytes": 174727
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_spatial_pcs.png": {
-      "sha256": "4dfcd8ac8f8dc6740bcebbb7c5ef080a6acb0462d327a21f59be83bc11f4c39f",
-      "bytes": 153267
+      "sha256": "96cecae26fc39fc0226c7be6409d5dc8e415bbb3144b71e80af1002b3613d691",
+      "bytes": 153613
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.pdf": {
       "sha256": "8e685248ab38a50759b85c771eeacbbc0ccc6565ef9a7e3fc6147a01b4b4b39c",
@@ -942,7 +942,7 @@
     "paper_results/secIVa_benchmarking_sequential_cpu": {
       "source_repository": "https://github.com/phi-lab-research/soromox-paper-experiments",
       "source_commit": "306dcf1128867af164d83937fdc6c562bbfb742d",
-      "transformation": "Eight NPZ schema-v1 archives converted without temporal resampling; planar and tendon-driven SoRoSim archives regenerated from the corrected runner; complex and tendon-driven GVS PyElastica archives regenerated with calibrated damping and resolution. Figures use backbone tips. Original source exports remain in the source commit; see the section README for provenance.",
+      "transformation": "Seven NPZ schema-v1 archives converted without temporal resampling; planar and tendon-driven SoRoSim archives regenerated from the corrected runner; spatial PCS, complex GVS, and tendon-driven GVS PyElastica archives regenerated with calibrated damping and resolution. Figures use backbone tips. Original source exports remain in the source commit; see the section README for provenance.",
       "visual_previews": "PNG tip comparisons and a 20 fps backbone GIF rendered from the committed NPZ histories; linear time interpolation for animation only.",
       "regenerated_results": {
         "files": [
@@ -958,8 +958,9 @@
       },
       "pyelastica_calibration": {
         "report": "data/pyelastica_calibration.json",
-        "source_revision": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
+        "source_revision": "efd92b8e308933f966b60e2f5df6f4811187c821",
         "files": [
+          "data/rollouts/spatial_pcs_pyelastica.npz",
           "data/rollouts/complex_gvs_pyelastica.npz",
           "data/rollouts/tendon_driven_gvs_pyelastica.npz"
         ],
@@ -971,7 +972,12 @@
           2,
           3
         ],
-        "fixed_inputs": "Geometry, materials, density, gravity, and tendon tensions; reference hashes and search evaluations are stored in the report."
+        "fixed_inputs": "Geometry, materials, density, gravity, and tendon tensions; reference hashes and search evaluations are stored in the report.",
+        "case_source_revisions": {
+          "complex_gvs": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
+          "tendon_driven_gvs": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
+          "spatial_pcs": "efd92b8e308933f966b60e2f5df6f4811187c821"
+        }
       }
     }
   }

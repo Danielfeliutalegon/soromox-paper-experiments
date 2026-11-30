@@ -1,5 +1,5 @@
 {
-  "source_revision": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
+  "source_revision": "efd92b8e308933f966b60e2f5df6f4811187c821",
   "package_versions": {
     "numpy": "2.4.4",
     "scipy": "1.17.1",
@@ -7,12 +7,35 @@
     "coomm": "0.1.1"
   },
   "method": "bounded scalar minimization of log damping for each discrete element count",
-  "element_counts": [
-    24,
-    48,
-    72,
-    96
-  ],
+  "element_counts": {
+    "spatial_pcs": [
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      24,
+      48,
+      72,
+      96
+    ],
+    "complex_gvs": [
+      24,
+      48,
+      72,
+      96
+    ],
+    "tendon_driven_gvs": [
+      24,
+      48,
+      72,
+      96
+    ]
+  },
   "damping_bounds": [
     0.005,
     0.1
@@ -42,6 +65,11 @@
     ],
     "tendon_offset_m": 0.02,
     "complex_gravity_m_s2": [
+      -9.81,
+      -9.81,
+      0
+    ],
+    "spatial_gravity_m_s2": [
       -9.81,
       -9.81,
       0
@@ -328,7 +356,8 @@
           "holdout_rmse_m": 0.0054608567176873506,
           "full_rmse_m": 0.006136135528688235
         }
-      ]
+      ],
+      "source_revision": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2"
     },
     "tendon_driven_gvs": {
       "reference_sha256": {
@@ -652,6 +681,844 @@
           "train_rmse_m": 0.0011705542636333435,
           "holdout_rmse_m": 0.014821516665839798,
           "full_rmse_m": 0.008603381330980212
+        }
+      ],
+      "source_revision": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2"
+    },
+    "spatial_pcs": {
+      "source_revision": "efd92b8e308933f966b60e2f5df6f4811187c821",
+      "reference_sha256": {
+        "spatial_pcs_soromox.npz": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12",
+        "spatial_pcs_sorosim.npz": "38299111e548e66547caf10a35ac043f158cc213e1da7df0b371b95af96b5012"
+      },
+      "baseline_parameters": {
+        "num_elements": 12,
+        "damping_nu": 0.048
+      },
+      "baseline": {
+        "train_rmse_m": 0.014229874635532254,
+        "holdout_rmse_m": 0.016027909087492832,
+        "full_rmse_m": 0.014852407331763153
+      },
+      "selected": {
+        "num_elements": 11,
+        "damping_nu": 0.05154979824443083
+      },
+      "metrics": {
+        "train_rmse_m": 0.012645489963358547,
+        "holdout_rmse_m": 0.013971701421260262,
+        "full_rmse_m": 0.013101737008891428
+      },
+      "half_step_metrics": {
+        "train_rmse_m": 0.012644237442150295,
+        "holdout_rmse_m": 0.013922351804965944,
+        "full_rmse_m": 0.013083435622091896
+      },
+      "evaluations": [
+        {
+          "num_elements": 6,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.053249047831591026,
+          "holdout_rmse_m": 0.0665755854761657,
+          "full_rmse_m": 0.058024632089213615
+        },
+        {
+          "num_elements": 6,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.04588669296432093,
+          "holdout_rmse_m": 0.05389692663033564,
+          "full_rmse_m": 0.04869882253529986
+        },
+        {
+          "num_elements": 6,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.04395062693794278,
+          "holdout_rmse_m": 0.05384306975891264,
+          "full_rmse_m": 0.0474720328055979
+        },
+        {
+          "num_elements": 6,
+          "damping_nu": 0.060531939869475686,
+          "train_rmse_m": 0.04503589912124798,
+          "holdout_rmse_m": 0.0569795139032171,
+          "full_rmse_m": 0.04933255207110351
+        },
+        {
+          "num_elements": 6,
+          "damping_nu": 0.04586986492793685,
+          "train_rmse_m": 0.043930908246501504,
+          "holdout_rmse_m": 0.05320196774807965,
+          "full_rmse_m": 0.04721864177713854
+        },
+        {
+          "num_elements": 6,
+          "damping_nu": 0.04719726662620356,
+          "train_rmse_m": 0.04391844031705274,
+          "holdout_rmse_m": 0.053424392242725494,
+          "full_rmse_m": 0.04729441413538179
+        },
+        {
+          "num_elements": 6,
+          "damping_nu": 0.047157709287527924,
+          "train_rmse_m": 0.043918437318732545,
+          "holdout_rmse_m": 0.05341727195005285,
+          "full_rmse_m": 0.04729173578241344
+        },
+        {
+          "num_elements": 6,
+          "damping_nu": 0.04712627915691909,
+          "train_rmse_m": 0.04391845112902864,
+          "holdout_rmse_m": 0.053411635379004396,
+          "full_rmse_m": 0.04728962571661022
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.04039391023001399,
+          "holdout_rmse_m": 0.056616649301773354,
+          "full_rmse_m": 0.0464261504907606
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.027081636523209704,
+          "holdout_rmse_m": 0.03130606579102134,
+          "full_rmse_m": 0.028556898884371552
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.02253898939443826,
+          "holdout_rmse_m": 0.026211283899165154,
+          "full_rmse_m": 0.023823976790563053
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.080219814667773,
+          "train_rmse_m": 0.03251648366748789,
+          "holdout_rmse_m": 0.043515342847322135,
+          "full_rmse_m": 0.036546030473680616
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.04628714495623503,
+          "train_rmse_m": 0.022551164899694318,
+          "holdout_rmse_m": 0.02548291134283184,
+          "full_rmse_m": 0.02356731162351012
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.04794025165930314,
+          "train_rmse_m": 0.022507859623108577,
+          "holdout_rmse_m": 0.025821258763042924,
+          "full_rmse_m": 0.023662054351348983
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.047895181895647954,
+          "train_rmse_m": 0.02250784339296514,
+          "holdout_rmse_m": 0.025809987606827203,
+          "full_rmse_m": 0.023657951520150856
+        },
+        {
+          "num_elements": 8,
+          "damping_nu": 0.04786326025810963,
+          "train_rmse_m": 0.02250787182753688,
+          "holdout_rmse_m": 0.025802070771712537,
+          "full_rmse_m": 0.023655095633161673
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.03926081635043605,
+          "holdout_rmse_m": 0.05751872143211333,
+          "full_rmse_m": 0.04614573519589524
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.023415576949868056,
+          "holdout_rmse_m": 0.028382658494244928,
+          "full_rmse_m": 0.025177540880626233
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.016580193572089535,
+          "holdout_rmse_m": 0.018499401031292714,
+          "full_rmse_m": 0.017242597006920938
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.020694269215174366,
+          "holdout_rmse_m": 0.027584566681854217,
+          "full_rmse_m": 0.023215371145934197
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.047397921643894864,
+          "train_rmse_m": 0.016645880830561028,
+          "holdout_rmse_m": 0.018117314632565554,
+          "full_rmse_m": 0.017149564384128936
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.049084686885100474,
+          "train_rmse_m": 0.016579244525766455,
+          "holdout_rmse_m": 0.018440595016392895,
+          "full_rmse_m": 0.017221012195270887
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.049117423115761435,
+          "train_rmse_m": 0.016579250076454836,
+          "holdout_rmse_m": 0.018449199868855987,
+          "full_rmse_m": 0.017224082506486743
+        },
+        {
+          "num_elements": 9,
+          "damping_nu": 0.04905197247278278,
+          "train_rmse_m": 0.016579287586441213,
+          "holdout_rmse_m": 0.018432079884930164,
+          "full_rmse_m": 0.017218005961494823
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.03982541982734926,
+          "holdout_rmse_m": 0.05979188803679169,
+          "full_rmse_m": 0.04741268645272164
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.022438905923197916,
+          "holdout_rmse_m": 0.028830289172770758,
+          "full_rmse_m": 0.024749743065548065
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.01341250761279263,
+          "holdout_rmse_m": 0.014432890841516666,
+          "full_rmse_m": 0.013760472167293265
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.017673481861622684,
+          "holdout_rmse_m": 0.023536055330323675,
+          "full_rmse_m": 0.019817902984845558
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.04841999089091088,
+          "train_rmse_m": 0.013489171933280638,
+          "holdout_rmse_m": 0.01436232874676865,
+          "full_rmse_m": 0.013785880967478405
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.05037507075409544,
+          "train_rmse_m": 0.013380761936577511,
+          "holdout_rmse_m": 0.014634904595024437,
+          "full_rmse_m": 0.013810763321224415
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.05034149633427735,
+          "train_rmse_m": 0.01338074878676959,
+          "holdout_rmse_m": 0.014626757110791712,
+          "full_rmse_m": 0.013807882216344627
+        },
+        {
+          "num_elements": 10,
+          "damping_nu": 0.050307944290936116,
+          "train_rmse_m": 0.01338080000628139,
+          "holdout_rmse_m": 0.014618728836606547,
+          "full_rmse_m": 0.013805085747602574
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.04123416309522802,
+          "holdout_rmse_m": 0.06256676109806304,
+          "full_rmse_m": 0.049367423722651974
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.023162563241101705,
+          "holdout_rmse_m": 0.030993066401692845,
+          "full_rmse_m": 0.026031219950888754
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.012804226286892633,
+          "holdout_rmse_m": 0.01386696559799723,
+          "full_rmse_m": 0.013167409188829856
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.016548785809564932,
+          "holdout_rmse_m": 0.021574429996933455,
+          "full_rmse_m": 0.018374455653527393
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.04952805486759074,
+          "train_rmse_m": 0.012773957225004538,
+          "holdout_rmse_m": 0.01385017571634804,
+          "full_rmse_m": 0.013141887961352126
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.051584178502870746,
+          "train_rmse_m": 0.012645497706917572,
+          "holdout_rmse_m": 0.013977791807231537,
+          "full_rmse_m": 0.013103903615958883
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.05161858169063746,
+          "train_rmse_m": 0.012645577537382584,
+          "holdout_rmse_m": 0.013984013425471783,
+          "full_rmse_m": 0.013106163810701055
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.05154979824443083,
+          "train_rmse_m": 0.012645489963358547,
+          "holdout_rmse_m": 0.013971701421260262,
+          "full_rmse_m": 0.013101737008891428
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.05076799873265422,
+          "train_rmse_m": 0.012664918204044374,
+          "holdout_rmse_m": 0.01386838623994824,
+          "full_rmse_m": 0.013077707644563797
+        },
+        {
+          "num_elements": 11,
+          "damping_nu": 0.05151544089952615,
+          "train_rmse_m": 0.012645554244183286,
+          "holdout_rmse_m": 0.013965742423151194,
+          "full_rmse_m": 0.013099663989869415
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.042996260253986486,
+          "holdout_rmse_m": 0.06541606155541123,
+          "full_rmse_m": 0.051551183854087454
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.024747567721349232,
+          "holdout_rmse_m": 0.0338008541557284,
+          "full_rmse_m": 0.028086176918983633
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.013920185200047607,
+          "holdout_rmse_m": 0.015589358418865325,
+          "full_rmse_m": 0.014497002566990387
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.016765534354974188,
+          "holdout_rmse_m": 0.021149307211470503,
+          "full_rmse_m": 0.01834105525964133
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.05078196067752336,
+          "train_rmse_m": 0.01369018538491062,
+          "holdout_rmse_m": 0.01532259458680981,
+          "full_rmse_m": 0.014254185974752889
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.0526596932628022,
+          "train_rmse_m": 0.013584317718468677,
+          "holdout_rmse_m": 0.015326921666264126,
+          "full_rmse_m": 0.014188000507046352
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.052743702099461116,
+          "train_rmse_m": 0.013584355579390429,
+          "holdout_rmse_m": 0.015335612667488783,
+          "full_rmse_m": 0.014191149575856415
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.052624596202319185,
+          "train_rmse_m": 0.013584421036115879,
+          "holdout_rmse_m": 0.015323497863631522,
+          "full_rmse_m": 0.014186835769805404
+        },
+        {
+          "num_elements": 12,
+          "damping_nu": 0.052694813730660164,
+          "train_rmse_m": 0.013584284650844937,
+          "holdout_rmse_m": 0.015330470080281065,
+          "full_rmse_m": 0.014189255101173102
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.04485786264994899,
+          "holdout_rmse_m": 0.06814626222154123,
+          "full_rmse_m": 0.053740084027541324
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.026670789405695214,
+          "holdout_rmse_m": 0.03672629094627835,
+          "full_rmse_m": 0.030388713624060957
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.015809582164756104,
+          "holdout_rmse_m": 0.018201634580491934,
+          "full_rmse_m": 0.016643816760881305
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.017759471806075903,
+          "holdout_rmse_m": 0.021710337956875922,
+          "full_rmse_m": 0.019164872244263605
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.05211447432450345,
+          "train_rmse_m": 0.015363865302653145,
+          "holdout_rmse_m": 0.017543058422797297,
+          "full_rmse_m": 0.016121789542900007
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.05363738505896915,
+          "train_rmse_m": 0.015296805773124025,
+          "holdout_rmse_m": 0.017497394649037788,
+          "full_rmse_m": 0.016062619916718604
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.053787076053767265,
+          "train_rmse_m": 0.015296654754846468,
+          "holdout_rmse_m": 0.0175040610754807,
+          "full_rmse_m": 0.01606494085601729
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.05373239934795256,
+          "train_rmse_m": 0.015296578326369726,
+          "holdout_rmse_m": 0.017501401415090462,
+          "full_rmse_m": 0.016063927976618323
+        },
+        {
+          "num_elements": 13,
+          "damping_nu": 0.05369658735765801,
+          "train_rmse_m": 0.01529661029811004,
+          "holdout_rmse_m": 0.01749979936489071,
+          "full_rmse_m": 0.01606336747173853
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.04669222919341694,
+          "holdout_rmse_m": 0.0706936437951839,
+          "full_rmse_m": 0.055836761811041774
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.028661056097170755,
+          "holdout_rmse_m": 0.039544381434412954,
+          "full_rmse_m": 0.032687588188871124
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.017911704017990606,
+          "holdout_rmse_m": 0.020974634081877983,
+          "full_rmse_m": 0.01898591913850324
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.01911961011687962,
+          "holdout_rmse_m": 0.022817779902872065,
+          "full_rmse_m": 0.02042475626823901
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.053444106840634935,
+          "train_rmse_m": 0.01727100495704044,
+          "holdout_rmse_m": 0.01989447014582727,
+          "full_rmse_m": 0.018186102141846357
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.054538926781051746,
+          "train_rmse_m": 0.017236748975200878,
+          "holdout_rmse_m": 0.01984443501679235,
+          "full_rmse_m": 0.018146181780327036
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.05472983853793984,
+          "train_rmse_m": 0.017236360515579932,
+          "holdout_rmse_m": 0.019845194597359932,
+          "full_rmse_m": 0.018146212018116
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.054680064256731956,
+          "train_rmse_m": 0.017236303914999283,
+          "holdout_rmse_m": 0.019844730675636822,
+          "full_rmse_m": 0.01814600730965209
+        },
+        {
+          "num_elements": 14,
+          "damping_nu": 0.05464362067347778,
+          "train_rmse_m": 0.0172363330087272,
+          "holdout_rmse_m": 0.019844509702591804,
+          "full_rmse_m": 0.01814594532974356
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.05007291713637073,
+          "holdout_rmse_m": 0.07519618905828802,
+          "full_rmse_m": 0.059620534366785966
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.03241013488627914,
+          "holdout_rmse_m": 0.04458435818153339,
+          "full_rmse_m": 0.03690997621983732
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.021933342627225245,
+          "holdout_rmse_m": 0.02609893648389224,
+          "full_rmse_m": 0.02340202702364827
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.02209587796939058,
+          "holdout_rmse_m": 0.025634591553258368,
+          "full_rmse_m": 0.023333144462633734
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.055945476531010604,
+          "train_rmse_m": 0.020978856357617877,
+          "holdout_rmse_m": 0.024222249840973393,
+          "full_rmse_m": 0.022111070232215965
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.05613349382047063,
+          "train_rmse_m": 0.020976851836812388,
+          "holdout_rmse_m": 0.024211544457116905,
+          "full_rmse_m": 0.02210589890127262
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.05635266774699835,
+          "train_rmse_m": 0.020976164061007573,
+          "holdout_rmse_m": 0.024201795514095636,
+          "full_rmse_m": 0.02210191054019726
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.05631510941947285,
+          "train_rmse_m": 0.0209761563798267,
+          "holdout_rmse_m": 0.02420325861406411,
+          "full_rmse_m": 0.02210243883339267
+        },
+        {
+          "num_elements": 16,
+          "damping_nu": 0.056277576123532576,
+          "train_rmse_m": 0.020976200496177752,
+          "holdout_rmse_m": 0.024204806286967778,
+          "full_rmse_m": 0.022103030764977473
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.05936759983746115,
+          "holdout_rmse_m": 0.08705857088034057,
+          "full_rmse_m": 0.06981277825766367
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.04271372585800445,
+          "holdout_rmse_m": 0.05775112997324841,
+          "full_rmse_m": 0.04824107541514756
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.03276077610451305,
+          "holdout_rmse_m": 0.03941427696906326,
+          "full_rmse_m": 0.035115158651468255
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.031217980400654127,
+          "holdout_rmse_m": 0.03528639184541168,
+          "full_rmse_m": 0.032628228346711474
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.06352362112696744,
+          "train_rmse_m": 0.031135249873193428,
+          "holdout_rmse_m": 0.035267465748848745,
+          "full_rmse_m": 0.03256862065110299
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.060392870849534507,
+          "train_rmse_m": 0.031040745172771493,
+          "holdout_rmse_m": 0.03544233146993261,
+          "full_rmse_m": 0.03257160151095793
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.060690483487296644,
+          "train_rmse_m": 0.03103980498325395,
+          "holdout_rmse_m": 0.035410004751567074,
+          "full_rmse_m": 0.03255930092608404
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.0606500341281395,
+          "train_rmse_m": 0.031039806430144853,
+          "holdout_rmse_m": 0.03541419640090278,
+          "full_rmse_m": 0.03256081892108716
+        },
+        {
+          "num_elements": 24,
+          "damping_nu": 0.06073095982336617,
+          "train_rmse_m": 0.03103984317771248,
+          "holdout_rmse_m": 0.0354058736079826,
+          "full_rmse_m": 0.03255783015261541
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.06982933645902721,
+          "holdout_rmse_m": 0.10021475584571622,
+          "full_rmse_m": 0.0812130380403815
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.0541119763285814,
+          "holdout_rmse_m": 0.07198436903900562,
+          "full_rmse_m": 0.06064709811051268
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.04439748736890251,
+          "holdout_rmse_m": 0.053427817955088185,
+          "full_rmse_m": 0.04759319148026928
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.041750870145419394,
+          "holdout_rmse_m": 0.0469621792444818,
+          "full_rmse_m": 0.04355436204222318
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.07457359687520242,
+          "train_rmse_m": 0.04236033556346095,
+          "holdout_rmse_m": 0.04646553988959992,
+          "full_rmse_m": 0.04376922708660534
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.06519818602611754,
+          "train_rmse_m": 0.04174267884152363,
+          "holdout_rmse_m": 0.046863161460641366,
+          "full_rmse_m": 0.04351361265769225
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.06564638269690498,
+          "train_rmse_m": 0.041740751563480914,
+          "holdout_rmse_m": 0.04679636991022816,
+          "full_rmse_m": 0.04348845112495408
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.06569016419695911,
+          "train_rmse_m": 0.041740749765603935,
+          "holdout_rmse_m": 0.046790136931271036,
+          "full_rmse_m": 0.04348621808946284
+        },
+        {
+          "num_elements": 48,
+          "damping_nu": 0.06573397489553105,
+          "train_rmse_m": 0.04174078100613275,
+          "holdout_rmse_m": 0.046783951357767944,
+          "full_rmse_m": 0.04348402336951993
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.07345578521467098,
+          "holdout_rmse_m": 0.1048149197260186,
+          "full_rmse_m": 0.08518288228846635
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.05802651850986272,
+          "holdout_rmse_m": 0.07686111650449258,
+          "full_rmse_m": 0.06490392314573237
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.048350412353617256,
+          "holdout_rmse_m": 0.0581560498717877,
+          "full_rmse_m": 0.05181992273290621
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.045409910176157475,
+          "holdout_rmse_m": 0.05105658012000571,
+          "full_rmse_m": 0.04736379739546644
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.07944775014028818,
+          "train_rmse_m": 0.04632223255656445,
+          "holdout_rmse_m": 0.0501481174865156,
+          "full_rmse_m": 0.047629535753406026
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.06687646943781617,
+          "train_rmse_m": 0.04534603594068469,
+          "holdout_rmse_m": 0.05060785234658292,
+          "full_rmse_m": 0.047162275122197096
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.0674119101903591,
+          "train_rmse_m": 0.0453432290604827,
+          "holdout_rmse_m": 0.050521740776148044,
+          "full_rmse_m": 0.04712973977778664
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.06748420071368319,
+          "train_rmse_m": 0.04534319426527074,
+          "holdout_rmse_m": 0.050510650286675556,
+          "full_rmse_m": 0.047125761405448136
+        },
+        {
+          "num_elements": 72,
+          "damping_nu": 0.06752920788087687,
+          "train_rmse_m": 0.0453432136873369,
+          "holdout_rmse_m": 0.050503809298101304,
+          "full_rmse_m": 0.04712333392544226
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.015700708201877137,
+          "train_rmse_m": 0.07528515546583563,
+          "holdout_rmse_m": 0.10714820768434374,
+          "full_rmse_m": 0.08719093159536447
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.03184569724951775,
+          "train_rmse_m": 0.059996325425672625,
+          "holdout_rmse_m": 0.07931640419238853,
+          "full_rmse_m": 0.06704658002472269
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.04930244760809843,
+          "train_rmse_m": 0.0503345554679019,
+          "holdout_rmse_m": 0.06052507238478997,
+          "full_rmse_m": 0.05393990361765582
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.06459252794639503,
+          "train_rmse_m": 0.04725714815374075,
+          "holdout_rmse_m": 0.05312643671473429,
+          "full_rmse_m": 0.04928797706032881
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.08219195381137993,
+          "train_rmse_m": 0.04835755829795803,
+          "holdout_rmse_m": 0.05197892951411704,
+          "full_rmse_m": 0.04959204041434733
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.06772491748643239,
+          "train_rmse_m": 0.047148569843991295,
+          "holdout_rmse_m": 0.0524629256742324,
+          "full_rmse_m": 0.0489811291216967
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.0683152106776247,
+          "train_rmse_m": 0.047145136517438006,
+          "holdout_rmse_m": 0.052364618875226976,
+          "full_rmse_m": 0.048943902908568475
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.06841797741559291,
+          "train_rmse_m": 0.04714507050332015,
+          "holdout_rmse_m": 0.05234833017927331,
+          "full_rmse_m": 0.048938061659792635
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.06837237791125804,
+          "train_rmse_m": 0.047145080460311184,
+          "holdout_rmse_m": 0.05235552779593886,
+          "full_rmse_m": 0.04894063029358509
+        },
+        {
+          "num_elements": 96,
+          "damping_nu": 0.06846360733154808,
+          "train_rmse_m": 0.047145091369082355,
+          "holdout_rmse_m": 0.052341175544224024,
+          "full_rmse_m": 0.04893552835542357
         }
       ]
     }
