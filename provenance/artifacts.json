@@ -154,8 +154,8 @@
       "bytes": 1067384
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_sorosim.npz": {
-      "sha256": "79de63ade40fbfd2e51a387fff2fa6b9ad35be70e10326a2786caf7ffca11766",
-      "bytes": 10896081
+      "sha256": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
+      "bytes": 9538097
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_pyelastica.npz": {
       "sha256": "218ded539fda37fd962ce65937e9ff8166e54306467b0421375072cc673428e7",
@@ -178,8 +178,8 @@
       "bytes": 144377
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_sorosim.npz": {
-      "sha256": "967c31e6d1345b02ca84259efd5756a66f119d84944f51836417c3e95ff9b5db",
-      "bytes": 13849870
+      "sha256": "3b08cd31e06abdbb1af55ac6f581c71e20fa89e579d45a87451b343c6b23f748",
+      "bytes": 15385870
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.pdf": {
       "sha256": "c5a85b0f1c874ac36090652959d3b8d81a30ae3a331ad98cdf2bffbef3c99493",
@@ -194,8 +194,8 @@
       "bytes": 47888
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_comparison.gif": {
-      "sha256": "0fe759e11ae42de0c6f2149238863974227c6ef187b16b75bd0b010ce9efd8b4",
-      "bytes": 1350075
+      "sha256": "af6bbf4785ca86f266d7a682b56ba753457c7d53bf3c775dc61f5d9e5967643c",
+      "bytes": 1292415
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.pdf": {
       "sha256": "52b07a15f52c704b2ce796b4fe826b3585f04923b636f3a5be36a8b244e624b9",
@@ -206,12 +206,12 @@
       "bytes": 166161
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.pdf": {
-      "sha256": "053daf8f8e9561ff3157ace72033e6c7e79090d3d9efd0c94bf658b91bf44ef3",
-      "bytes": 173897
+      "sha256": "9c63e62712cf431489121978ce38110801143d314a1f096d4926631c36bb7d3f",
+      "bytes": 173906
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.png": {
-      "sha256": "5c51d8d424643b10aa0d1ba6ce31edad9145fa872e2427fb48a273de333e3f04",
-      "bytes": 142225
+      "sha256": "4b9187c9127206ef5a7c1694069ff0c32ad0aff43909a18a70a711ac8c410801",
+      "bytes": 142219
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_spatial_pcs.pdf": {
       "sha256": "9e864b5bb5c5ae50286b72ea6f2c980ea0af431fe2b8e5f33eb53aef8b8bf321",
@@ -222,12 +222,12 @@
       "bytes": 153267
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.pdf": {
-      "sha256": "70cd787032f68701b0906b6c65b375c1a635a878d724192ccf168a64ef00b863",
-      "bytes": 170191
+      "sha256": "e96bda9607c3436d050ac3b0b3e32ae013eaff746b9c41af069225fcda345700",
+      "bytes": 170196
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.png": {
-      "sha256": "d05fe6c9372a82fd9a7f78e5a1c96454e912bab78bba7a6c4b2f05851ae0e8cd",
-      "bytes": 136154
+      "sha256": "8377bbfddf8667c4cf2ddde710b2bcb2f9be655f4893db9d52e2ef25be7af738",
+      "bytes": 136122
     },
     "paper_results/secIVb_parallel_rollouts_gpu/data/gvs_basis_order_1s.csv": {
       "sha256": "d59c39848cbb493a422a65c1135e5775e11e502219ddf6565a6ebd3fbcd8f070",
@@ -926,8 +926,20 @@
     "paper_results/secIVa_benchmarking_sequential_cpu": {
       "source_repository": "https://github.com/phi-lab-research/soromox-paper-experiments",
       "source_commit": "306dcf1128867af164d83937fdc6c562bbfb742d",
-      "transformation": "NPZ schema v1 conversion without temporal resampling; archives contain only canonical rollout fields. Original tip-export comparisons and source hashes are retained in metadata; original exports remain in the source commit. Figures regenerated from backbone tips. See section README for source discrepancies.",
-      "visual_previews": "PNG tip comparisons and a 20 fps backbone GIF rendered from the committed NPZ histories; linear time interpolation for animation only."
+      "transformation": "Nine NPZ schema-v1 archives converted without temporal resampling; planar and tendon-driven SoRoSim archives regenerated from the corrected runner. Figures use backbone tips. Original source exports remain in the source commit; see the section README for provenance.",
+      "visual_previews": "PNG tip comparisons and a 20 fps backbone GIF rendered from the committed NPZ histories; linear time interpolation for animation only.",
+      "regenerated_results": {
+        "files": [
+          "data/rollouts/planar_pcs_sorosim.npz",
+          "data/rollouts/tendon_driven_gvs_sorosim.npz"
+        ],
+        "source_revision": "a96b4d39e70f951316ddf08676b2bc6b5930bc9d",
+        "duration_seconds": 3,
+        "save_dt_seconds": 0.0001,
+        "spatial_points": 21,
+        "matlab_version": "R2026b",
+        "kernels": "MATLAB source implementations"
+      }
     }
   }
 }

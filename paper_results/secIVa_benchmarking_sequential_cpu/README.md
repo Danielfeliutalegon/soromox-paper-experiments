@@ -79,7 +79,10 @@ end
 Case selection is required and validated. Options are `Duration`, `SaveDt`,
 `NumPoints`, `OutputDir`, and `Force`. The default output interval is 0.1 ms;
 `ode45` uses adaptive internal steps. The tendon case applies two constant 1 N
-tensions. The four saved models contain one soft link with two divisions.
+tensions. Physical tensions are stored as positive `controls_newtons`; the
+runner converts them to negative `sorosim_inputs_newtons` for SoRoSim's signed
+cable-force convention. The four saved models contain one soft link with two
+divisions.
 
 Spatial sampling is performed **after** integration. It adds sample locations
 to the FK grid and finds pose indices from each division's actual `Xs` values.
@@ -95,27 +98,34 @@ done
 
 ## Committed results and source provenance
 
-The NPZ archives were converted from PR #5 at
+Nine NPZ archives were converted from PR #5 at
 `306dcf1128867af164d83937fdc6c562bbfb742d`, without resampling times or changing
-numeric values. Source filenames and SHA-256 hashes are recorded in each
-archive. All committed archives use the fields documented above, and figures
+numeric values. Source filenames and SHA-256 hashes are recorded in those
+archives. The planar and tendon-driven SoRoSim archives were regenerated
+from the corrected runner for 3 seconds with 0.1 ms output sampling and 21
+spatial points, using MATLAB R2026b and source implementations of the toolbox
+kernels. Their metadata records the generator revision, model hash, solver
+settings, and kernel implementation. The planar coordinates now have the
+six columns required by the stored model; both coordinates and positions
+come from the same new simulation.
+
+All committed archives use the fields documented above, and figures
 use the tip trajectory `p_ts[:, -1, :]`. The original spreadsheets and
 independent tip exports remain recoverable from that Git revision.
 
-The source data has two known inconsistencies:
-
-- The old planar and spatial SoRoMoX tip exports differ from the corresponding
-  backbone tips by up to 0.002129 m and 0.014338 m. The current figures use the
-  backbone histories consistently.
-- The supplied planar SoRoSim `q` spreadsheet has 12 columns, but its stored
-  planar model has 6 degrees of freedom. The migrated archive retains those
-  12 source columns; a new run with the stored model exports 6. Treat the
-  migrated planar SoRoSim coordinates as unverified against that model.
+The old planar and spatial SoRoMoX tip exports differ from the corresponding
+backbone tips by up to 0.002129 m and 0.014338 m. The current figures use the
+backbone histories consistently.
 
 The PyElastica tendon backbone history includes the final 3 s callback; its
 old independent tip export ends one integration step earlier. The archive
 uses the complete backbone time grid. Solver/library versions not recorded
 with the source data are marked unknown.
+
+Committed results require a source revision. Migrated results additionally
+retain source-file hashes; regenerated results record solver settings and
+software versions. Archive checks accept both forms of provenance and verify
+the expected coordinate count for each case and backend.
 
 The spreadsheet migration is complete; no spreadsheet conversion option is
 needed to use these results. New runs write NPZ directly, with the structured
