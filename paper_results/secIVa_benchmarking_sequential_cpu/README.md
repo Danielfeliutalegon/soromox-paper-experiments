@@ -3,7 +3,7 @@
 This section compares SoRoMoX, PyElastica, and SoRoSim for four validation
 cases: `planar_pcs`, `spatial_pcs`, `complex_gvs`, and `tendon_driven_gvs`.
 Generator code, numerical results, and figures live in `code/`, `data/`, and
-`outputs/`. The spatial PyElastica reference is also used for `complex_gvs`.
+`outputs/`. Each case has a separate result for each backend (12 archives).
 
 ## Result format
 
@@ -60,6 +60,51 @@ The SoRoMoX model definitions explicitly retain uniform shear and polar-moment
 torsion. The tendon model retains the base orientation introduced in PR #5;
 this is recorded in new result metadata and is separate from the export fixes.
 
+## Calibrate the PyElastica GVS comparisons
+
+The two GVS generators use calibrated damping and element counts from
+`data/pyelastica_calibration.json`. Complex GVS uses 48 elements and
+`damping_nu=0.048915766310128554`; tendon-driven GVS uses 96 elements and
+`damping_nu=0.030672356102077605`. All PyElastica generators accept
+`--num-elements` and `--damping-nu` overrides. The complex GVS generator has
+its own settings; the planar and spatial PCS defaults remain 12 elements
+and `damping_nu=0.048`.
+
+The reproducible search minimizes backbone position error against both
+SoRoSim and SoRoMoX, weighting both backends and all 21 points equally.
+For each of 24, 48, 72, and 96 elements, bounded scalar optimization searches
+log damping within `[0.005, 0.1]`. Selection uses only the first 2 seconds,
+sampled every 5 ms. The remaining second checks temporal extrapolation
+within the same load case. Geometry, elastic properties, density, gravity,
+and the two 1 N tendon tensions stay fixed.
+
+| Case | Original full-rollout RMSE | Calibrated full-rollout RMSE | Original later-window RMSE | Calibrated later-window RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| Complex GVS | 42.19 mm | 5.02 mm | 47.50 mm | 4.34 mm |
+| Tendon-driven GVS | 37.97 mm | 8.61 mm | 56.71 mm | 14.84 mm |
+
+The original settings are 12 elements with damping 0.048 for complex GVS
+and 100 elements with damping 0.0048 for tendon-driven GVS. Halving the
+integration step from 0.1 ms to 0.05 ms changes the selected full-rollout
+RMSE by less than 1% in both cases. The report stores every trial, reference
+archive hashes, software versions, and the generator revision.
+
+These are effective damping settings for PyElastica's
+`AnalyticalLinearDamper(damping_constant=...)` protocol. They do not identify
+the material viscosity used by the GVS models. Element count is selected
+for agreement with those models; this is not a mesh-convergence study or
+validation on independent loading conditions. The tendon case retains a
+larger discrepancy during the later window.
+
+To repeat the search, regenerate the two archives and their comparison:
+
+```bash
+uv run --group paper-benchmarks python paper_results/secIVa_benchmarking_sequential_cpu/code/tune_pyelastica.py --force
+uv run --group paper-benchmarks python paper_results/secIVa_benchmarking_sequential_cpu/code/pyelastica/simulate_complex_gvs.py --force
+uv run --group paper-benchmarks python paper_results/secIVa_benchmarking_sequential_cpu/code/pyelastica/simulate_tendon_driven.py --force
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_pyelastica_calibration.py
+```
+
 ## Generate SoRoSim results
 
 Configure the **original SoRoSim** toolbox (the `SoRoSim/` directory, not
@@ -98,7 +143,7 @@ done
 
 ## Committed results and source provenance
 
-Nine NPZ archives were converted from PR #5 at
+Eight NPZ archives were converted from PR #5 at
 `306dcf1128867af164d83937fdc6c562bbfb742d`, without resampling times or changing
 numeric values. Source filenames and SHA-256 hashes are recorded in those
 archives. The planar and tendon-driven SoRoSim archives were regenerated
@@ -107,7 +152,9 @@ spatial points, using MATLAB R2026b and source implementations of the toolbox
 kernels. Their metadata records the generator revision, model hash, solver
 settings, and kernel implementation. The planar coordinates now have the
 six columns required by the stored model; both coordinates and positions
-come from the same new simulation.
+come from the same new simulation. The two PyElastica GVS archives were
+regenerated with the calibrated settings above; their metadata records the
+calibration report hash and the actual damping and element count.
 
 All committed archives use the fields documented above, and figures
 use the tip trajectory `p_ts[:, -1, :]`. The original spreadsheets and
@@ -117,10 +164,10 @@ The old planar and spatial SoRoMoX tip exports differ from the corresponding
 backbone tips by up to 0.002129 m and 0.014338 m. The current figures use the
 backbone histories consistently.
 
-The PyElastica tendon backbone history includes the final 3 s callback; its
-old independent tip export ends one integration step earlier. The archive
-uses the complete backbone time grid. Solver/library versions not recorded
-with the source data are marked unknown.
+The original PyElastica tendon tip export ended one integration step before
+the backbone history. The regenerated archive includes the final 3 s callback
+for all positions. Solver/library versions not recorded with migrated source
+data are marked unknown.
 
 Committed results require a source revision. Migrated results additionally
 retain source-file hashes; regenerated results record solver settings and
@@ -143,9 +190,10 @@ uv run --extra test --group paper-benchmarks python -m pytest -q tests/paper_res
 The four PNG plots and `outputs/rollout_comparison.gif` provide previews of
 the committed NPZ histories. The animation shows all four cases with fixed
 world axes and a fixed camera per case, using linear time interpolation for display
-at 20 frames per second. The underlying numerical results are unchanged.
-The spatial PyElastica result is shared by the spatial PCS and complex GVS
-comparisons. Pass `--force` to replace an existing animation.
+at 20 frames per second. The GVS comparisons use their respective calibrated
+PyElastica results and are labeled accordingly. The additional
+`outputs/pyelastica_calibration.png` and `.pdf` compare errors before and after
+calibration. Pass `--force` to replace an existing animation.
 
 Plotting reads the NPZ files directly. Use `--data-dir` and `--output-dir` for
 new simulations. Results validate array dimensions, finite values, and strictly

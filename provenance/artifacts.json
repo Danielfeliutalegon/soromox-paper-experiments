@@ -137,6 +137,14 @@
       "sha256": "c0faaaa507480c598133fc48e3728478f18b67b859b71420ca79b55db849091b",
       "bytes": 1078
     },
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
+      "sha256": "92eaed9d84482118c8360bd5a6f5cc32a727a22a35195768f51332f7dd6f2979",
+      "bytes": 21782
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_pyelastica.npz": {
+      "sha256": "4a4acb828971d4fa7c66615b5d08c2ccf5dc8a883d35427c67a7a9b0f1d67ed8",
+      "bytes": 499096
+    },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_soromox.npz": {
       "sha256": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4",
       "bytes": 1320964
@@ -170,8 +178,8 @@
       "bytes": 12754999
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_pyelastica.npz": {
-      "sha256": "3567ec4c3a3190dc5e5fa00f4589ff775863a788222b5f8d111f217f5a1983b8",
-      "bytes": 9824038
+      "sha256": "163c5e7f1f5aa2bb465b5d5ec2d18f3d84be70f9755c92f4c7731f5784e72f76",
+      "bytes": 9748522
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_soromox.npz": {
       "sha256": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57",
@@ -193,17 +201,25 @@
       "sha256": "0c9463d4fec10ed24863938b5af56d1680272fdda1800d386f6f41cec55c13fb",
       "bytes": 47888
     },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
+      "sha256": "a7feb11efa61c3f662cda0118914e1f75938191c97264c29cf01f055e6c7b8d1",
+      "bytes": 29782
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.png": {
+      "sha256": "d2d37b31e44b22c2b80afb5391d7311d1b17ef1eb89a3cd543492e0641880d39",
+      "bytes": 109877
+    },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_comparison.gif": {
-      "sha256": "af6bbf4785ca86f266d7a682b56ba753457c7d53bf3c775dc61f5d9e5967643c",
-      "bytes": 1292415
+      "sha256": "6f0e904514d5ff05b7c8377e0cf9b7b714400d33bc56c9b5809712488ba15a51",
+      "bytes": 1036034
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.pdf": {
-      "sha256": "52b07a15f52c704b2ce796b4fe826b3585f04923b636f3a5be36a8b244e624b9",
-      "bytes": 174837
+      "sha256": "e4e38ef1a949a4c9ad43384cd32780c45760a7a7e59b912d1570898028a7f316",
+      "bytes": 174811
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.png": {
-      "sha256": "091ed38198d8e85b07dc1d67af69c54baf5083dff67dcbc0c1e445910a4e0001",
-      "bytes": 166161
+      "sha256": "f5d7226ce99a66d488166f6c99c4a9a88d70cead295d749b8947ab3f9d0c9bac",
+      "bytes": 154253
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.pdf": {
       "sha256": "9c63e62712cf431489121978ce38110801143d314a1f096d4926631c36bb7d3f",
@@ -222,12 +238,12 @@
       "bytes": 153267
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.pdf": {
-      "sha256": "e96bda9607c3436d050ac3b0b3e32ae013eaff746b9c41af069225fcda345700",
-      "bytes": 170196
+      "sha256": "8e685248ab38a50759b85c771eeacbbc0ccc6565ef9a7e3fc6147a01b4b4b39c",
+      "bytes": 169599
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.png": {
-      "sha256": "8377bbfddf8667c4cf2ddde710b2bcb2f9be655f4893db9d52e2ef25be7af738",
-      "bytes": 136122
+      "sha256": "dbac8582cfd00a03f700ed23148971dec8c6d813fe797f47b765c83c5a61e21a",
+      "bytes": 122831
     },
     "paper_results/secIVb_parallel_rollouts_gpu/data/gvs_basis_order_1s.csv": {
       "sha256": "d59c39848cbb493a422a65c1135e5775e11e502219ddf6565a6ebd3fbcd8f070",
@@ -926,7 +942,7 @@
     "paper_results/secIVa_benchmarking_sequential_cpu": {
       "source_repository": "https://github.com/phi-lab-research/soromox-paper-experiments",
       "source_commit": "306dcf1128867af164d83937fdc6c562bbfb742d",
-      "transformation": "Nine NPZ schema-v1 archives converted without temporal resampling; planar and tendon-driven SoRoSim archives regenerated from the corrected runner. Figures use backbone tips. Original source exports remain in the source commit; see the section README for provenance.",
+      "transformation": "Eight NPZ schema-v1 archives converted without temporal resampling; planar and tendon-driven SoRoSim archives regenerated from the corrected runner; complex and tendon-driven GVS PyElastica archives regenerated with calibrated damping and resolution. Figures use backbone tips. Original source exports remain in the source commit; see the section README for provenance.",
       "visual_previews": "PNG tip comparisons and a 20 fps backbone GIF rendered from the committed NPZ histories; linear time interpolation for animation only.",
       "regenerated_results": {
         "files": [
@@ -939,6 +955,23 @@
         "spatial_points": 21,
         "matlab_version": "R2026b",
         "kernels": "MATLAB source implementations"
+      },
+      "pyelastica_calibration": {
+        "report": "data/pyelastica_calibration.json",
+        "source_revision": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
+        "files": [
+          "data/rollouts/complex_gvs_pyelastica.npz",
+          "data/rollouts/tendon_driven_gvs_pyelastica.npz"
+        ],
+        "training_interval_seconds": [
+          0,
+          2
+        ],
+        "later_check_interval_seconds": [
+          2,
+          3
+        ],
+        "fixed_inputs": "Geometry, materials, density, gravity, and tendon tensions; reference hashes and search evaluations are stored in the report."
       }
     }
   }

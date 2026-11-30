@@ -161,3 +161,36 @@ def test_calibration_loss_keeps_holdout_out_of_training():
     metrics = score(candidate, [reference, reference])
     assert metrics["train_rmse_m"] == 0
     assert metrics["holdout_rmse_m"] == pytest.approx(0.1)
+
+
+def test_calibrated_archives_match_report_and_improve_later_window():
+    import hashlib
+    import json
+
+    from pyelastica_rollout import CALIBRATION_FILE
+    from rollout_data import load_rollout
+    from tune_pyelastica import resample, score
+
+    report = json.loads(CALIBRATION_FILE.read_text())
+    data_dir = CODE_DIR.parent / "data/rollouts"
+    for case, settings in report["cases"].items():
+        data = load_rollout(data_dir / f"{case}_pyelastica.npz")
+        for name, value in settings["selected"].items():
+            assert data["metadata"][name] == value
+        assert (
+            data["metadata"]["calibration"]["sha256"]
+            == hashlib.sha256(CALIBRATION_FILE.read_bytes()).hexdigest()
+        )
+        references = []
+        for filename, digest in settings["reference_sha256"].items():
+            path = data_dir / filename
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+            reference = load_rollout(path)
+            references.append(resample(reference["t_ts"], reference["p_ts"]))
+        metrics = score(resample(data["t_ts"], data["p_ts"]), references)
+        for name, value in metrics.items():
+            assert value == pytest.approx(settings["metrics"][name], abs=2e-5)
+            assert value < settings["baseline"][name]
+        assert settings["half_step_metrics"]["full_rmse_m"] == pytest.approx(
+            settings["metrics"]["full_rmse_m"], rel=0.01
+        )
