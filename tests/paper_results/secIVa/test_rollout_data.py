@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -140,14 +141,70 @@ def test_soromox_short_rollout_exports_valid_positions(tmp_path, case):
     np.testing.assert_allclose(data["p_ts"][-1, -1], expected, atol=1e-10)
 
 
+def assert_result_provenance(info):
+    assert re.fullmatch(r"[0-9a-f]{40}", info.get("source_revision", ""))
+    if "source_files" in info:
+        assert info["source_files"]
+        for name, digest in info["source_files"].items():
+            assert name
+            assert re.fullmatch(r"[0-9a-f]{64}", digest)
+    else:
+        assert info["solver"]
+        assert info["duration"] > 0
+        assert info["save_dt"] > 0
+        assert info.get("package_versions") or info.get("matlab_version")
+
+
+@pytest.mark.parametrize("origin", ["migrated", "python", "matlab"])
+def test_archive_provenance_accepts_migration_and_generation(tmp_path, origin):
+    values = example()
+    info = values["metadata"]
+    info["source_revision"] = "a" * 40
+    if origin == "migrated":
+        info["source_files"] = {"positions.xlsx": "b" * 64}
+    else:
+        info.update(solver="ode45", duration=0.1, save_dt=0.1)
+        if origin == "python":
+            info["package_versions"] = {"numpy": np.__version__}
+        else:
+            info["matlab_version"] = "R2026b"
+    path = save_rollout(tmp_path / "result.npz", **values)
+    assert_result_provenance(load_rollout(path)["metadata"])
+
+
+@pytest.mark.parametrize(
+    "info",
+    [
+        {},
+        {"source_revision": "unknown"},
+        {"source_revision": "a" * 40, "source_files": {}},
+        {"source_revision": "a" * 40, "source_files": {"positions.xlsx": "bad"}},
+    ],
+)
+def test_archive_provenance_rejects_missing_revision_or_invalid_hashes(info):
+    with pytest.raises(AssertionError):
+        assert_result_provenance(info)
+
+
 def test_committed_archives_have_complete_histories():
+    dofs = {
+        "planar_pcs": 6,
+        "spatial_pcs": 12,
+        "complex_gvs": 12,
+        "tendon_driven_gvs": 16,
+    }
     files = list((CODE.parent / "data/rollouts").glob("*.npz"))
     assert len(files) == 11
     for path in files:
         result = load_rollout(path)
         assert result["p_ts"].shape[1:] == (21, 3)
         assert result["metadata"]["case"] in path.name
-        assert result["metadata"]["source_files"]
+        assert_result_provenance(result["metadata"])
+        if result["metadata"]["backend"] != "pyelastica":
+            assert result["q_ts"].shape == (
+                len(result["t_ts"]),
+                dofs[result["metadata"]["case"]],
+            )
         assert set(result) == (
             {"t_ts", "s_ps", "p_ts", "metadata"}
             | ({"q_ts"} if result["metadata"]["backend"] != "pyelastica" else set())

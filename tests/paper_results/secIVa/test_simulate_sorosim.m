@@ -36,6 +36,18 @@ for index = 1:numel(cases)
 end
 end
 
+function testTendonTensionBendsInExpectedDirection(testCase)
+path = simulate_sorosim("tendon_driven_gvs", Duration=0.02, SaveDt=0.001, ...
+    OutputDir=testCase.TestData.output_dir, Force=true);
+result = load(path);
+tip_displacement = squeeze(result.p_ts(end, end, :) - result.p_ts(1, end, :));
+verifyLessThan(testCase, tip_displacement(1), -1e-8);
+verifyGreaterThan(testCase, tip_displacement(2), 1e-8);
+info = jsondecode(result.metadata_json);
+verifyEqual(testCase, info.controls_newtons(:), [1; 1]);
+verifyEqual(testCase, info.sorosim_inputs_newtons(:), [-1; -1]);
+end
+
 function testRejectUnknownCase(testCase)
 failed = false;
 try

@@ -31,9 +31,15 @@ assert(robot.n_jact == 0 && ~robot.CAS && ~robot.CAP && ~robot.CEFP, ...
 % Use the saved model's integration grid during dynamics. Adding output
 % samples before integration would change kinematic quadrature and cable arrays.
 uqt = cell(robot.nact, 1);
+tendon_tensions = ones(1, robot.nact);
+% SoRoSim's cable basis uses signed axial force: tension is negative.
+sorosim_inputs = -tendon_tensions;
 if case_name == "tendon_driven_gvs"
     assert(robot.nact == 2, 'The tendon case requires two actuators.');
-    uqt(:) = {@(t) 1}; % Constant tendon tension, newtons.
+    for actuator = 1:robot.nact
+        input = sorosim_inputs(actuator);
+        uqt{actuator} = @(t) input;
+    end
 else
     assert(robot.nact == 0, 'Gravity validation cases must be unactuated.');
 end
@@ -98,7 +104,9 @@ info = struct('schema_version', 1, 'case', case_name, 'backend', 'sorosim', ...
     'elapsed_seconds', elapsed_seconds, 'timing_scope', 'ode45 only; excludes sampling and export', ...
     'matlab_version', version, 'source_revision', strtrim(revision), ...
     'model_file', "system_" + case_name + ".mat", ...
-    'base_transform', robot.g_ini, 'controls_newtons', ones(1, robot.nact));
+    'base_transform', robot.g_ini, 'controls_newtons', tendon_tensions, ...
+    'sorosim_inputs_newtons', sorosim_inputs, ...
+    'control_convention', 'controls_newtons are positive tendon tensions; SoRoSim inputs are their negatives');
 metadata_json = jsonencode(info);
 if ~isfolder(options.OutputDir)
     mkdir(options.OutputDir);
