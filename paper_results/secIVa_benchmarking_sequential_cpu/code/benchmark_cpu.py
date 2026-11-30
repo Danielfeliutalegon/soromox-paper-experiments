@@ -1,0 +1,306 @@
+"""Rerun all CPU benchmarks on one idle Linux performance core."""
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+from scipy.interpolate import interp1d
+
+from convert_rollouts import convert_mat
+from rollout_data import CASES, DATA_DIR, load_rollout
+
+CODE = Path(__file__).resolve().parent
+ROOT = CODE.parents[2]
+BACKENDS = ("soromox", "sorosim", "pyelastica")
+LABELS = ("Planar PCS", "Spatial PCS", "Complex GVS", "Tendon-driven GVS")
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def cpu_list(value):
+    cpus = set()
+    for part in value.strip().split(","):
+        bounds = [int(x) for x in part.split("-")]
+        cpus.update(range(bounds[0], bounds[-1] + 1))
+    return cpus
+
+
+def cpu_times(cpu):
+    for line in Path("/proc/stat").read_text().splitlines():
+        if line.startswith(f"cpu{cpu} "):
+            # guest times are already included in user/nice.
+            values = [int(x) for x in line.split()[1:9]]
+            return sum(values), values[3] + values[4]
+    raise ValueError(f"CPU {cpu} not found")
+
+
+def wait_for_idle(cpu, timeout=300):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        total0, idle0 = cpu_times(cpu)
+        time.sleep(2)
+        total1, idle1 = cpu_times(cpu)
+        idle_fraction = (idle1 - idle0) / max(1, total1 - total0)
+        if idle_fraction >= 0.95:
+            return idle_fraction
+        print(f"Waiting for CPU {cpu}: {100 * idle_fraction:.1f}% idle", flush=True)
+        time.sleep(3)
+    raise RuntimeError(f"CPU {cpu} did not become at least 95% idle")
+
+
+def summarize(samples):
+    values = np.asarray(samples, dtype=float).reshape(-1)
+    if len(values) < 1 or not np.all(np.isfinite(values) & (values > 0)):
+        raise ValueError("Timing samples must be finite and positive")
+    return {
+        "median_s": float(np.median(values)),
+        "min_s": float(values.min()),
+        "max_s": float(values.max()),
+        "mean_s": float(values.mean()),
+        "std_s": float(values.std(ddof=1)) if len(values) > 1 else 0.0,
+    }
+
+
+def compare_rollouts(result_path, reference_path):
+    candidate, reference = load_rollout(result_path), load_rollout(reference_path)
+    np.testing.assert_allclose(candidate["s_ps"], reference["s_ps"], atol=1e-12)
+    times = reference["t_ts"]
+    times = times[
+        (times >= candidate["t_ts"][0] - 1e-9) & (times <= candidate["t_ts"][-1] + 1e-9)
+    ]
+    times = np.clip(times, candidate["t_ts"][0], candidate["t_ts"][-1])
+    if len(times) < 3:
+        raise ValueError("Too few overlapping reference samples")
+    new = interp1d(candidate["t_ts"], candidate["p_ts"], axis=0)(times)
+    old = interp1d(
+        reference["t_ts"],
+        reference["p_ts"],
+        axis=0,
+        bounds_error=False,
+        fill_value="extrapolate",
+    )(times)
+    distance = np.linalg.norm(new - old, axis=-1)
+    return {
+        "position_rmse_m": float(np.sqrt(np.mean(distance**2))),
+        "max_position_difference_m": float(distance.max()),
+        "reference_sha256": digest(reference_path),
+        "num_compared_times": len(times),
+    }
+
+
+def matlab_string(value):
+    return "'" + str(value).replace("'", "''") + "'"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cpu", type=int, required=True)
+    parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--duration", type=float, default=3.0)
+    parser.add_argument("--save-dt", type=float, default=0.001)
+    parser.add_argument("--solver-dt", type=float, default=1e-4)
+    parser.add_argument("--matlab", default="matlab")
+    parser.add_argument("--sorosim-dir", type=Path, required=True)
+    parser.add_argument("--mex-dir", type=Path, required=True)
+    parser.add_argument(
+        "--raw-dir", type=Path, default=ROOT / ".cache/benchmark_cpu/results"
+    )
+    parser.add_argument(
+        "--output", type=Path, default=CODE.parent / "data/benchmark_cpu_runtime.json"
+    )
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args()
+    if args.repeats < 1 or args.duration <= 0 or args.solver_dt <= 0:
+        parser.error("repeats, duration and solver-dt must be positive")
+    if args.save_dt < args.solver_dt or not np.isclose(
+        args.save_dt / args.solver_dt, round(args.save_dt / args.solver_dt)
+    ):
+        parser.error("save-dt must be an integer multiple of solver-dt")
+    if not np.isclose(
+        args.duration / args.save_dt, round(args.duration / args.save_dt)
+    ):
+        parser.error("duration must be an integer multiple of save-dt")
+    if args.output.exists() and not args.force:
+        parser.error("Output exists; pass --force to replace it")
+    performance_cpus = cpu_list(
+        Path("/sys/bus/event_source/devices/cpu_core/cpus").read_text()
+    )
+    if args.cpu not in performance_cpus or args.cpu not in os.sched_getaffinity(0):
+        parser.error("Select an available performance core from cpu_core/cpus")
+    args.raw_dir = args.raw_dir.resolve()
+    args.raw_dir.mkdir(parents=True, exist_ok=True)
+    args.sorosim_dir, args.mex_dir = args.sorosim_dir.resolve(), args.mex_dir.resolve()
+    kernels = sorted(args.mex_dir.glob("*.mexa64"))
+    if len(kernels) != 3:
+        parser.error("Build the three native SoRoSim MEX kernels first")
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
+    sorosim_revision = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=args.sorosim_dir, text=True
+    ).strip()
+    cpu_path = Path(f"/sys/devices/system/cpu/cpu{args.cpu}/cpufreq")
+    report = {
+        "schema_version": 2,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "source_revision": revision,
+        "simulation_duration_s": args.duration,
+        "solver_dt_s": args.solver_dt,
+        "save_dt_s": args.save_dt,
+        "repetitions": args.repeats,
+        "warmup_runs": 1,
+        "statistic": "median",
+        "timing_scope": "Integration plus native state recording/callbacks; excludes construction, spatial resampling, export and plotting. First integration call recorded separately; repeated runs start from the same initial state.",
+        "host": platform.node(),
+        "kernel": platform.release(),
+        "hardware": json.loads(subprocess.check_output(["lscpu", "-J"], text=True)),
+        "memory_total": next(
+            line
+            for line in Path("/proc/meminfo").read_text().splitlines()
+            if line.startswith("MemTotal:")
+        ),
+        "cpu_affinity": [args.cpu],
+        "performance_cpus": sorted(performance_cpus),
+        "governor": (cpu_path / "scaling_governor").read_text().strip(),
+        "scaling_driver": (cpu_path / "scaling_driver").read_text().strip(),
+        "max_frequency_khz": int((cpu_path / "cpuinfo_max_freq").read_text()),
+        "uv_lock_sha256": digest(ROOT / "uv.lock"),
+        "python_version": platform.python_version(),
+        "sorosim_revision": sorosim_revision,
+        "sorosim_kernels": {path.name: digest(path) for path in kernels},
+        "sorosim_build": json.loads((args.mex_dir / "build_metadata.json").read_text()),
+        "solvers": {
+            "SoRoMoX": f"Tsit5, fixed {args.solver_dt} s",
+            "SoRoSim": "ode45, RelTol=1e-3, AbsTol=1e-6",
+            "PyElastica": f"PositionVerlet, fixed {args.solver_dt} s",
+        },
+        "cases": [],
+    }
+    # Distribution metadata works with uv environments, which need not contain pip.
+    from importlib.metadata import distributions
+
+    report["python_packages"] = sorted(
+        f"{d.metadata['Name']}=={d.version}" for d in distributions()
+    )
+    env = dict(
+        os.environ,
+        JAX_PLATFORMS="cpu",
+        JAX_ENABLE_COMPILATION_CACHE="false",
+        OMP_NUM_THREADS="1",
+        OPENBLAS_NUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        NUMBA_NUM_THREADS="1",
+        VECLIB_MAXIMUM_THREADS="1",
+        MPLBACKEND="Agg",
+        MPLCONFIGDIR=str(args.raw_dir / "matplotlib"),
+        PYTHONDONTWRITEBYTECODE="1",
+    )
+    report["thread_environment"] = {
+        key: env[key]
+        for key in (
+            "JAX_PLATFORMS",
+            "JAX_ENABLE_COMPILATION_CACHE",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS",
+            "MKL_NUM_THREADS",
+            "NUMBA_NUM_THREADS",
+        )
+    }
+    for case, label in zip(CASES, LABELS):
+        row = {"case": case, "label": label, "measurements": {}}
+        for backend in BACKENDS:
+            idle = wait_for_idle(args.cpu)
+            target = args.raw_dir / f"{case}_{backend}.npz"
+            env["NUMBA_CACHE_DIR"] = str(args.raw_dir / f"numba_{case}_{backend}")
+            if backend == "sorosim":
+                expr = f"addpath(genpath({matlab_string(args.sorosim_dir)})); addpath({matlab_string(args.mex_dir)},'-begin'); addpath({matlab_string(CODE / 'sorosim')}); "
+                for name in (
+                    "variable_expmap_g_mex",
+                    "variable_expmap_gTg_mex",
+                    "variable_expmap_gTgTgd_mex",
+                ):
+                    expr += f"assert(endsWith(which('{name}'),'.mexa64')); "
+                expr += f"simulate_sorosim('{case}',OutputDir={matlab_string(args.raw_dir)},Duration={args.duration},SaveDt={args.save_dt},BenchmarkRepeats={args.repeats},BenchmarkCPU={args.cpu},Force=true);"
+                command = [args.matlab, "-singleCompThread", "-batch", expr]
+            else:
+                command = [
+                    sys.executable,
+                    str(CODE / "benchmark_cpu_worker.py"),
+                    "--backend",
+                    backend,
+                    "--case",
+                    case,
+                    "--cpu",
+                    str(args.cpu),
+                    "--repeats",
+                    str(args.repeats),
+                    "--duration",
+                    str(args.duration),
+                    "--solver-dt",
+                    str(args.solver_dt),
+                    "--save-dt",
+                    str(args.save_dt),
+                    "--output-dir",
+                    str(args.raw_dir),
+                ]
+            print(f"Running {case}/{backend} on CPU {args.cpu}", flush=True)
+            with target.with_suffix(".log").open("w") as log:
+                subprocess.run(
+                    ["taskset", "-c", str(args.cpu), *command],
+                    env=env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    check=True,
+                    timeout=1800,
+                )
+            if backend == "sorosim":
+                convert_mat(target.with_suffix(".mat"), args.raw_dir, force=True)
+                info = load_rollout(target)["metadata"]
+                benchmark = info.pop("benchmark")
+                measurement = {**info, **benchmark}
+                measurement["rollout_sha256"] = digest(target)
+            else:
+                measurement = json.loads(target.with_suffix(".json").read_text())
+            measurement["idle_fraction_before"] = idle
+            measurement["samples_seconds"] = np.atleast_1d(
+                measurement["samples_seconds"]
+            ).tolist()
+            measurement["cpu_samples_seconds"] = np.atleast_1d(
+                measurement["cpu_samples_seconds"]
+            ).tolist()
+            measurement["summary"] = summarize(measurement["samples_seconds"])
+            measurement["validation"] = compare_rollouts(target, DATA_DIR / target.name)
+            if measurement["validation"]["max_position_difference_m"] > 0.001:
+                raise RuntimeError(
+                    f"{case}/{backend} differs from the reference by more than 1 mm; inspect {target}"
+                )
+            row["measurements"][backend] = measurement
+            row[f"{backend}_s"] = measurement["summary"]["median_s"]
+            print(
+                f"Median: {row[f'{backend}_s']:.6f} s; validation: {measurement['validation']}",
+                flush=True,
+            )
+            (args.raw_dir / "progress.json").write_text(
+                json.dumps(
+                    {"completed_cases": report["cases"], "current_case": row}, indent=2
+                )
+                + "\n"
+            )
+        report["cases"].append(row)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    print(f"Saved {args.output}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import time as clock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -121,9 +122,13 @@ def simulate(
     n_steps = int(np.round(final_time / dt))
     time = 0.0
 
+    wall_started = clock.perf_counter()
+    cpu_started = clock.process_time()
     for _ in range(n_steps):
         time = stepper.step(sim, time, dt)
 
+    log["integration_wall_seconds"] = clock.perf_counter() - wall_started
+    log["integration_cpu_seconds"] = clock.process_time() - cpu_started
     return log
 
 

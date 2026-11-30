@@ -10,6 +10,8 @@ arguments
     options.SaveDt (1, 1) double {mustBePositive, mustBeFinite} = 1e-4
     options.NumPoints (1, 1) double {mustBeInteger, mustBeGreaterThanOrEqual(options.NumPoints, 2)} = 21
     options.Force (1, 1) logical = false
+    options.BenchmarkRepeats (1, 1) double {mustBeInteger, mustBeNonnegative} = 0
+    options.BenchmarkCPU (1, 1) double {mustBeInteger} = -1
 end
 
 script_dir = fileparts(mfilename('fullpath'));
@@ -49,10 +51,32 @@ if sample_times(end) < options.Duration
 end
 assert(numel(sample_times) >= 3, 'Use Duration >= 2 * SaveDt for prescribed ode45 output times.');
 solver_options = odeset('RelTol', 1e-3, 'AbsTol', 1e-6);
-started = tic;
-[t_ts, state_ts] = ode45(@(t, state) robot.derivatives(t, state, uqt), ...
-    sample_times, zeros(2 * robot.ndof, 1), solver_options);
-elapsed_seconds = toc(started);
+% Benchmark mode discards one full warmup, then times repeated integrations.
+assert_benchmark_affinity(options.BenchmarkCPU);
+num_runs = max(1, options.BenchmarkRepeats + 1);
+wall_seconds = zeros(1, num_runs);
+cpu_seconds = zeros(1, num_runs);
+repeat_max_state_difference = 0;
+for run_index = 1:num_runs
+    cpu_started = cputime;
+    started = tic;
+    [t_ts, state_ts] = ode45(@(t, state) robot.derivatives(t, state, uqt), ...
+        sample_times, zeros(2 * robot.ndof, 1), solver_options);
+    wall_seconds(run_index) = toc(started);
+    cpu_seconds(run_index) = cputime - cpu_started;
+    if run_index == 1
+        first_state_ts = state_ts;
+    else
+        repeat_max_state_difference = max(repeat_max_state_difference, ...
+            max(abs(state_ts - first_state_ts), [], 'all'));
+    end
+    if options.BenchmarkRepeats > 0
+        fprintf('%s integration %d/%d: %.6f s\n', ...
+            case_name, run_index, num_runs, wall_seconds(run_index));
+    end
+end
+assert_benchmark_affinity(options.BenchmarkCPU);
+elapsed_seconds = wall_seconds(end);
 q_ts = state_ts(:, 1:robot.ndof);
 
 % These four stored models have one soft link with two contiguous divisions.
@@ -107,10 +131,36 @@ info = struct('schema_version', 1, 'case', case_name, 'backend', 'sorosim', ...
     'base_transform', robot.g_ini, 'controls_newtons', tendon_tensions, ...
     'sorosim_inputs_newtons', sorosim_inputs, ...
     'control_convention', 'controls_newtons are positive tendon tensions; SoRoSim inputs are their negatives');
+if options.BenchmarkRepeats > 0
+    info.benchmark = struct('first_call_seconds', wall_seconds(1), ...
+        'samples_seconds', wall_seconds(2:end), 'cpu_samples_seconds', cpu_seconds(2:end), ...
+        'repeat_max_state_difference', repeat_max_state_difference, ...
+        'process_id', feature('getpid'), 'cpu_affinity', options.BenchmarkCPU);
+end
 metadata_json = jsonencode(info);
 if ~isfolder(options.OutputDir)
     mkdir(options.OutputDir);
 end
 save(output_file, 't_ts', 's_ps', 'p_ts', 'q_ts', 'metadata_json', '-v7');
 fprintf('Saved %s; ode45: %.6f s\n', output_file, elapsed_seconds);
+end
+
+function assert_benchmark_affinity(cpu)
+if cpu < 0
+    return
+end
+tasks = dir('/proc/self/task');
+for task = tasks'
+    if startsWith(task.name, '.')
+        continue
+    end
+    status_file = fullfile(task.folder, task.name, 'status');
+    if ~isfile(status_file)
+        continue
+    end
+    status = fileread(status_file);
+    affinity = regexp(status, 'Cpus_allowed_list:\s*([^\n]+)', 'tokens', 'once');
+    assert(strcmp(strtrim(affinity{1}), num2str(cpu)), ...
+        'A MATLAB thread escaped the requested benchmark CPU.');
+end
 end

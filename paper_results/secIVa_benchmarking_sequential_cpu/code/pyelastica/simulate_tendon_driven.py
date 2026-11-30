@@ -1,6 +1,7 @@
 """Generate the tendon validation using COOMM forces in newtons."""
 
 import sys
+import time as clock
 from collections import defaultdict
 from pathlib import Path
 
@@ -203,6 +204,8 @@ class BaseArmEnvElastica:
 
         arm_tip_position = []
         time = []
+        wall_started = clock.perf_counter()
+        cpu_started = clock.process_time()
         for _ in range(self.sim_step):
             arm_tip_position.append(self.arm.position_collection[..., -1].copy())
             time.append(self.time_tracker)
@@ -215,6 +218,9 @@ class BaseArmEnvElastica:
                 self.time_tracker,
                 self.dt,
             )
+
+        self.integration_wall_seconds = clock.perf_counter() - wall_started
+        self.integration_cpu_seconds = clock.process_time() - cpu_started
 
         invalid_arm = _isnan_check(self.arm.position_collection) or _isnan_check(
             self.arm.velocity_collection
