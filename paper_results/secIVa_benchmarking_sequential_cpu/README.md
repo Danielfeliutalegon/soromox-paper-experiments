@@ -228,6 +228,23 @@ once per second. Every
 Python and MATLAB thread must retain that CPU affinity. Numerical libraries
 are limited to one thread, and MATLAB uses `-singleCompThread`.
 
+Median integration times for 3 s simulations (seconds):
+
+| Case | SoRoMoX | SoRoSim | PyElastica |
+| --- | ---: | ---: | ---: |
+| Planar PCS | 1.078 | 28.689 | 0.335 |
+| Spatial PCS | 2.810 | 30.268 | 0.334 |
+| Complex GVS | 6.421 | 20.664 | 0.453 |
+| Tendon-driven GVS | 6.543 | 28.091 | 5.028 |
+
+All twelve batches meet the stability criteria below. The largest coefficient
+of variation is 1.53%, and the largest full range is 3.68% of the median.
+Integration CPU/wall ratios are at least 0.9928. Whole-process sampled median
+frequencies range from 5.42 to 5.49 GHz; mean other-core utilization ranges
+from 0.92% to 5.43%. Every repeated trajectory is identical within its batch,
+and every regenerated trajectory differs from its committed reference by less
+than 0.1 mm. PyElastica uses 12, 11, 48, and 96 elements respectively.
+
 Install a fresh Python 3.12 environment from `uv.lock`, fetch the pinned
 upstream SoRoSim revision, and build its three Linux MEX kernels:
 

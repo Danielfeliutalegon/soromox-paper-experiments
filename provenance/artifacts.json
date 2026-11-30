@@ -134,8 +134,8 @@
       "bytes": 6895
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/benchmark_cpu_runtime.json": {
-      "sha256": "c0faaaa507480c598133fc48e3728478f18b67b859b71420ca79b55db849091b",
-      "bytes": 1078
+      "sha256": "5965f6c2fb8364b39706f776b7fcd56c547a88ae12546690eae668462bcb33ad",
+      "bytes": 373197
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
       "sha256": "3e78619294ec00e972191e46a02afa8b5b4e3cc93ed7b48d5f5240663e74bce5",
@@ -190,16 +190,16 @@
       "bytes": 15385870
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.pdf": {
-      "sha256": "c5a85b0f1c874ac36090652959d3b8d81a30ae3a331ad98cdf2bffbef3c99493",
-      "bytes": 168963
+      "sha256": "d05a43afef14bd91e94502c48da96b0ead2a24007dca73a024c224f8a6e6d1cf",
+      "bytes": 43320
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.png": {
-      "sha256": "07eae2aa857d6de86d387c1f90d03b1d37f0f5078803f79013a1454ab016671e",
-      "bytes": 49880
+      "sha256": "6bf7236286fb350e9fa6985d6ecbf0fdd9d65e5722b31732c2a3d966c9f3745a",
+      "bytes": 93254
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.svg": {
-      "sha256": "0c9463d4fec10ed24863938b5af56d1680272fdda1800d386f6f41cec55c13fb",
-      "bytes": 47888
+      "sha256": "86a0e62d5ae588c8dece254ef0b413f7b853ad81be576df72550b222b349243d",
+      "bytes": 60858
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
       "sha256": "7ac04bb5e2baf8a0a23f6b9934e4035555b5da3c93599ed64f2472325c6784da",
@@ -978,6 +978,25 @@
           "tendon_driven_gvs": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
           "spatial_pcs": "efd92b8e308933f966b60e2f5df6f4811187c821"
         }
+      },
+      "cpu_runtime_benchmark": {
+        "report": "data/benchmark_cpu_runtime.json",
+        "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+        "host": "drl-hpz2",
+        "cpu_affinity": [
+          4
+        ],
+        "processor": "Intel Core Ultra 9 285K",
+        "simulation_duration_s": 3,
+        "save_dt_s": 0.001,
+        "warmup_runs": 1,
+        "repetitions": 5,
+        "statistic": "median with minimum-to-maximum range",
+        "sorosim_revision": "24d573a3e864ffda87c42ee462a6ed620133cc7b",
+        "kernels": "Native Linux MEX, compiled using MATLAB Coder; hashes and compiler settings in report",
+        "load_policy": "10 seconds with selected core utilization <=5% before launch; record other-core activity, scheduler contention and frequency without a background-load cutoff",
+        "stability": "All twelve batches passed: coefficient of variation <=5% and range/median <=10%; all samples retained.",
+        "validation": "All repeated states identical within each batch; maximum trajectory difference from committed references <0.1 mm. Validation archives keep their own provenance."
       }
     }
   }
