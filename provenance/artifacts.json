@@ -190,16 +190,16 @@
       "bytes": 15385870
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.pdf": {
-      "sha256": "30051beedb21d74ce48b7bce1ded9d6674bda6e0c9d896d0b01c95f08dd59be4",
-      "bytes": 43324
+      "sha256": "e5412e34dbc3e448b7207042347c1f1007e5a1978d7453e8fb75bdfc375c5cf2",
+      "bytes": 61593
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.png": {
-      "sha256": "ee5003214a1a9ccebea4730779b4be171c84baebb6e47df74815c4c3b26a49ad",
-      "bytes": 93124
+      "sha256": "a80a84533896667c2e3124fa274313a158a363fbc34b7a6bec43ac23fd2174c2",
+      "bytes": 96931
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.svg": {
-      "sha256": "922294e21a2f14f6cd413aa42018cad9287fd8575d1151ce051e5507341a27fa",
-      "bytes": 60856
+      "sha256": "a04dde52acc30a93a36d6a354f402d8e8d9533ba812ea334c45daa3545ffdf42",
+      "bytes": 62581
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
       "sha256": "7ac04bb5e2baf8a0a23f6b9934e4035555b5da3c93599ed64f2472325c6784da",

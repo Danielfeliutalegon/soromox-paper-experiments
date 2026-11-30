@@ -67,7 +67,7 @@ def test_validation_interpolates_matching_time_grids_and_detects_drift(tmp_path)
     ] == pytest.approx(0.01)
 
 
-def test_runtime_plot_includes_all_backends_and_measured_ranges():
+def test_throughput_plot_includes_all_backends_and_inverts_measured_ranges():
     import matplotlib.pyplot as plt
     from plot_benchmark_cpu_runtime import plot_benchmark_cpu_runtime
 
@@ -77,11 +77,19 @@ def test_runtime_plot_includes_all_backends_and_measured_ranges():
         ("pyelastica", [0.4, 0.5, 0.6]),
         ("soromox", [1.0, 2.0, 3.0]),
     ]:
-        row["measurements"][backend] = {"summary": summarize(samples)}
+        row["measurements"][backend] = {
+            "summary": summarize(samples),
+            "samples_seconds": samples,
+        }
         row[f"{backend}_s"] = summarize(samples)["median_s"]
-    fig = plot_benchmark_cpu_runtime({"cases": [row], "repetitions": 3})
+    fig = plot_benchmark_cpu_runtime(
+        {"cases": [row], "repetitions": 3, "simulation_duration_s": 3.0}
+    )
     ax = fig.axes[0]
-    assert [bar.get_height() for bar in ax.patches] == [10.0, 0.5, 2.0]
+    assert [bar.get_height() for bar in ax.patches] == pytest.approx([0.3, 6.0, 1.5])
+    for collection, bounds in zip(ax.collections, [(3 / 11, 3 / 9), (5, 7.5), (1, 3)]):
+        np.testing.assert_allclose(collection.get_segments()[0][:, 1], bounds)
+    assert ax.get_ylabel() == r"Simulation throughput $\Gamma_\mathrm{sim}$"
     assert ax.get_legend_handles_labels()[1] == ["SoRoSim", "PyElastica", "SoRoMoX"]
     plt.close(fig)
 
@@ -188,3 +196,33 @@ def test_benchmark_checks_module_origin_without_importing_library(monkeypatch):
     )
     with pytest.raises(RuntimeError, match="overridden"):
         benchmark_cpu.verify_soromox_installation()
+
+
+def test_throughput_uses_each_repeat_and_requested_duration():
+    from plot_benchmark_cpu_runtime import throughput_summary
+
+    # For an even repeat count, invert each time before taking the median.
+    assert throughput_summary([1.0, 2.0], 4.0) == {
+        "median": 3.0,
+        "min": 2.0,
+        "max": 4.0,
+    }
+
+
+@pytest.mark.parametrize(
+    "samples,duration",
+    [
+        ([], 3),
+        ([0], 3),
+        ([-1], 3),
+        ([np.nan], 3),
+        ([np.inf], 3),
+        ([1], 0),
+        ([1], np.nan),
+    ],
+)
+def test_throughput_rejects_invalid_times(samples, duration):
+    from plot_benchmark_cpu_runtime import throughput_summary
+
+    with pytest.raises(ValueError, match="finite and positive"):
+        throughput_summary(samples, duration)

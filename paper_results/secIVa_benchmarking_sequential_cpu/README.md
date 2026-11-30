@@ -216,10 +216,10 @@ first-call compilation. Spatial sampling and serialization are excluded.
 These individual CLI timings are distinct from the warmed, repeated benchmark
 measurements below.
 
-## Runtime comparison on one performance core
+## Throughput comparison on one performance core
 
-The runtime table and figure are measured on `drl-hpz2` (Intel Core Ultra 9
-285K, 128 GB installed RAM). All twelve case/backend combinations run serially
+The throughput table and figure use measurements collected on `drl-hpz2`
+(Intel Core Ultra 9 285K, 128 GB installed RAM). All twelve case/backend combinations run serially
 on Linux CPU 4, a performance core. The driver verifies the core type and waits
 for a 10-second window with the selected CPU at least 95% idle. Other-core
 activity is recorded without a rejection threshold. During each process the
@@ -228,14 +228,19 @@ once per second. Every
 Python and MATLAB thread must retain that CPU affinity. Numerical libraries
 are limited to one thread, and MATLAB uses `-singleCompThread`.
 
-Median integration times for 3 s simulations (seconds):
+Simulation throughput follows the paper's definition
+$\Gamma_\mathrm{sim} = n_\mathrm{b} T_\mathrm{sim} / T_\mathrm{wall}$.
+Here $n_\mathrm{b}=1$: throughput is simulated seconds per wall-clock second,
+a dimensionless ratio. Higher values are faster; $\Gamma_\mathrm{sim}=1$ is
+real-time performance. Each measured wall time is converted using its recorded
+simulation duration (3 s for these runs), then summarized by the median:
 
 | Case | SoRoMoX | SoRoSim | PyElastica |
 | --- | ---: | ---: | ---: |
-| Planar PCS | 1.086 | 28.689 | 0.335 |
-| Spatial PCS | 2.810 | 30.268 | 0.334 |
-| Complex GVS | 3.830 | 20.664 | 0.453 |
-| Tendon-driven GVS | 4.120 | 28.091 | 5.028 |
+| Planar PCS | 2.761 | 0.105 | 8.955 |
+| Spatial PCS | 1.068 | 0.099 | 8.989 |
+| Complex GVS | 0.783 | 0.145 | 6.620 |
+| Tendon-driven GVS | 0.728 | 0.107 | 0.597 |
 
 The four SoRoMoX batches were remeasured with the pinned main revision below.
 SoRoSim and PyElastica retain the validated November 30 measurements from the
@@ -246,7 +251,7 @@ activity; its full samples are retained under `excluded_attempts` and are exclud
 from the plotted comparison. The SoRoSim kernel metadata belongs to the retained
 measurement batch.
 
-All twelve plotted batches meet the stability criteria below. The largest
+All twelve plotted batches meet the stability criteria below. The largest timing
 coefficient of variation is 1.53%, and the largest full range is 3.68% of
 the median. Integration CPU/wall ratios are at least 0.9924.
 Whole-process sampled median frequencies range from 5.38 to 5.49 GHz;
@@ -288,8 +293,10 @@ Run the benchmark using a free performance core listed in
 ```
 
 Each process performs one full 3 s warmup followed by five measured runs from
-identical initial conditions. The main chart shows median wall time with
-minimum-to-maximum whiskers. The first integration call is stored separately;
+identical initial conditions. The main chart shows median throughput with
+minimum-to-maximum whiskers and a dotted real-time reference at one. Throughput
+ranges reverse the timing bounds: $T_\mathrm{sim}/T_\mathrm{wall,max}$ to
+$T_\mathrm{sim}/T_\mathrm{wall,min}$. The first integration call is stored separately;
 it may include JAX or Numba compilation. Python/MATLAB startup, model construction,
 MEX compilation, spatial resampling, serialization, and plotting are excluded.
 Native state recording and callbacks are included. All backends use a common
@@ -325,5 +332,6 @@ machine power settings are left untouched.
 
 The plotting command writes `outputs/benchmark_cpu_runtime.pdf`, `.svg`, and
 `.png` with all three backends. It uses the shared paper style and requires
-LaTeX and `dvipng`. The calibration error chart and the runtime chart describe
-different measurements: trajectory agreement and execution time, respectively.
+LaTeX and `dvipng`. The calibration error chart and the throughput chart describe
+trajectory agreement and simulation throughput, respectively. Raw wall times
+remain in the measurement report for reproducibility.
