@@ -17,7 +17,8 @@ codegen('-config', config, 'variable_expmap_g', '-args', {zeros(6, 1)});
 codegen('-config', config, 'variable_expmap_gTg', '-args', {zeros(6, 1)});
 codegen('-config', config, 'variable_expmap_gTgTgd', '-args', {zeros(6, 1), zeros(6, 1)});
 compiler = mex.getCompilerConfigurations('C', 'Selected');
-coder_info = ver('coder');
+products = ver;
+coder_info = products(strcmp({products.Name}, 'MATLAB Coder'));
 info = struct('matlab_version', version, 'coder_version', coder_info.Version, ...
     'compiler_name', compiler.Name, 'compiler_version', compiler.Version, ...
     'configuration', 'coder.config(mex), default optimization, double 6x1 inputs');
